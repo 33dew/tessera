@@ -1,0 +1,50 @@
+---
+title: SearchField
+description: "Pole wyszukiwania ze skrótem ⌘K, czyszczeniem i Enter."
+sidebar:
+  order: 4
+---
+
+import { SearchFieldExample } from "../../../components/Examples.tsx";
+
+`SearchField` to `TextField` z `type="search"`, ikoną lupy i przyciskiem czyszczenia. Opcjonalny globalny skrót (np. `mod+k`) ustawia na nim fokus i jest pokazany jako podpowiedź, dopóki pole jest puste.
+
+```tsx
+<SearchField aria-label="Szukaj" shortcut="mod+k" onSearch={run} />
+```
+
+<SearchFieldExample client:visible />
+
+## Anatomia
+
+```tsx
+<SearchField>                        // TextField.Root
+  <svg />                            // lupa
+  <input type="search" />
+  <Kbd />                            // podpowiedź skrótu, gdy pole jest puste
+  <button />                         // czyszczenie, gdy jest wartość
+</SearchField>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `shortcut` | `string` | — | Globalny skrót, np. `mod+k` (⌘K na Apple, Ctrl+K gdzie indziej). |
+| `onSearch` | `(value: string) => void` | — | Wywoływane po Enter. |
+| `clearable` | `boolean` | `true` | Przycisk czyszczenia. |
+| `clearLabel` | `string` | `"Clear search"` | Nazwa przycisku czyszczenia. |
+| … |  |  | Pozostałe propsy jak w `TextField` (bez `type` i `prefix`). |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ⌘K / Ctrl+K | Fokus na polu (gdy ustawiono `shortcut`). |
+| Enter | Wywołuje `onSearch`. |
+| Escape | Czyści pole. |
+
+## Dostępność
+
+- Skrót jest ogłaszany przez `aria-keyshortcuts`.
+- Pole potrzebuje nazwy: `Field` z etykietą albo `aria-label`.

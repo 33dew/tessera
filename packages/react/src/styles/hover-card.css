@@ -1,0 +1,17 @@
+@layer tessera.components {
+  .ts-hover-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ts-space-3);
+    inline-size: min(320px, var(--ts-available-width, 320px));
+    padding: var(--ts-space-4);
+    background: var(--ts-surface-raised);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: var(--ts-shadow-e2);
+    color: var(--ts-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-text-base);
+    line-height: var(--ts-text-base-line-height);
+  }
+}

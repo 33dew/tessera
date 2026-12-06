@@ -1,0 +1,17 @@
+@layer tessera.components {
+  .ts-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--ts-space-1);
+    border: 1px solid var(--ts-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--ts-radius-sm);
+    background: var(--ts-surface-sunken);
+    color: var(--ts-text-muted);
+    font-family: var(--ts-font-mono);
+    font-size: var(--ts-text-2xs);
+    font-weight: var(--ts-font-weight-medium);
+    line-height: var(--ts-text-2xs-line-height);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,78 @@
+---
+title: Modal
+description: "Dialog modalny na zadanie, np. krótki formularz."
+sidebar:
+  order: 6
+---
+
+import { ModalExample } from "../../../components/Examples.tsx";
+
+`Modal` blokuje stronę na czas zadania: zaproszenia osoby, zmiany nazwy, krótkiego formularza. Leży na przyciemnieniu, trzyma fokus w środku, blokuje przewijanie strony i oddaje fokus po zamknięciu.
+
+<ModalExample client:visible />
+
+```tsx
+<Modal
+  title="Zaproś osobę do zespołu"
+  description="Dostanie dostęp do Northwind Billing."
+  trigger={<Button>Zaproś</Button>}
+  footer={<><Modal.Close asChild><Button>Anuluj</Button></Modal.Close><Button type="submit" form="invite">Wyślij</Button></>}
+>
+  <form id="invite">…</form>
+</Modal>
+```
+
+## Anatomia
+
+```tsx
+<Modal.Root>
+  <Modal.Trigger />                 // aria-haspopup="dialog", aria-expanded
+  <Modal.Content size="md">         // div[role=dialog][aria-modal].ts-modal na .ts-dialog-scrim
+    <Modal.Header>
+      <Modal.Title />               // h2, nazwa dialogu
+      <Modal.Description />         // aria-describedby
+      <Modal.CloseButton />         // ×, aria-label="Close"
+    </Modal.Header>
+    <Modal.Body />                  // przewija się; fokusowalne, gdy nie ma w nim kontrolek
+    <Modal.Footer />
+    <Modal.Close />
+  </Modal.Content>
+</Modal.Root>
+```
+
+## Propsy
+
+### Modal (kompozycja)
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Tytuł i nazwa dostępna. |
+| `description` | `ReactNode` | — | Zdanie pod tytułem. |
+| `trigger` | `ReactElement` | — | Element, który otwiera dialog. |
+| `footer` | `ReactNode` | — | Akcje. |
+| `closeLabel` | `string \| null` | `"Close"` | Nazwa przycisku ×; `null` go ukrywa. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Szerokość: 400, 480, 640 px. |
+| `open`, `defaultOpen`, `onOpenChange` | — | — | Stan. |
+
+### Modal.Content
+
+| Prop | Typ | Opis |
+| --- | --- | --- |
+| `onOpenAutoFocus` | `(event: Event) => void` | `preventDefault()` i własny fokus. Domyślnie fokus idzie do pierwszej kontrolki pod nagłówkiem. |
+| `onCloseAutoFocus` | `(event: Event) => void` | `preventDefault()` zostawia fokus tam, gdzie jest. |
+| `onEscapeKeyDown`, `onPointerDownOutside` | handler | `preventDefault()` zostawia dialog otwarty. |
+| `container`, `forceMount` | — | Jak w `Popover`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab / Shift+Tab | Krąży po elementach dialogu. |
+| Escape | Zamyka najwyższą nakładkę: najpierw menu albo dialog otwarty z dialogu, potem ten. |
+
+## Dostępność
+
+- `role="dialog"`, `aria-modal="true"`, nazwa z `Modal.Title`, opis z `Modal.Description`.
+- Fokus startuje w pierwszym polu, jest uwięziony w dialogu i wraca do wyzwalacza. Gdy dialog otworzono z menu, wraca do przycisku menu.
+- Przewijanie strony jest zablokowane z kompensacją paska przewijania, więc treść nie skacze.
+- Kliknięcie w przyciemnienie zamyka dialog; dla decyzji nieodwracalnych użyj `AlertDialog`.

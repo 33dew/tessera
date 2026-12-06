@@ -1,0 +1,78 @@
+---
+title: ColorPicker
+description: "Wybór koloru: pole nasycenia, pasek odcienia, hex i próbki."
+sidebar:
+  order: 15
+---
+
+import { ColorPickerExample, ColorPickerPopoverExample } from "../../../components/Examples.tsx";
+
+`ColorPicker` składa się z pola nasycenia i jasności, paska odcienia, pola hex, próbek i (tam, gdzie przeglądarka to wspiera) pipety. Każda część działa z klawiatury. Wartością jest kolor hex.
+
+<ColorPickerExample client:visible />
+
+## Anatomia
+
+```tsx
+<ColorPicker.Root>                   // div[role=group].ts-color-picker
+  <ColorPicker.Area />               // role=slider, aria-roledescription="2D slider"
+  <ColorPicker.Hue />                // role=slider 0–360
+  <ColorPicker.Preview />
+  <ColorPicker.HexInput />
+  <ColorPicker.EyeDropper />         // tylko z EyeDropper API
+  <ColorPicker.Swatches swatches={…} />
+  <input type="hidden" />            // gdy jest name
+</ColorPicker.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string` | `"#5B43D6"` | Kolor hex. |
+| `onValueChange` | `(value: string) => void` | — | W trakcie zmiany. |
+| `onValueCommit` | `(value: string) => void` | — | Po puszczeniu albo zmianie klawiszem. |
+| `swatches` | `{ value: string; name: string }[]` | paleta danych | Próbki; nazwy są nazwami przycisków. |
+| `name` | `string` | — | Ukryty input z kolorem. |
+| `disabled`, `readOnly` | `boolean` | `false` | Stan. |
+| `aria-label` | `string` | `"Colour"` | Nazwa grupy. |
+
+## ColorPickerPopover
+
+W formularzach wygodniejszy jest wyzwalacz z próbką i wartością hex, który otwiera pełny picker w `Popover`. Działa w `Field` (etykieta, opis, błąd), wysyła wartość w ukrytym polu `name` i wraca do `defaultValue` po resecie formularza.
+
+<ColorPickerPopoverExample client:visible />
+
+```tsx
+<Field label="Kolor projektu">
+  <ColorPickerPopover name="color" defaultValue="#00897B" />
+</Field>
+```
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange`, `onValueCommit` | jak w `ColorPicker` | `"#5B43D6"` | Kolor. |
+| `open`, `defaultOpen`, `onOpenChange` | — | — | Stan popovera. |
+| `side`, `align` | jak w `Popover` | `"bottom"`, `"start"` | Położenie. |
+| `dialogLabel` | `string` | `"Choose colour"` | Nazwa popovera. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | z `Field` | Stan. |
+
+Wyzwalacz ma nazwę z etykiety pola i aktualną wartość, np. „Kolor projektu #00897B”.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ← / → | Pole: nasycenie o 1%. Pasek: odcień o 1°. |
+| ↑ / ↓ | Pole: jasność o 1%. |
+| Shift + strzałka | Krok 10 (pole) albo 10° (pasek). |
+| Page Up / Page Down | Pole: jasność o 10%. Pasek: odcień o 30°. |
+| Home / End | Pole: nasycenie 0 / 100%. Pasek: 0° / 360°. |
+| Enter (hex) | Zatwierdza wpis; niepoprawny wraca do poprzedniej wartości. |
+| Escape (hex) | Odrzuca wpis. |
+
+## Dostępność
+
+- Pole jest suwakiem dwuwymiarowym: `aria-valuetext` mówi „Saturation 40%, brightness 85%”.
+- Wybrana próbka ma `aria-pressed` i obwódkę w kolorze tekstu, więc nie zależy od samego koloru.
+- Kolor nie jest jedyną informacją: wartość hex jest zawsze widoczna.

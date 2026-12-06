@@ -1,0 +1,56 @@
+---
+title: SplitButton
+description: "Główna akcja połączona z przyciskiem menu dla akcji pokrewnych."
+sidebar:
+  order: 4
+---
+
+import { SplitButtonExample } from "../../../components/Examples.tsx";
+
+`SplitButton` łączy najczęstszą akcję z menu wariantów: „Wdróż na produkcję” obok „Wdróż na staging” i „Zaplanuj”. To `ButtonGroup` z `Button` i `IconButton`, który otwiera `Menu`.
+
+<SplitButtonExample client:visible />
+
+```tsx
+<SplitButton
+  variant="primary"
+  onClick={deploy}
+  menuLabel="Więcej opcji wdrożenia"
+  menu={<Menu.Item onSelect={deployStaging}>Wdróż na staging</Menu.Item>}
+>
+  Wdróż na produkcję
+</SplitButton>
+```
+
+## Anatomia
+
+```tsx
+<SplitButton>                       // div[role=group].ts-button-group[data-attached]
+  <Button />                        // główna akcja
+  <IconButton />                    // aria-haspopup="menu", aria-label={menuLabel}
+  <Menu.Content align="end" />
+</SplitButton>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `menuLabel` | `string` | — | Nazwa przycisku menu. |
+| `menu` | `ReactNode` | — | Pozycje `Menu`. |
+| `menuProps` | `MenuContentProps` | — | Np. `align`, `className`. |
+| `menuOpen`, `onMenuOpenChange` | — | — | Stan menu. |
+| `variant`, `size`, `disabled`, `loading`, `startIcon`, `onClick` | jak w `Button` | — | Główny przycisk. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Główny przycisk, potem przycisk menu. |
+| Enter, Spacja, ↓ | Na przycisku menu: otwiera menu. |
+
+Reszta jak w `Menu`.
+
+## Dostępność
+
+- Dwa osobne przyciski z własnymi nazwami w jednej grupie, więc czytnik czyta oba.

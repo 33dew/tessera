@@ -1,0 +1,44 @@
+---
+title: Stepper
+description: "Kroki procesu: poziomo i pionowo, stany ukończony, bieżący, błąd i wyłączony, opcjonalnie klikalne."
+sidebar:
+  order: 5
+---
+
+import { StepperExample } from "../../../components/Examples.tsx";
+
+`Stepper` pokazuje postęp w procesie wieloetapowym, np. konfiguracji konta albo imporcie CSV. Stan kroku wynika z `value` (wcześniejsze są ukończone), a można go nadpisać przez `status`, np. na `"error"`. Z `onValueChange` kroki do bieżącego są przyciskami; z `nonLinear` klikalne są wszystkie.
+
+<StepperExample client:visible />
+
+```tsx
+<Stepper
+  aria-label="Import CSV"
+  orientation="vertical"
+  value={2}
+  onValueChange={setStep}
+  steps={[
+    { label: "Wgraj plik", description: "orders-nov-2026.csv" },
+    { label: "Mapuj kolumny" },
+    { label: "Walidacja", status: "error", content: <Button>Przejrzyj 12 wierszy</Button> },
+    { label: "Import" },
+  ]}
+/>
+```
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `steps` | Kroki `{ label, description, status, disabled, content }`; `content` pokazuje się pod krokiem w układzie pionowym. |
+| `value`, `onValueChange` | Indeks bieżącego kroku (od 0) i przejście do kroku. |
+| `nonLinear` | Pozwala przejść do każdego kroku, nie tylko wcześniejszych. |
+| `orientation` (`"horizontal"`) | Poziomo albo pionowo. |
+| `labels` | Teksty stanów dla czytnika („ukończony”, „bieżący krok”, „zawiera błąd”, „nierozpoczęty”). |
+
+Kroki wystawiają `data-status` i `data-disabled`.
+
+## Dostępność
+
+- Kroki to uporządkowana lista; bieżący ma `aria-current="step"`.
+- Stan każdego kroku jest też tekstem dla czytnika, a na ekranie ikoną (znacznik, numer, ostrzeżenie), nie tylko kolorem.

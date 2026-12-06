@@ -1,0 +1,32 @@
+---
+title: Tessera
+description: Darmowa biblioteka komponentów React do aplikacji na danych.
+template: splash
+hero:
+  tagline: Komponenty do paneli admina, dashboardów i narzędzi wewnętrznych. Headless albo ostylowane tokenami, z darmowym DataGridem, DateRangePickerem, TreeView i CommandPalette.
+  actions:
+    - text: Wprowadzenie
+      link: start/wprowadzenie/
+      icon: right-arrow
+    - text: Instalacja
+      link: start/instalacja/
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="Headless albo ostylowane" icon="puzzle">
+    Każdy komponent to zestaw części z pełną obsługą klawiatury i ARIA. Używasz domyślnego wyglądu
+    albo własnego.
+  </Card>
+  <Card title="Motyw ze zmiennych CSS" icon="seti:css">
+    Jasny i ciemny motyw oraz trzy gęstości przełączane atrybutem, bez przebudowy i bez re-renderów.
+  </Card>
+  <Card title="Dostępność" icon="approve-check">
+    Wzorce WAI-ARIA APG, testy klawiatury i axe dla każdego komponentu, `prefers-reduced-motion`.
+  </Card>
+  <Card title="MIT, wszystko za darmo" icon="heart">
+    Bez wersji Pro. DataGrid z wirtualizacją, grupowaniem i edycją w komórce jest w paczce.
+  </Card>
+</CardGrid>

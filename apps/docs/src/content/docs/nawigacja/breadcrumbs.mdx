@@ -1,0 +1,51 @@
+---
+title: Breadcrumbs
+description: "Okruszki: ścieżka do bieżącej strony, środek zwinięty do menu, aria-current."
+sidebar:
+  order: 3
+---
+
+import { BreadcrumbsExample } from "../../../components/Examples.tsx";
+
+`Breadcrumbs` pokazują, gdzie w hierarchii jest bieżąca strona. Gdy poziomów jest więcej niż `maxItems`, środkowe zwijają się do przycisku „…”, który otwiera `Menu` z ukrytymi poziomami. Bieżąca strona to tekst z `aria-current="page"`.
+
+<BreadcrumbsExample client:visible />
+
+```tsx
+<Breadcrumbs
+  items={[
+    { label: "Northwind Ltd.", href: "/customers/42" },
+    { label: "Zamówienia", href: "/customers/42/orders" },
+    { label: "#10492" },
+  ]}
+  renderLink={(item, props) => <RouterLink to={item.href} {...props} />}
+  onNavigate={(item) => router.push(item.href)}
+/>
+```
+
+## Anatomia
+
+```tsx
+<Breadcrumbs.Root>                 // nav[aria-label="Breadcrumb"] > ol
+  <Breadcrumbs.Item>               // li
+    <Breadcrumbs.Link href="…" />  // a; current → aria-current="page"; asChild
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Separator />        // "/", aria-hidden
+</Breadcrumbs.Root>
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root` | `aria-label` (`"Breadcrumb"`) | Nazwa obszaru nawigacji. |
+| `Link` | `current`, `asChild` | Bieżąca strona; `asChild` dla linków routera. |
+| `Breadcrumbs` | `items` | Poziomy `{ label, href, icon, textValue }`; ostatni to bieżąca strona. |
+| `Breadcrumbs` | `maxItems` (`4`), `itemsBefore` (`1`), `itemsAfter` (`2`) | Kiedy i jak zwijać środek. |
+| `Breadcrumbs` | `renderLink(item, props)`, `onNavigate(item, event)` | Integracja z routerem; `onNavigate` obsługuje też pozycje z menu. |
+| `Breadcrumbs` | `collapsedLabel(count)` | Nazwa przycisku „…”. |
+
+## Dostępność
+
+- Wzorzec Breadcrumb z WAI-ARIA APG: `nav` z nazwą i uporządkowaną listą; separatory są ukryte przed czytnikiem.
+- Jeśli na stronie jest kilka okruszków, każdemu nadaj inną nazwę (`aria-label`).

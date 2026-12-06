@@ -1,0 +1,33 @@
+---
+title: Kbd
+description: "Skrót klawiszowy w tekście."
+sidebar:
+  order: 6
+---
+
+import { KbdExample } from "../../../components/Examples.tsx";
+
+`Kbd` to element `<kbd>` w stylu klawisza, do opisywania skrótów w interfejsie i dokumentacji.
+
+<KbdExample client:visible />
+
+## Anatomia
+
+```tsx
+<Kbd>⌘</Kbd>                         // kbd.ts-kbd
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Nazwa klawisza. |
+
+## Klawiatura
+
+Komponent nie dodaje własnej obsługi klawiatury.
+
+## Dostępność
+
+- Natywny `<kbd>`, więc czytniki ekranu mogą go rozpoznać jako wejście z klawiatury.
+- Symbole jak ⌘ czytniki odczytują różnie; w ważnych miejscach dopisz słowo („Command”) w tekście albo w `aria-label`.

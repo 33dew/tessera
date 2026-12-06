@@ -1,0 +1,34 @@
+---
+title: Spinner
+description: "Wskaźnik ładowania, dekoracyjny albo jako region statusu."
+sidebar:
+  order: 5
+---
+
+import { SpinnerExample } from "../../../components/Examples.tsx";
+
+`Spinner` sygnalizuje trwającą operację. Bez etykiety jest dekoracyjny (do użycia wewnątrz kontrolki z `aria-busy`), z etykietą staje się regionem `role="status"`.
+
+<SpinnerExample client:visible />
+
+## Anatomia
+
+```tsx
+<Spinner label="…" />                // span.ts-spinner[data-size] (role=status, gdy jest label)
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Tekst dla czytników ekranu. Włącza `role="status"`. |
+| `size` | `"sm" \| "md" \| "lg" \| "inherit"` | `"inherit"` | Rozmiar; `inherit` bierze rozmiar ikony otoczenia. |
+
+## Klawiatura
+
+Komponent nie dodaje własnej obsługi klawiatury.
+
+## Dostępność
+
+- Bez `label` spinner ma `aria-hidden`, żeby nie dublować informacji z `aria-busy` kontrolki.
+- Przy `prefers-reduced-motion` obrót zwalnia dwukrotnie zamiast znikać, bo to jedyny sygnał postępu.

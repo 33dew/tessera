@@ -1,0 +1,63 @@
+---
+title: Accordion
+description: "Rozwijane sekcje (APG accordion): jedna albo wiele otwartych, animacja wysokości przez tokeny."
+sidebar:
+  order: 2
+---
+
+import { AccordionExample } from "../../../components/Examples.tsx";
+
+`Accordion` to lista nagłówków, które rozwijają swoje sekcje. W trybie `single` otwarta jest najwyżej jedna (z `collapsible` można ją zamknąć), w trybie `multiple` dowolnie wiele. Wysokość animuje się przez tokeny ruchu, a przy `prefers-reduced-motion` animacja znika.
+
+<AccordionExample client:visible />
+
+```tsx
+<Accordion
+  collapsible
+  defaultValue="shipping"
+  items={[
+    { value: "shipping", title: "Zasady wysyłki", meta: "4 zasady", content: <ShippingRules /> },
+    { value: "tax", title: "Podatki", content: <TaxSettings /> },
+  ]}
+/>
+```
+
+## Anatomia
+
+```tsx
+<Accordion.Root type="multiple">
+  <Accordion.Item value="tax">
+    <Accordion.Header level={3}>  // h3
+      <Accordion.Trigger meta="…"/>  // button, aria-expanded, aria-controls
+    </Accordion.Header>
+    <Accordion.Content />          // section (region), aria-labelledby
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root` | `type` (`"single" \| "multiple"`) | Jedna albo wiele otwartych sekcji. |
+| `Root` | `value`, `defaultValue`, `onValueChange` | `string \| null` albo tablica przy `multiple`. |
+| `Root` | `collapsible` | W trybie `single` pozwala zamknąć otwartą sekcję. |
+| `Root`, `Item` | `disabled` | Wyłącza całość albo jedną sekcję. |
+| `Header` | `level` (`3`) | Poziom nagłówka. |
+| `Trigger` | `meta` | Dodatkowa informacja po prawej. |
+| `Content` | `forceMount` | Zostawia treść w DOM, ukrytą. |
+
+Części wystawiają `data-state` (`open`/`closed`) i `data-disabled`. Treść ma zmienną `--ts-accordion-content-height` do własnych animacji.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja | Rozwija albo zwija sekcję. |
+| ↓ / ↑ | Następny / poprzedni nagłówek, z zapętleniem; pomija wyłączone. |
+| Home / End | Pierwszy / ostatni nagłówek. |
+
+## Dostępność
+
+- Wzorzec Accordion z WAI-ARIA APG: przycisk jest w nagłówku, a sekcja to region nazwany przez przycisk.
+- Otwarta sekcja, której nie można zamknąć, ma `aria-disabled="true"`, więc czytnik informuje, że kliknięcie nic nie zmieni.

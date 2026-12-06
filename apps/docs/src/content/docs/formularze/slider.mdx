@@ -1,0 +1,61 @@
+---
+title: Slider
+description: "Suwak pojedynczy i zakresowy, z podziałką, podpowiedzią wartości, w pionie i RTL."
+sidebar:
+  order: 12
+---
+
+import { SliderExample } from "../../../components/Examples.tsx";
+
+`Slider` przyjmuje tablicę wartości: jedna to suwak pojedynczy, dwie to zakres. Ma pełną klawiaturę APG, podziałkę, podpowiedź wartości, tryb pionowy i odwrócenie w RTL.
+
+<SliderExample client:visible />
+
+## Anatomia
+
+```tsx
+<Slider.Root>                        // div.ts-slider[data-orientation][data-disabled]
+  <Slider.Track>
+    <Slider.Range />                 // zaznaczony odcinek
+  </Slider.Track>
+  <Slider.Thumb index={0} tooltip /> // span[role=slider]
+  <Slider.Thumb index={1} />
+  <Slider.Marks marks={…} />         // podziałka z etykietami
+  <input type="hidden" />            // po jednym na wartość, gdy jest name
+</Slider.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `number[]` | `[min]` | Wartości; dwie dają zakres. |
+| `onValueChange` | `(value: number[]) => void` | — | W trakcie zmiany. |
+| `onValueCommit` | `(value: number[]) => void` | — | Po puszczeniu suwaka albo zmianie klawiszem. |
+| `min`, `max`, `step` | `number` | `0`, `100`, `1` | Zakres i krok. |
+| `largeStep` | `number` | `(max − min) / 10` | Krok Shift i Page Up/Down. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Kierunek. |
+| `dir` | `"ltr" \| "rtl"` | z dokumentu | Kierunek tekstu. |
+| `marks` | `{ value: number; label?: ReactNode }[]` | — | Podziałka. |
+| `thumbLabels` | `string[]` | `Minimum`, `Maximum` dla zakresu | Nazwy suwaków. |
+| `tooltip` | `boolean` | `true` | Wartość nad suwakiem przy fokusie i przeciąganiu. |
+| `getValueText`, `locale`, `formatOptions` |  |  | Tekst wartości dla `aria-valuetext` i podpowiedzi. |
+| `name` | `string` | — | Ukryte inputy z wartościami. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| → / ↑ | Zwiększa o krok (w RTL ← zwiększa). |
+| ← / ↓ | Zmniejsza o krok. |
+| Shift + strzałka | Duży krok. |
+| Page Up / Page Down | Duży krok. |
+| Home / End | Minimum / maksimum (w zakresie: granica sąsiedniego suwaka). |
+
+## Dostępność
+
+- Każdy suwak ma `role="slider"` z `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, `aria-valuetext` i `aria-orientation`.
+- W zakresie `aria-valuemin`/`aria-valuemax` suwaka to wartość sąsiada, więc suwaki się nie mijają.
+- Obszar trafienia suwaka ma 24px, choć widoczny suwak ma 16px.
+- W `Field` pojedynczy suwak bierze nazwę z etykiety pola; w zakresie każdy suwak ma własną nazwę z `thumbLabels`.

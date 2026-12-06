@@ -1,0 +1,328 @@
+@layer tessera.components {
+  .ts-toast-region {
+    position: fixed;
+    inset-block-end: var(--ts-space-4);
+    inset-inline-end: var(--ts-space-4);
+    z-index: var(--ts-z-toast);
+    inline-size: min(360px, calc(100vw - 2 * var(--ts-space-4)));
+    pointer-events: none;
+  }
+
+  .ts-toast-region[data-placement="bottom-left"] {
+    inset-inline: var(--ts-space-4) auto;
+  }
+
+  .ts-toast-region[data-placement="bottom-center"] {
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    translate: -50% 0;
+  }
+
+  @media (width < 640px) {
+    .ts-toast-region,
+    .ts-toast-region[data-placement] {
+      inset-inline: var(--ts-space-4);
+      inline-size: auto;
+      translate: none;
+    }
+  }
+
+  .ts-toast-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    outline: none;
+    pointer-events: auto;
+    transition: block-size var(--ts-duration-base) var(--ts-ease);
+  }
+
+  .ts-toast-list:empty {
+    pointer-events: none;
+  }
+
+  .ts-toast-list:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-offset);
+    border-radius: var(--ts-radius-lg);
+  }
+
+  .ts-toast {
+    --ts-toast-transform: translateY(calc(-1 * var(--ts-toast-offset, 0px)))
+      translateX(var(--ts-toast-swipe, 0px)) scale(var(--ts-toast-scale, 1));
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--ts-surface-raised);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: var(--ts-shadow-e2);
+    color: var(--ts-text);
+    font-family: var(--ts-font-ui);
+    transform: var(--ts-toast-transform);
+    transform-origin: bottom center;
+    touch-action: pan-y;
+    transition:
+      transform var(--ts-duration-base) var(--ts-ease),
+      block-size var(--ts-duration-base) var(--ts-ease);
+  }
+
+  .ts-toast-list:not([data-expanded]) .ts-toast:not([data-front]) {
+    block-size: var(--ts-toast-front-height);
+  }
+
+  .ts-toast-list:not([data-expanded]) .ts-toast:not([data-front]) > * {
+    opacity: 0;
+  }
+
+  .ts-toast > * {
+    transition: opacity var(--ts-duration-base) var(--ts-ease);
+  }
+
+  .ts-toast[data-swiping] {
+    transition: none;
+  }
+
+  .ts-toast[data-state="open"] {
+    animation: ts-toast-in var(--ts-duration-slow) var(--ts-ease);
+  }
+
+  .ts-toast[data-state="closed"] {
+    animation: ts-toast-out var(--ts-duration-base) var(--ts-ease) forwards;
+    pointer-events: none;
+  }
+
+  .ts-toast[data-state="closed"][data-swiped] {
+    animation-name: ts-toast-swipe-out;
+  }
+
+  .ts-toast-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ts-space-3);
+    padding: var(--ts-space-3) var(--ts-space-2) var(--ts-space-3)
+      calc(var(--ts-space-3) + var(--ts-space-0-5));
+  }
+
+  .ts-toast-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ts-space-5);
+    block-size: var(--ts-space-5);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-toast-icon > svg,
+  .ts-toast-icon > .ts-spinner {
+    --ts-spinner-size: 18px;
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .ts-toast[data-variant="success"] .ts-toast-icon {
+    color: var(--ts-success-text);
+  }
+
+  .ts-toast[data-variant="error"] .ts-toast-icon {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-toast[data-variant="warning"] .ts-toast-icon {
+    color: var(--ts-warning-text);
+  }
+
+  .ts-toast[data-variant="info"] .ts-toast-icon {
+    color: var(--ts-info-text);
+  }
+
+  .ts-toast[data-variant="loading"] .ts-toast-icon {
+    color: var(--ts-accent-text);
+  }
+
+  .ts-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--ts-space-0-5);
+    min-inline-size: 0;
+  }
+
+  .ts-toast-title {
+    font-size: var(--ts-text-base);
+    font-weight: var(--ts-font-weight-semibold);
+    line-height: var(--ts-text-base-line-height);
+  }
+
+  .ts-toast-description {
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-sm);
+    line-height: var(--ts-text-sm-line-height);
+  }
+
+  .ts-toast-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ts-space-2);
+    margin-block-start: var(--ts-space-2);
+  }
+
+  .ts-toast-more {
+    align-self: center;
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ts-toast-close,
+  .ts-toast-undo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ts-radius-md);
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .ts-toast-close {
+    inline-size: var(--ts-space-6);
+    block-size: var(--ts-space-6);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-toast-close > svg {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+
+  .ts-toast-undo {
+    gap: var(--ts-space-2);
+    block-size: calc(var(--ts-space-6) + var(--ts-space-1));
+    padding: 0 calc(var(--ts-space-2) + var(--ts-space-0-5));
+    color: var(--ts-accent-text);
+    font-size: var(--ts-text-sm);
+    font-weight: var(--ts-font-weight-semibold);
+  }
+
+  @media (hover: hover) {
+    .ts-toast-close:hover,
+    .ts-toast-undo:hover {
+      background: var(--ts-fill);
+      color: var(--ts-text);
+    }
+
+    .ts-toast-undo:hover {
+      color: var(--ts-accent-text);
+    }
+  }
+
+  .ts-toast-close:focus-visible,
+  .ts-toast-undo:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-inset-offset);
+  }
+
+  .ts-toast-countdown {
+    position: relative;
+    display: inline-flex;
+    inline-size: var(--ts-space-5);
+    block-size: var(--ts-space-5);
+  }
+
+  .ts-toast-ring {
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-90deg);
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  .ts-toast-ring-track {
+    stroke: var(--ts-border);
+  }
+
+  .ts-toast-ring-value {
+    stroke: var(--ts-accent);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    animation: ts-toast-ring var(--ts-toast-duration) linear forwards;
+  }
+
+  .ts-toast-seconds {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ts-text);
+    font-family: var(--ts-font-mono);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ts-toast-progress {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    background: var(--ts-accent);
+    transform-origin: left center;
+    animation: ts-toast-progress var(--ts-toast-duration) linear forwards;
+  }
+
+  .ts-toast[data-paused] :is(.ts-toast-progress, .ts-toast-ring-value) {
+    animation-play-state: paused;
+  }
+
+  .ts-toast-announcer {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @keyframes ts-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(100% * var(--ts-motion-factor))) scale(var(--ts-toast-scale, 1));
+    }
+  }
+
+  @keyframes ts-toast-out {
+    to {
+      opacity: 0;
+      transform: var(--ts-toast-transform) scale(calc(1 - 0.05 * var(--ts-motion-factor)));
+    }
+  }
+
+  @keyframes ts-toast-swipe-out {
+    to {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--ts-toast-offset, 0px)))
+        translateX(calc(var(--ts-toast-swipe, 0px) + 100% * var(--ts-motion-factor)));
+    }
+  }
+
+  @keyframes ts-toast-progress {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes ts-toast-ring {
+    to {
+      stroke-dashoffset: 100;
+    }
+  }
+}

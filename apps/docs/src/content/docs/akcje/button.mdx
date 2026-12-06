@@ -1,0 +1,55 @@
+---
+title: Button
+description: "Przycisk w sześciu wariantach i trzech rozmiarach, z ikonami i stanem ładowania."
+sidebar:
+  order: 1
+---
+
+import { ButtonExample } from "../../../components/Examples.tsx";
+
+`Button` to natywny `<button>` z wariantem, rozmiarem, ikonami i stanem ładowania. Jeden `primary` na widok, `danger` tylko do akcji niszczących, `link` do nawigacji w tekście.
+
+```tsx
+import { Button } from "@tessera/react";
+
+<Button variant="primary" startIcon={<PlusIcon />}>Utwórz fakturę</Button>
+```
+
+<ButtonExample client:visible />
+
+## Anatomia
+
+```tsx
+<Button startIcon={…} endIcon={…}>   // button.ts-button[data-variant][data-size]
+  <span class="ts-button-icon" />    // ikona startowa albo spinner
+  <span class="ts-button-label" />   // etykieta, przy ładowaniu ukryta, ale zajmuje miejsce
+  <span class="ts-button-icon" />    // ikona końcowa
+</Button>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"secondary"` | Styl przycisku. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Wysokość i odstępy. `md` idzie za tokenem `--ts-control-height`, więc reaguje na gęstość. |
+| `startIcon`, `endIcon` | `ReactNode` | — | Ikony przed i po etykiecie, ukryte przed czytnikami ekranu. |
+| `loading` | `boolean` | `false` | Spinner zamiast ikony (albo na etykiecie), stała szerokość, `aria-busy`, blokada kliknięć. Przycisk zostaje w kolejności tabulacji. |
+| `fullWidth` | `boolean` | `false` | Rozciąga przycisk na szerokość kontenera. |
+| `disabled` | `boolean` | `false` | Natywne `disabled`. |
+| `asChild` | `boolean` | `false` | Renderuje dziecko (np. `<a>`) ze stylami i propsami przycisku. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Domyślnie `button`, żeby przycisk w formularzu nie wysyłał go przypadkiem. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja | Aktywuje przycisk (natywnie). |
+
+## Dostępność
+
+- Natywny `<button>`, więc rola, fokus i aktywacja klawiaturą działają bez dodatkowego kodu.
+- Przy `loading` przycisk ma `aria-busy="true"` i `aria-disabled="true"`, ale nie `disabled`, więc fokus nie znika spod klawiatury.
+- Obrys fokusu tylko przy `:focus-visible`, w kolorze `--ts-focus`.
+- Stan wciśnięcia zmienia tło i cień, nie rozmiar. Przy `prefers-reduced-motion` zostaje tylko zmiana koloru.
+- Tekst na każdym wypełnieniu ma kontrast co najmniej 4,5:1 w obu motywach.

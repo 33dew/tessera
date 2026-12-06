@@ -1,0 +1,72 @@
+---
+title: AlertDialog
+description: "Potwierdzenie nieodwracalnej decyzji, z wpisaniem nazwy."
+sidebar:
+  order: 7
+---
+
+import { AlertDialogExample } from "../../../components/Examples.tsx";
+
+`AlertDialog` przerywa pracę, żeby potwierdzić decyzję, której nie da się cofnąć. Fokus startuje na „Anuluj”, a kliknięcie w przyciemnienie nic nie robi. Z `confirmationText` akcja jest wyłączona, dopóki użytkownik nie wpisze dokładnego tekstu, np. nazwy projektu.
+
+<AlertDialogExample client:visible />
+
+```tsx
+<AlertDialog
+  title="Usunąć projekt „northwind-billing”?"
+  description="Tego nie da się cofnąć."
+  confirmLabel="Usuń projekt"
+  confirmationText="northwind-billing"
+  onConfirm={deleteProject}
+  trigger={<Button variant="danger">Usuń projekt</Button>}
+/>
+```
+
+Jeśli akcję można cofnąć, lepszy jest toast z „Cofnij” niż pytanie.
+
+## Anatomia
+
+```tsx
+<AlertDialog.Root>
+  <AlertDialog.Trigger />
+  <AlertDialog.Content>             // div[role=alertdialog][aria-modal].ts-alert-dialog
+    <AlertDialog.Header>
+      <AlertDialog.Icon />
+      <AlertDialog.Title />
+      <AlertDialog.Description />
+    </AlertDialog.Header>
+    <AlertDialog.Body />
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel />        // dostaje fokus po otwarciu
+      <AlertDialog.Action />        // obietnica → spinner, zamknięcie po sukcesie
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Pytanie. |
+| `description` | `ReactNode` | — | Co się stanie i czego nie da się cofnąć. |
+| `confirmLabel`, `confirmIcon` | `ReactNode` | — | Przycisk akcji. |
+| `cancelLabel` | `ReactNode` | `"Cancel"` | Przycisk anulowania. |
+| `onConfirm` | `() => unknown` | — | Akcja; jeśli zwraca obietnicę, przycisk pokazuje spinner, a dialog zamyka się po jej spełnieniu i zostaje otwarty po odrzuceniu. |
+| `variant` | `"danger" \| "primary"` | `"danger"` | Kolor akcji i ikona ostrzeżenia. |
+| `confirmationText` | `string` | — | Tekst do wpisania; wielkość liter ma znaczenie, wklejanie jest dozwolone. |
+| `open`, `defaultOpen`, `onOpenChange` | — | — | Stan. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab / Shift+Tab | Krąży po dialogu. |
+| Enter | Na „Anuluj” zamyka; na akcji ją wykonuje. |
+| Escape | Zamyka bez działania. |
+
+## Dostępność
+
+- `role="alertdialog"`, więc czytnik od razu czyta tytuł i opis.
+- Fokus startuje na bezpiecznym wyborze, nie na akcji niszczącej.
+- Pole potwierdzenia mówi na bieżąco, ile znaków zostało albo że tekst się nie zgadza.

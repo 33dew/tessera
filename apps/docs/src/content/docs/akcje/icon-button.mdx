@@ -1,0 +1,48 @@
+---
+title: IconButton
+description: "Kwadratowy przycisk z samą ikoną i wymaganym aria-label."
+sidebar:
+  order: 2
+---
+
+import { IconButtonExample } from "../../../components/Examples.tsx";
+
+`IconButton` ma te same warianty i rozmiary co `Button`, ale jest kwadratowy i zawiera tylko ikonę. `aria-label` jest wymagany przez typ, więc nie da się go pominąć.
+
+```tsx
+<IconButton aria-label="Odśwież" tooltip shortcut="R"><RefreshIcon /></IconButton>
+```
+
+<IconButtonExample client:visible />
+
+## Anatomia
+
+```tsx
+<IconButton aria-label="…">          // button.ts-button.ts-icon-button
+  <span class="ts-button-icon" />    // ikona (aria-hidden) albo spinner
+</IconButton>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | — | Wymagana nazwa dostępna. |
+| `variant` | jak w `Button` | `"ghost"` | Styl przycisku. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Bok kwadratu. |
+| `loading` | `boolean` | `false` | Spinner zamiast ikony, `aria-busy`. |
+| `asChild` | `boolean` | `false` | Jak w `Button`. |
+| `tooltip` | `boolean \| ReactNode` | — | Podpowiedź: `true` powtarza `aria-label`, tekst pokazuje własną treść (wtedy opisuje przycisk). |
+| `shortcut` | `ReactNode` | — | Skrót w podpowiedzi. |
+| `tooltipSide` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` | Strona podpowiedzi. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja | Aktywuje przycisk. |
+
+## Dostępność
+
+- Ikona jest ukryta przed czytnikami (`aria-hidden`), nazwę daje `aria-label`.
+- Z `tooltip` nazwa jest widoczna także dla osób widzących: po najechaniu i od razu przy fokusie z klawiatury. Gdy podpowiedź powtarza `aria-label`, nie jest dodatkowo podpinana jako opis, więc czytnik nie czyta jej dwa razy.

@@ -1,0 +1,71 @@
+---
+title: Tabs
+description: "Zakładki (APG tabs): podkreślenie, segmenty, układ pionowy, liczniki, przewijanie i RTL."
+sidebar:
+  order: 1
+---
+
+import { TabsExample } from "../../../components/Examples.tsx";
+
+`Tabs` przełączają widoki w obrębie jednej strony. Wariant `underline` służy do sekcji strony, `segmented` do małych przełączników, a `orientation="vertical"` do ustawień. Zakładki mogą mieć licznik i ikonę; gdy się nie mieszczą, lista przewija się z przyciskami i wygaszeniem krawędzi.
+
+<TabsExample client:visible />
+
+```tsx
+<Tabs
+  aria-label="Klient"
+  items={[
+    { value: "overview", label: "Przegląd", content: <Overview /> },
+    { value: "orders", label: "Zamówienia", count: "1 284", content: <Orders /> },
+  ]}
+/>
+
+<Tabs.Root defaultValue="general" orientation="vertical">
+  <Tabs.List aria-label="Ustawienia">
+    <Tabs.Trigger value="general" icon={<GearIcon />}>Ogólne</Tabs.Trigger>
+    <Tabs.Trigger value="members" count={12}>Członkowie</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="general">…</Tabs.Content>
+  <Tabs.Content value="members">…</Tabs.Content>
+</Tabs.Root>
+```
+
+## Anatomia
+
+```tsx
+<Tabs.Root>                        // stan, orientacja, kierunek
+  <Tabs.List>                      // div[role=tablist], aria-orientation
+    <Tabs.Trigger value="a" />     // button[role=tab], aria-selected, aria-controls
+  </Tabs.List>
+  <Tabs.Content value="a" />       // div[role=tabpanel], aria-labelledby, tabIndex=0
+</Tabs.Root>
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root` | `value`, `defaultValue`, `onValueChange` | Wybrana zakładka. |
+| `Root` | `orientation` (`"horizontal"`), `variant` (`"underline" \| "segmented"`) | Układ i wygląd. |
+| `Root` | `activationMode` (`"automatic" \| "manual"`) | Wybór przy fokusie albo dopiero Enterem/Spacją. |
+| `Root` | `dir` | Kierunek; domyślnie dziedziczony z dokumentu. |
+| `List` | `loop` (`true`), `scrollLabels` | Zapętlenie strzałek i nazwy przycisków przewijania. |
+| `Trigger` | `value`, `count`, `icon`, `disabled` | Zakładka. |
+| `Content` | `value`, `forceMount` | Panel; `forceMount` zostawia go w DOM, ukrytego. |
+
+Zakładki wystawiają `data-state` (`active`/`inactive`), `data-disabled` i `data-orientation`, lista `data-overflow-start` i `data-overflow-end`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Wchodzi na wybraną zakładkę, potem do panelu. |
+| ← / → | Poprzednia / następna zakładka (↑ / ↓ w układzie pionowym, odwrotnie w RTL); pomija wyłączone. |
+| Home / End | Pierwsza / ostatnia zakładka. |
+| Enter, Spacja | Wybiera zakładkę w trybie `manual`. |
+
+## Dostępność
+
+- Wzorzec Tabs z WAI-ARIA APG: lista ma jeden przystanek tabulatora (roving tabindex), a panel jest fokusowalny.
+- Tryb `automatic` pasuje, gdy panele renderują się szybko; przy ciężkich panelach użyj `manual`.
+- Przyciski przewijania są tylko dla myszy (`aria-hidden`), bo klawiatura i tak przewija listę do zakładki z fokusem.

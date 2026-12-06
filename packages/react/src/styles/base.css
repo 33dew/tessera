@@ -1,0 +1,7 @@
+@layer tessera.base {
+  .ts-icon {
+    inline-size: var(--ts-icon-size);
+    block-size: var(--ts-icon-size);
+    flex: none;
+  }
+}

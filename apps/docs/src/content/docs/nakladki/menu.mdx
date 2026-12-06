@@ -1,0 +1,85 @@
+---
+title: Menu
+description: "Menu akcji (APG menu button) z grupami, skrótami, zaznaczeniami i podmenu."
+sidebar:
+  order: 4
+---
+
+import { MenuExample } from "../../../components/Examples.tsx";
+
+`Menu` to lista akcji na obiekcie, otwierana przyciskiem. Obsługuje grupy z etykietami, ikony, skróty wyrównane do prawej, separatory, pozycje z zaznaczeniem (checkbox i radio), podmenu, pozycje niszczące i wyłączone.
+
+<MenuExample client:visible />
+
+```tsx
+<Menu.Root>
+  <Menu.Trigger asChild><Button>Akcje</Button></Menu.Trigger>
+  <Menu.Content align="start">
+    <Menu.Item icon={<EditIcon />} shortcut="⌘E" onSelect={edit}>Edytuj</Menu.Item>
+    <Menu.Sub>
+      <Menu.SubTrigger>Przenieś do magazynu</Menu.SubTrigger>
+      <Menu.SubContent>…</Menu.SubContent>
+    </Menu.Sub>
+    <Menu.Separator />
+    <Menu.Item variant="danger" onSelect={confirmDelete}>Usuń</Menu.Item>
+  </Menu.Content>
+</Menu.Root>
+```
+
+## Anatomia
+
+```tsx
+<Menu.Root>
+  <Menu.Trigger />                  // button, aria-haspopup="menu", aria-expanded
+  <Menu.Content>                    // div[role=menu].ts-menu w portalu
+    <Menu.Group>                    // role=group, nazwa z Menu.Label
+      <Menu.Label />
+      <Menu.Item />                 // role=menuitem
+    </Menu.Group>
+    <Menu.CheckboxItem />           // role=menuitemcheckbox, aria-checked
+    <Menu.RadioGroup>
+      <Menu.RadioItem />            // role=menuitemradio, aria-checked
+    </Menu.RadioGroup>
+    <Menu.Separator />              // role=separator
+    <Menu.Sub>
+      <Menu.SubTrigger />           // role=menuitem, aria-haspopup="menu"
+      <Menu.SubContent />
+    </Menu.Sub>
+  </Menu.Content>
+</Menu.Root>
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root`, `Sub` | `open`, `defaultOpen`, `onOpenChange` | Stan menu albo podmenu. |
+| `Content` | `side`, `align`, `sideOffset`, `loop` (`true`) | Położenie i zapętlenie strzałek. |
+| `Item` | `onSelect(event)` | Wybór. `event.preventDefault()` zostawia menu otwarte. |
+| `Item` | `icon`, `shortcut`, `variant` (`"default" \| "danger"`), `disabled`, `textValue` | Wygląd i tekst do wyszukiwania. |
+| `CheckboxItem` | `checked`, `defaultChecked`, `onCheckedChange` | Zaznaczenie. |
+| `RadioGroup` | `value`, `defaultValue`, `onValueChange` | Wybór jednej opcji. |
+| `SubTrigger` | `openDelay` (`150`) | Opóźnienie otwarcia podmenu po najechaniu. |
+
+Pozycje wystawiają `data-highlighted`, `data-disabled`, `data-state` (`checked`/`unchecked`, `open`/`closed`) i `data-variant`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja, ↓ | Na przycisku: otwiera menu na pierwszej pozycji. |
+| ↑ | Na przycisku: otwiera menu na ostatniej pozycji. |
+| ↓ / ↑ | Następna / poprzednia pozycja, z zapętleniem; pomija wyłączone. |
+| Home / End | Pierwsza / ostatnia pozycja. |
+| Litery | Przechodzi do pozycji zaczynającej się od wpisanego tekstu. |
+| Enter, Spacja | Wybiera pozycję. |
+| → | Otwiera podmenu na pierwszej pozycji (← w RTL). |
+| ← | Zamyka podmenu i wraca do jego pozycji. |
+| Escape | Zamyka bieżące (pod)menu; fokus wraca do przycisku. |
+| Tab | Zamyka całe menu. |
+
+## Dostępność
+
+- Wzorzec Menu Button z WAI-ARIA APG: fokus jest na pozycjach (nie `aria-activedescendant`), a mysz i klawiatura dzielą jedno podświetlenie.
+- Podmenu otwiera się po 150 ms najechania, a „bezpieczny trójkąt” trzyma je otwarte, gdy kursor przechodzi do niego po skosie przez inne pozycje.
+- Pozycje niszczące oznaczaj nie tylko kolorem: ikoną i potwierdzeniem w `AlertDialog`.

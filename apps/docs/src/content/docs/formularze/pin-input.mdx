@@ -1,0 +1,56 @@
+---
+title: PinInput
+description: "Kod jednorazowy lub PIN w osobnych polach na każdy znak."
+sidebar:
+  order: 13
+---
+
+import { PinInputExample } from "../../../components/Examples.tsx";
+
+`PinInput` ma po jednym polu na znak. Wpisanie przenosi do następnego pola, Backspace cofa, a wklejenie wypełnia wszystkie pola. Pierwsze pole ma `autocomplete="one-time-code"`, więc system może podpowiedzieć kod z SMS-a.
+
+<PinInputExample client:visible />
+
+## Anatomia
+
+```tsx
+<PinInput>                           // div[role=group].ts-pin-input[data-complete][data-invalid]
+  <input aria-label="Character 1 of 6" />
+  …
+  <span class="ts-pin-input-separator" />  // co groupSize pól
+  <input type="hidden" />            // cały kod, gdy jest name
+</PinInput>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Liczba pól. |
+| `value`, `defaultValue` | `string` | `""` | Kod; puste miejsca to spacje. |
+| `onValueChange` | `(value: string) => void` | — | Zmiana kodu. |
+| `onComplete` | `(value: string) => void` | — | Gdy wszystkie pola są wypełnione. |
+| `type` | `"numeric" \| "alphanumeric"` | `"numeric"` | Dozwolone znaki i klawiatura ekranowa. |
+| `mask` | `boolean` | `false` | Ukrywa znaki jak w haśle. |
+| `groupSize` | `number` | — | Separator co tyle pól. |
+| `otp` | `boolean` | `true` | `autocomplete="one-time-code"` na pierwszym polu. |
+| `getCellLabel` | `(position, length) => string` | „Character n of m” | Nazwa pola. |
+| `name` | `string` | — | Ukryty input z kodem. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| znak | Wpisuje i przechodzi dalej. |
+| Backspace | Czyści pole; w pustym polu cofa i czyści poprzednie. |
+| ← / → | Poprzednie i następne pole. |
+| Home / End | Pierwsze pole / pierwsze puste pole. |
+| Delete | Czyści bieżące pole. |
+| ⌘V / Ctrl+V | Wkleja cały kod (znaki niedozwolone są pomijane). |
+
+## Dostępność
+
+- Grupa ma nazwę z `Field` albo `aria-label`, a każde pole nazwę „znak n z m”.
+- Błąd i opis z `Field` są podłączone do grupy.
+- Stan poprawnego kodu jest dostępny jako `data-complete`; komunikat „zweryfikowano” dodaj w aplikacji.

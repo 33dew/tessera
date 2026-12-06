@@ -1,0 +1,99 @@
+@layer tessera.components {
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu) {
+    --ts-float-x: 0px;
+    --ts-float-y: 0px;
+    z-index: var(--ts-layer-z, var(--ts-z-popover));
+    box-sizing: border-box;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-side="top"] {
+    --ts-float-y: 4px;
+    transform-origin: bottom center;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-side="bottom"] {
+    --ts-float-y: -4px;
+    transform-origin: top center;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-side="left"] {
+    --ts-float-x: 4px;
+    transform-origin: center right;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-side="right"] {
+    --ts-float-x: -4px;
+    transform-origin: center left;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-state="open"] {
+    animation: ts-float-in var(--ts-duration-base) var(--ts-ease);
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-state="closed"] {
+    animation: ts-float-out var(--ts-duration-fast) var(--ts-ease) forwards;
+    pointer-events: none;
+  }
+
+  :is(.ts-popover, .ts-tooltip, .ts-hover-card, .ts-menu)[data-reference-hidden] {
+    visibility: hidden;
+  }
+
+  @keyframes ts-float-in {
+    from {
+      opacity: 0;
+      transform: translate(
+          calc(var(--ts-float-x) * var(--ts-motion-factor)),
+          calc(var(--ts-float-y) * var(--ts-motion-factor))
+        )
+        scale(calc(1 - 0.04 * var(--ts-motion-factor)));
+    }
+  }
+
+  @keyframes ts-float-out {
+    to {
+      opacity: 0;
+      transform: translate(
+          calc(var(--ts-float-x) * var(--ts-motion-factor)),
+          calc(var(--ts-float-y) * var(--ts-motion-factor))
+        )
+        scale(calc(1 - 0.04 * var(--ts-motion-factor)));
+    }
+  }
+
+  :is(.ts-popover-arrow, .ts-hover-card-arrow, .ts-menu-arrow) {
+    --ts-arrow-size: 10px;
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: var(--ts-arrow-size);
+    block-size: var(--ts-arrow-size);
+    background: var(--ts-surface-raised);
+    border: 1px solid var(--ts-border);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  [data-side="bottom"] > :is(.ts-popover-arrow, .ts-hover-card-arrow, .ts-menu-arrow) {
+    top: calc(var(--ts-arrow-size) / -2 - 1px);
+    border-right-width: 0;
+    border-bottom-width: 0;
+  }
+
+  [data-side="top"] > :is(.ts-popover-arrow, .ts-hover-card-arrow, .ts-menu-arrow) {
+    bottom: calc(var(--ts-arrow-size) / -2 - 1px);
+    border-top-width: 0;
+    border-left-width: 0;
+  }
+
+  [data-side="right"] > :is(.ts-popover-arrow, .ts-hover-card-arrow, .ts-menu-arrow) {
+    left: calc(var(--ts-arrow-size) / -2 - 1px);
+    border-top-width: 0;
+    border-right-width: 0;
+  }
+
+  [data-side="left"] > :is(.ts-popover-arrow, .ts-hover-card-arrow, .ts-menu-arrow) {
+    right: calc(var(--ts-arrow-size) / -2 - 1px);
+    border-bottom-width: 0;
+    border-left-width: 0;
+  }
+}

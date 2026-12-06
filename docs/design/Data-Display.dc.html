@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tessera · Data display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4531B0}a:hover{color:#221659}
+.tsr{--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--dur-fast:120ms;--dur-base:180ms;--dur-slow:240ms;--ease:cubic-bezier(0.2,0,0,1);font-family:var(--font-ui);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.tsr *{box-sizing:border-box}
+.tsr.light{--bg:#F6F7F9;--surface:#FFFFFF;--surface-raised:#FFFFFF;--surface-sunken:#EEF0F3;--fill:#EEF0F3;--fill-hover:#E6E9ED;--hover:#F6F7F9;--border:#DDE1E6;--border-strong:#C2C8D0;--border-control:#8A939E;--border-hover:#7A838E;--text:#1B1F24;--text-muted:#5D6570;--text-faint:#8A939E;--accent:#5B43D6;--accent-hover:#4E36C4;--on-accent:#FFFFFF;--accent-soft:#F0EDFE;--accent-text:#4531B0;--focus:#5B43D6;--success:#1E7B3E;--success-soft:#E7F5EC;--success-text:#18653A;--warning:#B45309;--warning-soft:#FEF3E2;--warning-text:#8A4A0B;--danger:#C8312B;--danger-hover:#B02A25;--danger-soft:#FDECEC;--danger-text:#A82520;--info:#1F6FC4;--info-soft:#E8F1FC;--info-text:#1A5DA6;--e1:0 1px 2px rgba(16,20,24,.06),0 1px 1px rgba(16,20,24,.04);--e2:0 6px 16px -4px rgba(16,20,24,.12),0 2px 4px -2px rgba(16,20,24,.06);--e3:0 20px 48px -12px rgba(16,20,24,.22),0 6px 16px -6px rgba(16,20,24,.10)}
+.tsr.dark{--bg:#111315;--surface:#16191C;--surface-raised:#1C2024;--surface-sunken:#0C0E10;--fill:#22272C;--fill-hover:#282E34;--hover:#1C2024;--border:#282E34;--border-strong:#3C444C;--border-control:#6B7580;--border-hover:#7A848F;--text:#EDEFF2;--text-muted:#A9B1BA;--text-faint:#6B7580;--accent:#6E58E8;--accent-hover:#6250DD;--on-accent:#FFFFFF;--accent-soft:#201B3F;--accent-text:#B3A6FF;--focus:#6E58E8;--success:#23824A;--success-soft:#12261A;--success-text:#6DD394;--warning:#A8570A;--warning-soft:#2A1D0B;--warning-text:#F2B65A;--danger:#D13C35;--danger-hover:#BC342E;--danger-soft:#2C1414;--danger-text:#FF8F87;--info:#2A74C9;--info-soft:#0F1E33;--info-text:#79B3F5;--e1:0 1px 2px rgba(0,0,0,.45);--e2:0 8px 20px -4px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);--e3:0 24px 56px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04)}
+.tsr.d-compact{--ctl-h:28px;--ctl-px:8px;--ctl-fs:13px;--ico:14px;--fgap:12px;--chk:14px;--item-h:28px;--row-h:32px;--cell-px:8px;--card-p:16px;--lbl-fs:12px}
+.tsr.d-default{--ctl-h:32px;--ctl-px:12px;--ctl-fs:14px;--ico:16px;--fgap:16px;--chk:16px;--item-h:32px;--row-h:40px;--cell-px:12px;--card-p:20px;--lbl-fs:13px}
+.tsr.d-comfortable{--ctl-h:40px;--ctl-px:14px;--ctl-fs:14px;--ico:20px;--fgap:20px;--chk:18px;--item-h:36px;--row-h:48px;--cell-px:16px;--card-p:24px;--lbl-fs:13px}
+.tsr :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tsr .tf:focus-within{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--accent) !important}
+.tsr .tf input,.tsr .tf textarea{border:0;outline:none;background:transparent;color:inherit;font:inherit;padding:0;margin:0;min-width:0;flex:1}
+.tsr .num{font-variant-numeric:tabular-nums}
+.tsr .mono{font-family:var(--font-mono)}
+.tsr .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tsr .spin{animation:tsr-spin 800ms linear infinite;transform-origin:50% 50%}
+.tsr .ibar{animation:tsr-bar 1400ms var(--ease) infinite}
+@keyframes tsr-spin{to{transform:rotate(360deg)}}
+@keyframes tsr-bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.tsr .spin{animation-duration:1600ms}.tsr .ibar{animation:none}}
+.tsr .doc-h2{margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.tsr .cap{font-family:var(--font-mono);font-size:11px;line-height:16px;color:var(--text-muted)}
+.tsr .th{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.tsr .hue{background:linear-gradient(90deg,#FF0000 0%,#FFFF00 17%,#00FF00 33%,#00FFFF 50%,#0000FF 67%,#FF00FF 83%,#FF0000 100%)}
+.tsr .card{background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.tsr .pop{background:var(--surface-raised);border:1px solid var(--border);border-radius:10px;box-shadow:var(--e2)}
+.tsr .kbd{font-family:var(--font-mono);font-size:11px;line-height:16px;padding:0 5px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;color:var(--text-muted);background:var(--surface-sunken)}
+.tsr .mi{display:flex;align-items:center;gap:8px;min-height:var(--item-h);padding:0 8px;border-radius:4px;font-size:13px;line-height:20px;color:var(--text)}
+.tsr .ib{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tsr .btn{height:32px;padding:0 12px;border-radius:6px;font:500 14px/20px var(--font-ui);display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.tsr .btn-p{background:var(--accent);color:var(--on-accent)}
+.tsr .btn-o{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.tsr .btn-d{background:var(--danger);color:#FFFFFF}
+.tsr .arrow{position:absolute;width:10px;height:10px;background:var(--surface-raised);border:1px solid var(--border);transform:rotate(45deg)}
+.tsr .shim{background:linear-gradient(90deg,var(--fill) 0%,var(--fill-hover) 40%,var(--fill) 80%);background-size:300% 100%;animation:tsr-shim 1400ms linear infinite}
+@keyframes tsr-shim{0%{background-position:100% 0}100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.tsr .shim{animation:none}}
+.tsr.light{--scrim:rgba(16,20,24,.40)}
+.tsr.dark{--scrim:rgba(0,0,0,.62)}
+</style>
+</helmet>
+<div class="tsr {{rootClass}}" style="width: 1440px; min-height: 6600px; background: var(--bg); color: var(--text); padding: 64px 64px 96px; display: flex; flex-direction: column; gap: 72px">
+
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="var(--text)"></rect><rect x="15" y="1" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="1" y="15" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="15" y="15" width="12" height="12" rx="3" fill="var(--accent)"></rect></svg>
+<span style="font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em">Tessera</span>
+<span class="mono" style="font-size: 12px; line-height: 16px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; margin-left: 4px">v0.1.0</span>
+</div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted)">
+<span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--accent)"></span>{{themeLabel}}</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">{{densityLabel}} density</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">Board 5 of 7</span>
+</div>
+</div>
+<h1 style="margin: 0; font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em">Data display</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); max-width: 900px">Components that show information rather than collect it: containers, labels, people, numbers, progress, lists of facts and events, placeholders, and a simple table. Numbers are always tabular and right-aligned.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; line-height: 20px; color: var(--text-muted)"><span>01 Card</span><span>02 Badge · Chip · Kbd</span><span>03 Avatar · AvatarGroup</span><span>04 Stat</span><span>05 Meter · Progress</span><span>06 DescriptionList · Timeline · EmptyState · Skeleton</span><span>07 Table</span></div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">01</span><h2 class="doc-h2">Card</h2></div><p style="margin: 0; color: var(--text-muted)">Header, body and footer slots, four elevations. Padding follows the card-padding density token.</p></div>
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{elevCards}}" as="c" hint-placeholder-count="4">
+<article style="background: var(--{{c.surface}}); border: 1px solid var(--border); border-radius: {{c.radius}}; box-shadow: {{c.shadow}}; display: flex; flex-direction: column">
+<header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: var(--card-p) var(--card-p) 12px"><div style="display: flex; flex-direction: column"><span class="cap">{{c.level}}</span><h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">{{c.title}}</h3><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{c.sub}}</span></div><button type="button" class="ib" aria-label="More actions for {{c.title}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button></header>
+<div style="padding: 0 var(--card-p) var(--card-p); display: flex; flex-direction: column; gap: 4px"><span class="num" style="font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">{{c.value}}</span><span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">{{c.body}}</span></div>
+<footer style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--card-p); border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted)"><span>{{c.foot}}</span><a href="#" style="color: var(--accent-text); font-weight: 500; text-decoration: none">Open</a></footer>
+</article>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: start">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600">Clickable card · states</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{clickCards}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">{{c.state}}</span>
+<a href="#" aria-disabled="{{c.dis}}" aria-current="{{c.cur}}" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px; text-decoration: none; color: var(--text); {{c.css}}">
+<span style="width: 36px; height: 36px; border-radius: 6px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--fill); color: {{c.iconColor}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.box}}"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px; color: {{c.titleColor}}">Warsaw · WAW-1</span><span class="num" style="font-size: 12px; line-height: 16px; color: var(--text-muted)">412 open orders · cut-off 14:00</span></span>
+<sc-if value="{{c.check}}" hint-placeholder-val="{{ false }}"><span style="width: 18px; height: 18px; border-radius: 9999px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span></sc-if>
+<sc-if value="{{c.arrow}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px"><path d="m9 18 6-6-6-6"></path></svg></sc-if>
+</a></div>
+</sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">The whole card is one link; nested buttons are not allowed. Hover raises to e1 and darkens the border; selected uses the accent border plus a check; disabled drops the arrow and fades.</span>
+</div>
+<article class="card" style="overflow: hidden; display: flex; flex-direction: column">
+<div role="img" aria-label="Thumbnail of the November revenue report: bars rising toward the end of the month" style="height: 168px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); display: flex; align-items: flex-end; gap: 6px; padding: 20px 20px 0">
+<sc-for list="{{mediaBars}}" as="b" hint-placeholder-count="14"><span style="flex: 1; height: {{b.h}}%; background: {{b.c}}; border-radius: 4px 4px 0 0"></span></sc-for>
+</div>
+<div style="padding: var(--card-p); display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 8px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--success-soft); color: var(--success-text); font-size: 12px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg>Ready</span><span style="font-size: 12px; color: var(--text-muted)">Generated 1 Dec, 06:00</span></div><h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Revenue report · November 2026</h3><span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">€ 482,910 across 1,284 orders. Enterprise plans drove 46% of revenue.</span></div>
+<footer style="display: flex; gap: 8px; padding: 0 var(--card-p) var(--card-p)"><button type="button" class="btn btn-o" style="height: 28px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.download}}"></path></svg>PDF</button><button type="button" class="btn btn-o" style="height: 28px; font-size: 13px">Share</button></footer>
+</article>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">02</span><h2 class="doc-h2">Badge, Chip and Kbd</h2></div><p style="margin: 0; color: var(--text-muted)">Badges label status and are not interactive. Chips are interactive: removable values and toggle filters. Kbd shows keys.</p></div>
+<div class="card" style="overflow: hidden">
+<div style="display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: 12px; padding: 10px 24px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)"><span class="th">Status</span><span class="th">Solid</span><span class="th">Soft</span><span class="th">Soft · dot</span><span class="th">Small · count</span><span class="th">In a sentence</span></div>
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0 24px; height: 52px; align-items: center; border-bottom: 1px solid var(--border)">
+<span style="font-weight: 500; font-size: 13px">{{b.name}}</span>
+<span><span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 4px; background: var(--{{b.key}}); color: {{b.onSolid}}; font-size: 12px; line-height: 16px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</span></span>
+<span><span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 4px; background: var(--{{b.soft}}); color: var(--{{b.text}}); font-size: 12px; line-height: 16px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</span></span>
+<span><span style="display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; line-height: 16px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--{{b.key}})"></span>{{b.label}}</span></span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><span style="display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 4px; background: var(--{{b.soft}}); color: var(--{{b.text}}); font-size: 11px; line-height: 16px; font-weight: 600">{{b.short}}</span><span class="num" style="min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--{{b.key}}); color: {{b.onSolid}}; font-size: 11px; line-height: 18px; font-weight: 600; text-align: center">{{b.count}}</span></span>
+<span style="font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span class="mono" style="color: var(--text)">{{b.subject}}</span> is <span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; border-radius: 4px; background: var(--{{b.soft}}); color: var(--{{b.text}}); font-size: 12px; font-weight: 500; vertical-align: 1px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>{{b.label}}</span></span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 600">Chip</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">toggle filters · default · hover · selected · focus-visible · disabled</span>
+<div role="group" aria-label="Filter by status" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{filterChips}}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{c.on}}" disabled="{{c.dis}}" style="height: 28px; padding: 0 10px; border-radius: 9999px; font: 500 13px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 6px; {{c.css}}"><sc-if value="{{c.onB}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if>{{c.label}}<span class="num" style="font-size: 11px; color: {{c.countColor}}">{{c.n}}</span></button></sc-for>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">removable · applied filters</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<sc-for list="{{removeChips}}" as="c" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 2px 0 10px; border-radius: 9999px; background: var(--fill); font-size: 13px; line-height: 20px; gap: 4px"><span style="color: var(--text-muted)">{{c.k}}:</span><span style="font-weight: 500">{{c.v}}</span><button type="button" aria-label="Remove filter {{c.k}}: {{c.v}}" style="width: 24px; height: 24px; border: 0; padding: 0; border-radius: 9999px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></sc-for>
+<button type="button" style="height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">Clear all</button>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">with avatar · assignees</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{personChips}}" as="c" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 2px 0 2px; border-radius: 9999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; line-height: 20px; gap: 6px"><span style="width: 22px; height: 22px; border-radius: 9999px; background: {{c.bg}}; color: {{c.fg}}; font: 600 10px/22px var(--font-ui); text-align: center">{{c.i}}</span><span style="font-weight: 500">{{c.n}}</span><button type="button" aria-label="Remove {{c.n}}" style="width: 22px; height: 22px; border: 0; padding: 0; border-radius: 9999px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></sc-for>
+</div></div>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600">Kbd</span>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><kbd class="kbd" style="font-size: 11px">Esc</kbd><kbd class="kbd">↵</kbd><kbd class="kbd">Tab</kbd><span style="display: inline-flex; gap: 3px; align-items: center"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span><span style="display: inline-flex; gap: 3px; align-items: center; font-size: 11px; color: var(--text-muted)"><kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">Shift</kbd>+<kbd class="kbd">P</kbd></span><span style="display: inline-flex; gap: 3px; align-items: center; font-size: 11px; color: var(--text-muted)"><kbd class="kbd">G</kbd>then<kbd class="kbd">O</kbd></span></div>
+<div style="display: flex; gap: 16px; align-items: center"><span class="cap">sizes</span><kbd class="kbd" style="font-size: 10px; line-height: 14px; padding: 0 4px">⌘K</kbd><kbd class="kbd">⌘K</kbd><kbd class="kbd" style="font-size: 13px; line-height: 20px; padding: 1px 7px">⌘K</kbd></div>
+<p style="margin: 0; font-size: 13px; line-height: 22px; color: var(--text-muted)">Press <kbd class="kbd">⌘</kbd> <kbd class="kbd">K</kbd> to search, or <kbd class="kbd">?</kbd> for all shortcuts. Mac shows ⌘ ⌥ ⇧; Windows and Linux show Ctrl, Alt, Shift in words.</p>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">JetBrains Mono 11px, 1px border with a 2px bottom edge, sunken fill. Uses the &lt;kbd&gt; element.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">03</span><h2 class="doc-h2">Avatar and AvatarGroup</h2></div><p style="margin: 0; color: var(--text-muted)">Image, then initials, then a person icon. Status dots differ in shape as well as colour.</p></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600">Sizes · image · initials · broken image</span>
+<sc-for list="{{avatarRows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-end; gap: 16px"><span class="cap" style="width: 76px">{{r.name}}</span>
+<sc-for list="{{r.sizes}}" as="a" hint-placeholder-count="6"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span role="img" aria-label="{{a.alt}}" style="width: {{a.s}}px; height: {{a.s}}px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font: 600 {{a.fs}}px/1 var(--font-ui); flex: none; {{a.css}}"><sc-if value="{{a.img}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#C9BFE8"></rect><circle cx="20" cy="16" r="7" fill="#6B5BA8"></circle><path d="M6 40a14 13 0 0 1 28 0Z" fill="#6B5BA8"></path></svg></sc-if><sc-if value="{{a.txt}}" hint-placeholder-val="{{ true }}">{{a.t}}</sc-if><sc-if value="{{a.icon}}" hint-placeholder-val="{{ false }}"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.user}}"></path></svg></sc-if></span><span class="mono num" style="font-size: 10px; color: var(--text-muted)">{{a.s}}</span></span></sc-for>
+</div>
+</sc-for>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Image avatars here are placeholders. Initials use the person's colour from data-1…8, picked by a hash of their ID so it never changes.</span>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600">Status</span>
+<sc-for list="{{presence}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px"><span style="position: relative; width: 40px; height: 40px; border-radius: 9999px; background: {{p.bg}}; color: {{p.fg}}; font: 600 14px/40px var(--font-ui); text-align: center; flex: none">{{p.i}}<span aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 9999px; border: 2px solid var(--surface); box-sizing: content-box; display: inline-flex; align-items: center; justify-content: center; {{p.dot}}"><sc-if value="{{p.bar}}" hint-placeholder-val="{{ false }}"><span style="width: 6px; height: 2px; background: #FFFFFF; border-radius: 1px"></span></sc-if></span></span><span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500">{{p.name}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{p.label}} · {{p.desc}}</span></span></div>
+</sc-for>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 600">AvatarGroup</span>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">{{g.note}}</span>
+<div role="group" aria-label="{{g.aria}}" style="display: flex; align-items: center">
+<sc-for list="{{g.people}}" as="p" hint-placeholder-count="4"><span title="{{p.n}}" style="width: {{g.s}}px; height: {{g.s}}px; border-radius: 9999px; background: {{p.bg}}; color: {{p.fg}}; font: 600 {{g.fs}}px/{{g.s}}px var(--font-ui); text-align: center; box-shadow: 0 0 0 2px var(--surface); margin-left: -{{g.overlap}}px; flex: none">{{p.i}}</span></sc-for>
+<button type="button" aria-label="Show 5 more people" style="width: {{g.s}}px; height: {{g.s}}px; border-radius: 9999px; border: 0; padding: 0; background: var(--fill-hover); color: var(--text); font: 600 {{g.fs}}px/{{g.s}}px var(--font-ui); box-shadow: 0 0 0 2px var(--surface); margin-left: -{{g.overlap}}px">+5</button>
+</div></div>
+</sc-for>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Max 4 faces, then +N. A 2px surface ring separates overlaps. +N opens a popover listing everyone.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">04</span><h2 class="doc-h2">Stat</h2></div><p style="margin: 0; color: var(--text-muted)">KPI cards. The trend says whether the change is good, not just its direction: arrow + sign + word, then colour.</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<article class="card" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-muted)">{{s.label}}</h3><span class="cap">{{s.period}}</span></div>
+<span class="num" style="font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">{{s.value}}</span>
+<div style="display: flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px"><span style="display: inline-flex; align-items: center; gap: 2px; height: 20px; padding: 0 6px 0 4px; border-radius: 4px; background: var(--{{s.tone}}-soft); color: var(--{{s.tone}}-text); font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.arrow}}"></path></svg><span class="num">{{s.delta}}</span></span><span style="color: var(--text-muted)">{{s.note}}</span></div>
+<svg width="100%" height="44" viewBox="0 0 200 44" preserveAspectRatio="none" role="img" aria-label="{{s.aria}}" style="margin-top: 8px"><path d="{{s.area}}" fill="{{s.color}}" opacity=".12"></path><path d="{{s.line}}" fill="none" stroke="{{s.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; line-height: 16px; color: var(--text-muted)" class="num"><span>{{s.from}}</span><span>{{s.to}}</span></div>
+</article>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<article class="card" aria-busy="true" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 10px"><span class="cap">loading</span><span class="shim" style="height: 12px; width: 50%; border-radius: 4px"></span><span class="shim" style="height: 28px; width: 70%; border-radius: 6px"></span><span class="shim" style="height: 44px; border-radius: 6px"></span></article>
+<article class="card" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 6px"><span class="cap">no data yet</span><h3 style="margin: 0; font-size: 13px; font-weight: 500; color: var(--text-muted)">Net revenue retention</h3><span class="num" style="font-size: 28px; line-height: 34px; font-weight: 600; color: var(--text-muted)">—</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Needs 12 months of billing. Available from March 2027.</span></article>
+<article class="card" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 6px"><span class="cap">error</span><h3 style="margin: 0; font-size: 13px; font-weight: 500; color: var(--text-muted)">Stripe balance</h3><span style="display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--danger-text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.alert}}"></path></svg>Couldn't load. Last value € 18,240.55 at 06:00.</span><button type="button" class="btn btn-o" style="align-self: flex-start; height: 28px; font-size: 13px; margin-top: 4px">Retry</button></article>
+<article class="card" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 4px"><span class="cap">compact · inline row</span>
+<sc-for list="{{miniStats}}" as="m" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 13px; color: var(--text-muted)">{{m.k}}</span><span style="display: inline-flex; gap: 8px; align-items: baseline"><span class="num" style="font-size: 14px; font-weight: 600">{{m.v}}</span><span class="num" style="font-size: 12px; color: var(--{{m.tone}}-text)">{{m.d}}</span></span></div></sc-for>
+</article>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">05</span><h2 class="doc-h2">Meter</h2></div><p style="margin: 0; color: var(--text-muted)">A measurement within a known range. Thresholds mark where it turns warning (80%) and danger (95%).</p></div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{meters}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span id="mt-{{m.id}}" style="font-size: 13px; font-weight: 500">{{m.label}}</span><span class="num" style="font-size: 13px"><span style="font-weight: 600">{{m.value}}</span> <span style="color: var(--text-muted)">of {{m.max}}</span></span></div>
+<div role="meter" aria-labelledby="mt-{{m.id}}" aria-valuenow="{{m.pct}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{m.valuetext}}" style="position: relative; height: 8px; border-radius: 4px; background: var(--fill-hover)">
+<span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.pct}}%; border-radius: 4px; background: var(--{{m.tone}})"></span>
+<span aria-hidden="true" style="position: absolute; left: 80%; top: -3px; bottom: -3px; width: 2px; background: var(--surface); box-shadow: 0 0 0 1px var(--border-strong)"></span>
+<span aria-hidden="true" style="position: absolute; left: 95%; top: -3px; bottom: -3px; width: 2px; background: var(--surface); box-shadow: 0 0 0 1px var(--border-strong)"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; line-height: 16px"><span style="display: inline-flex; gap: 6px; align-items: center; color: var(--{{m.textTone}})"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>{{m.status}}</span><span class="num" style="color: var(--text-muted)">{{m.pctLabel}}</span></div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 16px; font-size: 11px; line-height: 16px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px"><span>Tick marks at 80% and 95%</span><span>Fill colour follows the zone; the status line repeats it in words</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">05</span><h2 class="doc-h2">Progress</h2></div><p style="margin: 0; color: var(--text-muted)">How far a task has got. Always accent; outcome colours only when it ends.</p></div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><span id="pg-1" style="font-size: 13px; font-weight: 500">Uploading receipts-q3.zip</span><span class="num" style="font-size: 13px; color: var(--text-muted)">64% · 11.8 of 18.4 MB · 9s left</span></div><div role="progressbar" aria-labelledby="pg-1" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="height: 4px; border-radius: 2px; background: var(--fill-hover); overflow: hidden"><span style="display: block; height: 100%; width: 64%; background: var(--accent); border-radius: 2px"></span></div><span class="cap">determinate · 4px</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><span id="pg-2" style="font-size: 13px; font-weight: 500">Reconciling payments with your bank</span><span style="font-size: 13px; color: var(--text-muted)">Usually under a minute</span></div><div role="progressbar" aria-labelledby="pg-2" aria-busy="true" style="position: relative; height: 4px; border-radius: 2px; background: var(--fill-hover); overflow: hidden"><span class="ibar" style="position: absolute; left: 0; top: 0; bottom: 0; width: 40%; background: var(--accent); border-radius: 2px"></span></div><span class="cap">indeterminate · reduced motion shows a static 40% pulse-free bar</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between"><span id="pg-3" style="font-size: 13px; font-weight: 500">Workspace setup</span><span class="num" style="font-size: 13px; color: var(--text-muted)">Step 3 of 5 · Warehouses</span></div><div role="progressbar" aria-labelledby="pg-3" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5" aria-valuetext="Step 3 of 5" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 6px; border-radius: 3px; background: var(--accent)"></span><span style="height: 6px; border-radius: 3px; background: var(--accent)"></span><span style="height: 6px; border-radius: 3px; background: var(--accent); opacity: .45"></span><span style="height: 6px; border-radius: 3px; background: var(--fill-hover)"></span><span style="height: 6px; border-radius: 3px; background: var(--fill-hover)"></span></div><span class="cap">segmented · current segment at 45%</span></div>
+<div style="display: flex; gap: 24px; align-items: center; border-top: 1px solid var(--border); padding-top: 20px">
+<sc-for list="{{rings}}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center"><svg width="36" height="36" viewBox="0 0 36 36" role="progressbar" aria-valuenow="{{r.pct}}" aria-valuemin="0" aria-valuemax="100" aria-label="{{r.label}}" style="transform: rotate(-90deg)"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--fill-hover)" stroke-width="3"></circle><circle cx="18" cy="18" r="15" fill="none" stroke="var(--{{r.tone}})" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="{{r.off}}"></circle></svg><span style="display: flex; flex-direction: column"><span class="num" style="font-size: 13px; font-weight: 600">{{r.text}}</span><span style="font-size: 12px; color: var(--text-muted)">{{r.label}}</span></span></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">06</span><h2 class="doc-h2">DescriptionList, Timeline, EmptyState and Skeleton</h2></div><p style="margin: 0; color: var(--text-muted)">Facts about one object, what happened to it, what to do when there's nothing yet, and what loading looks like.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 13px; font-weight: 600">DescriptionList · one column</span><span class="cap">label 160px · muted</span></div>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<sc-for list="{{dl1}}" as="d" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 160px 1fr auto; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items: center; font-size: 13px"><dt style="color: var(--text-muted)">{{d.k}}</dt><dd style="margin: 0" class="{{d.cls}}">{{d.v}}</dd><span style="display: inline-flex">
+<sc-if value="{{d.copy}}" hint-placeholder-val="{{ false }}"><button type="button" class="ib" aria-label="Copy {{d.k}}" style="width: 24px; height: 24px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.copy}}"></path></svg></button></sc-if></span></div></sc-for>
+</dl>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 13px; font-weight: 600">DescriptionList · two columns</span><span class="cap">stacked label above value</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px">
+<sc-for list="{{dl2}}" as="d" hint-placeholder-count="8"><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border)"><dt style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{d.k}}</dt><dd style="margin: 0; font-size: 14px; line-height: 20px" class="{{d.cls}}">{{d.v}}</dd></div></sc-for>
+</dl>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 13px; font-weight: 600">Timeline · order activity</span><a href="#" style="font-size: 12px; color: var(--accent-text); text-decoration: none; font-weight: 500">View all 18 events</a></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{timeline}}" as="t" hint-placeholder-count="6">
+<li style="display: grid; grid-template-columns: 28px 1fr; gap: 12px">
+<div style="display: flex; flex-direction: column; align-items: center"><span style="width: 28px; height: 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; flex: none; font: 600 10px/1 var(--font-ui); {{t.css}}"><sc-if value="{{t.icon}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></sc-if><sc-if value="{{t.initials}}" hint-placeholder-val="{{ false }}">{{t.initials}}</sc-if></span><span style="flex: 1; width: 1px; min-height: 12px; background: {{t.line}}; margin: 4px 0"></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 20px"><span><span style="font-weight: 600">{{t.who}}</span> <span style="color: var(--text-muted)">{{t.what}}</span> <span style="font-weight: 500">{{t.obj}}</span></span><time class="num" style="font-size: 12px; color: var(--text-muted); white-space: nowrap">{{t.when}}</time></div>
+<sc-if value="{{t.comment}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-sunken); font-size: 13px; line-height: 20px">{{t.comment}}</div></sc-if>
+<sc-if value="{{t.change}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted)"><span style="text-decoration: line-through">{{t.from}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="color: var(--text); font-weight: 500">{{t.to}}</span></span></sc-if>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 40px 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 48px; height: 48px; border-radius: 10px; background: var(--fill); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg></span>
+<h3 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">No invoices yet</h3>
+<p style="margin: 0; max-width: 340px; font-size: 13px; line-height: 20px; color: var(--text-muted)">Invoices you create or import from Stripe appear here, with their payment status.</p>
+<div style="display: flex; gap: 8px; margin-top: 10px"><button type="button" class="btn btn-p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Create invoice</button><button type="button" class="btn btn-o">Import from Stripe</button></div>
+<a href="#" style="font-size: 12px; color: var(--accent-text); margin-top: 4px">How invoicing works</a>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><span style="font-size: 13px; font-weight: 600">No matches</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">No orders match 3 filters.</span><button type="button" style="height: 28px; border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">Clear filters</button></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.lock}}"></path></svg><span style="font-size: 13px; font-weight: 600">No access</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Ask an owner for the Finance role.</span><button type="button" style="height: 28px; border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">Request access</button></div>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start">
+<div class="card" aria-busy="true" aria-label="Loading customer" style="padding: var(--card-p); display: flex; flex-direction: column; gap: 14px">
+<span class="cap">Skeleton · card</span>
+<div style="display: flex; gap: 12px; align-items: center"><span class="shim" style="width: 40px; height: 40px; border-radius: 9999px"></span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="shim" style="height: 12px; width: 60%; border-radius: 4px"></span><span class="shim" style="height: 10px; width: 40%; border-radius: 4px"></span></div></div>
+<span class="shim" style="height: 10px; width: 100%; border-radius: 4px"></span><span class="shim" style="height: 10px; width: 92%; border-radius: 4px"></span><span class="shim" style="height: 10px; width: 70%; border-radius: 4px"></span>
+<div style="display: flex; gap: 8px"><span class="shim" style="height: 28px; width: 88px; border-radius: 6px"></span><span class="shim" style="height: 28px; width: 72px; border-radius: 6px"></span></div>
+</div>
+<div class="card" aria-busy="true" aria-label="Loading orders" style="overflow: hidden">
+<div style="display: grid; grid-template-columns: 40px 1.2fr 1.6fr 1fr 1fr; height: 36px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)" class="th"><span></span><span>Order</span><span>Customer</span><span>Status</span><span style="text-align: right">Total</span></div>
+<sc-for list="{{skelRows}}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 40px 1.2fr 1.6fr 1fr 1fr; height: var(--row-h); align-items: center; padding: 0 12px; border-bottom: 1px solid var(--border)"><span class="shim" style="width: 16px; height: 16px; border-radius: 4px"></span><span class="shim" style="height: 10px; width: {{r.a}}%; border-radius: 4px"></span><span class="shim" style="height: 10px; width: {{r.b}}%; border-radius: 4px"></span><span class="shim" style="height: 18px; width: 64px; border-radius: 4px"></span><span style="display: flex; justify-content: flex-end"><span class="shim" style="height: 10px; width: {{r.c}}%; border-radius: 4px"></span></span></div></sc-for>
+<div style="padding: 8px 12px; font-size: 12px; color: var(--text-muted)">Skeletons keep the real layout, shimmer at 1.4s, and become static with reduced motion. Show after 300ms; never for less.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">07</span><h2 class="doc-h2">Table</h2></div><p style="margin: 0; color: var(--text-muted)">For up to a few hundred rows without editing. Anything bigger, or editable, is DataGrid (board 6).</p></div>
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--accent-soft)">
+<span style="display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--accent-text)"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></span><span class="num">3 selected</span><span style="font-weight: 400">· € 24,401.10</span></span>
+<span style="flex: 1"></span>
+<button type="button" class="btn btn-o" style="height: 28px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.mail}}"></path></svg>Send reminders</button>
+<button type="button" class="btn btn-o" style="height: 28px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Export</button>
+<button type="button" class="btn" style="height: 28px; font-size: 13px; background: transparent; color: var(--danger-text)">Void</button>
+<button type="button" class="ib" aria-label="Clear selection"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button>
+</div>
+<div style="height: 460px; overflow: hidden; position: relative">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--ctl-fs)">
+<caption class="sr-only">Invoices, sorted by due date ascending</caption>
+<thead><tr>
+<th scope="col" style="position: sticky; top: 0; z-index: 1; width: 44px; height: 36px; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); box-shadow: 0 2px 4px -2px rgba(16,20,24,.12); text-align: left"><span class="sr-only">Select</span><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; vertical-align: middle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"></path></svg></span></th>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><th scope="col" aria-sort="{{c.sort}}" style="position: sticky; top: 0; z-index: 1; height: 36px; padding: 0 var(--cell-px); background: var(--surface-sunken); border-bottom: 1px solid var(--border); box-shadow: 0 2px 4px -2px rgba(16,20,24,.12); text-align: {{c.align}}; white-space: nowrap"><button type="button" style="border: 0; padding: 0; background: transparent; font: 600 11px/16px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: {{c.color}}; display: inline-flex; gap: 4px; align-items: center; {{c.btnCss}}">{{c.label}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: {{c.iconOp}}"><path d="{{c.icon}}"></path></svg></button></th></sc-for>
+<th scope="col" style="position: sticky; top: 0; z-index: 1; width: 44px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); box-shadow: 0 2px 4px -2px rgba(16,20,24,.12)"><span class="sr-only">Actions</span></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr aria-selected="{{r.sel}}" style="{{r.css}}">
+<td style="height: var(--row-h); padding: 0 12px; border-bottom: 1px solid var(--border); {{r.first}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; {{r.box}}"><sc-if value="{{r.selB}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if></span><span class="sr-only">Select {{r.id}}</span></td>
+<td class="mono" style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border); font-size: 12px; white-space: nowrap"><a href="#" style="color: var(--text); text-decoration: none; font-weight: 500">{{r.id}}</a></td>
+<td style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border); white-space: nowrap; max-width: 240px; overflow: hidden; text-overflow: ellipsis">{{r.customer}}</td>
+<td class="num" style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border); color: var(--text-muted); white-space: nowrap">{{r.issued}}</td>
+<td class="num" style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border); white-space: nowrap; font-weight: {{r.dueWeight}}">{{r.due}}</td>
+<td style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border)"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px 0 4px; border-radius: 4px; background: var(--{{r.tone}}-soft); color: var(--{{r.tone}}-text); font-size: 12px; font-weight: 500; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.status}}</span></td>
+<td class="num" style="padding: 0 var(--cell-px); border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; font-weight: 500">{{r.amount}}</td>
+<td style="padding: 0 6px; border-bottom: 1px solid var(--border); text-align: right"><button type="button" class="ib" aria-label="Actions for {{r.id}}" style="width: 24px; height: 24px; opacity: {{r.actOp}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button></td>
+</tr>
+</sc-for>
+</tbody>
+<tfoot><tr style="background: var(--surface-sunken)">
+<th scope="row" colspan="3" style="position: sticky; bottom: 0; background: var(--surface-sunken); height: 40px; padding: 0 12px; text-align: left; font-size: 13px; font-weight: 600; border-top: 1px solid var(--border-strong)">Total · 42 invoices</th>
+<td class="num" style="position: sticky; bottom: 0; background: var(--surface-sunken); padding: 0 var(--cell-px); border-top: 1px solid var(--border-strong); font-size: 12px; color: var(--text-muted)">Paid € 98,204.00</td>
+<td class="num" style="position: sticky; bottom: 0; background: var(--surface-sunken); padding: 0 var(--cell-px); border-top: 1px solid var(--border-strong); font-size: 12px; color: var(--warning-text)">Overdue € 14,890.55</td><td style="position: sticky; bottom: 0; background: var(--surface-sunken); border-top: 1px solid var(--border-strong)"></td>
+<td class="num" style="position: sticky; bottom: 0; background: var(--surface-sunken); padding: 0 var(--cell-px); border-top: 1px solid var(--border-strong); text-align: right; font-weight: 600; font-size: 14px">€ 152,318.75</td>
+<td style="position: sticky; bottom: 0; background: var(--surface-sunken); width: 44px; border-top: 1px solid var(--border-strong)"></td>
+</tr></tfoot>
+</table>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted)"><span class="num">1–10 of 42</span><span style="display: inline-flex; gap: 4px"><button type="button" class="ib" aria-label="Previous page" disabled="disabled" style="color: var(--text-faint)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="ib" aria-label="Next page" style="color: var(--text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start">
+<div class="card" style="overflow: hidden">
+<div class="th" style="display: grid; grid-template-columns: 1fr 1fr 90px; height: 36px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)"><span>Invoice</span><span>Status</span><span style="text-align: right">Amount</span></div>
+<div style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg><span style="font-size: 13px; font-weight: 600">No overdue invoices</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Everything due before today is paid.</span></div>
+<div class="cap" style="padding: 0 12px 10px">empty · header stays so the shape is clear</div>
+</div>
+<div class="card" style="overflow: hidden" aria-busy="true">
+<div class="th" style="display: grid; grid-template-columns: 1fr 1fr 90px; height: 36px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)"><span>Invoice</span><span>Status</span><span style="text-align: right">Amount</span></div>
+<div style="position: relative">
+<sc-for list="{{reloadRows}}" as="r" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 1fr 1fr 90px; height: 40px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px; opacity: .5"><span class="mono" style="font-size: 12px">{{r.id}}</span><span>{{r.status}}</span><span class="num" style="text-align: right">{{r.amount}}</span></div></sc-for>
+<span class="ibar" style="position: absolute; left: 0; top: -1px; height: 2px; width: 40%; background: var(--accent)"></span>
+</div>
+<div class="cap" style="padding: 8px 12px 10px">refetching · old rows dimmed, 2px bar under header</div>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Table rules</span>
+<sc-for list="{{tableRules}}" as="a" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 12px; font-weight: 600">{{a.name}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{a.spec}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--text-muted)"><span>Tessera · Data display</span><span class="mono">@tessera/react · Card · Badge · Chip · Kbd · Avatar · Stat · Meter · Progress · DescriptionList · Timeline · EmptyState · Skeleton · Table</span></footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"density":{"editor":"enum","options":["compact","default","comfortable"],"default":"default","section":"Theme"},"$preview":{"width":1440,"height":6600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var dark = (this.props.theme ?? 'light') === 'dark';
+    var density = this.props.density ?? 'default';
+    var ic = {
+      plus: 'M12 5v14M5 12h14', check: 'M20 6 9 17l-5-5', x: 'M18 6 6 18M6 6l12 12', more: 'M5 12h.01M12 12h.01M19 12h.01',
+      search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3', info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-4M12 8h.01',
+      alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01',
+      xcircle: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM15 9l-6 6M9 9l6 6', minusc: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12h8',
+      clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2', box: 'M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4M12 11v10',
+      download: 'M12 3v12M7 10l5 5 5-5M5 21h14', copy: 'M9 9h11v11H9ZM5 15H4V4h11v1', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',
+      receipt: 'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6', lock: 'M7 11h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4',
+      mail: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3 7l9 6 9-6', up: 'M7 17 17 7M8 7h9v9', down: 'M7 7l10 10M17 8v9H8',
+      truck: 'M3 6h11v10H3ZM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z', edit: 'M4 20h4L19 9l-4-4L4 16Z',
+      card: 'M3 6h18v12H3ZM3 10h18', sparkle: 'M12 3v4M12 17v4M3 12h4M17 12h4', star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7Z'
+    };
+    var dl = ['#5B43D6','#C27A0E','#2F7FD8','#00897B','#9446C4','#5E9A22','#E0609A','#B4531B'];
+    var dd = ['#7C68F0','#D08C22','#4C9BF0','#1FB3A1','#B26AE6','#6FAA2E','#E46CB4','#E0702E'];
+    var dc = dark ? dd : dl;
+    var elevCards = [
+      { level: 'e0 · flat', surface: 'surface', radius: '10px', shadow: 'none', title: 'Open invoices', sub: 'Northwind Billing', value: '€ 152,318.75', body: '42 invoices, 6 overdue', foot: 'Updated 2 min ago' },
+      { level: 'e1 · raised', surface: 'surface-raised', radius: '10px', shadow: 'var(--e1)', title: 'Shipments today', sub: 'All warehouses', value: '318', body: '204 picked, 114 waiting', foot: 'Cut-off 14:00' },
+      { level: 'e2 · floating', surface: 'surface-raised', radius: '10px', shadow: 'var(--e2)', title: 'Refund requests', sub: 'Last 7 days', value: '23', body: '€ 3,912.40 pending', foot: 'Oldest: 3 days' },
+      { level: 'e3 · overlay', surface: 'surface-raised', radius: '14px', shadow: 'var(--e3)', title: 'Payout', sub: 'Stripe · EUR', value: '€ 18,240.55', body: 'Arrives Tue 8 Dec', foot: 'Bank •••• 2041' }
+    ];
+    var cc = function (state, css, o) { o = o || {}; return { state: state, css: css, dis: o.dis ? 'true' : 'false', cur: o.sel ? 'true' : 'false', check: !!o.sel, arrow: !o.sel && !o.dis, iconColor: o.dis ? 'var(--text-faint)' : 'var(--text-muted)', titleColor: o.dis ? 'var(--text-faint)' : 'var(--text)' }; };
+    var clickCards = [
+      cc('Default', 'background: var(--surface); border: 1px solid var(--border); '),
+      cc('Hover', 'background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--e1); '),
+      cc('Focus-visible', 'background: var(--surface); border: 1px solid var(--border); outline: 2px solid var(--focus); outline-offset: 2px; '),
+      cc('Pressed', 'background: var(--hover); border: 1px solid var(--border-strong); '),
+      cc('Selected', 'background: var(--accent-soft); border: 1px solid var(--accent); box-shadow: inset 0 0 0 1px var(--accent); ', { sel: true }),
+      cc('Disabled', 'background: var(--surface-sunken); border: 1px solid var(--border); cursor: not-allowed; ', { dis: true })
+    ];
+    var mediaBars = [22, 30, 26, 38, 34, 41, 37, 48, 44, 56, 52, 63, 70, 82].map(function (h, i) { return { h: h, c: i >= 12 ? dc[0] : 'var(--border-strong)' }; });
+    var bd = function (key, name, label, short, icon, subject, count) { return { key: key, name: name, label: label, short: short, icon: icon, subject: subject, count: count, soft: key + '-soft', text: key + '-text', onSolid: key === 'accent' ? 'var(--on-accent)' : '#FFFFFF' }; };
+    var badges = [
+      bd('success', 'Success', 'Paid', 'PAID', ic.check, 'INV-2026-0412', 12),
+      bd('warning', 'Warning', 'Overdue', 'LATE', ic.alert, 'INV-2026-0388', 6),
+      bd('danger', 'Danger', 'Failed', 'FAIL', ic.xcircle, 'Build #4821', 2),
+      bd('info', 'Info', 'Scheduled', 'SOON', ic.clock, 'Deploy v2.15', 4),
+      bd('neutral', 'Neutral', 'Draft', 'DRAFT', ic.minusc, 'Order #10492', 9),
+      bd('accent', 'Accent · brand', 'New', 'NEW', ic.sparkle, 'Bulk export', 1)
+    ];
+    badges[5].soft = 'accent-soft'; badges[5].text = 'accent-text';
+    var fChip = function (label, n, st) {
+      var on = st === 'selected' || st === 'focus';
+      var css = st === 'disabled' ? 'background: var(--surface); color: var(--text-faint); border: 1px solid var(--border); cursor: not-allowed; '
+        : on ? 'background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent); '
+        : st === 'hover' ? 'background: var(--fill); color: var(--text); border: 1px solid var(--border-hover); '
+        : 'background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); ';
+      if (st === 'focus') css += 'outline: 2px solid var(--focus); outline-offset: 2px; ';
+      return { label: label, n: n, on: on ? 'true' : 'false', onB: on, dis: st === 'disabled', css: css, countColor: on ? 'var(--accent-text)' : 'var(--text-muted)' };
+    };
+    var filterChips = [ fChip('Awaiting payment', '104', 'default'), fChip('Overdue', '6', 'hover'), fChip('Paid', '214', 'selected'), fChip('Partially paid', '11', 'focus'), fChip('Refunded', '0', 'disabled') ];
+    var removeChips = [ { k: 'Status', v: 'Paid, Overdue' }, { k: 'Country', v: 'Poland' }, { k: 'Amount', v: '≥ € 1,000' } ];
+    var person = function (i, n, k) { return { i: i, n: n, bg: dc[k] , fg: '#FFFFFF' }; };
+    var personChips = [ person('ON', 'Ola Nowak', 0), person('JW', 'Jonas Weber', 3), person('PS', 'Priya Shah', 6) ];
+    var sizes = [20, 24, 32, 40, 48, 64];
+    var fsz = function (s) { return Math.max(9, Math.round(s * 0.38)); };
+    var avatarRows = [
+      { name: 'image', sizes: sizes.map(function (s) { return { s: s, fs: fsz(s), img: true, txt: false, icon: false, t: '', alt: 'Maja Kowalczyk', css: '' }; }) },
+      { name: 'initials', sizes: sizes.map(function (s, i) { return { s: s, fs: fsz(s), img: false, txt: true, icon: false, t: s < 24 ? 'M' : 'MK', alt: 'Maja Kowalczyk', css: 'background: ' + dc[0] + '; color: #FFFFFF; ' }; }) },
+      { name: 'broken image', sizes: sizes.map(function (s) { return { s: s, fs: fsz(s), img: false, txt: false, icon: true, t: '', alt: 'Unknown user', css: 'background: var(--fill-hover); color: var(--text-muted); ' }; }) }
+    ];
+    var presence = [
+      { i: 'ON', name: 'Ola Nowak', label: 'Online', desc: 'filled dot', bg: dc[0], fg: '#FFFFFF', dot: 'background: var(--success); ', bar: false },
+      { i: 'JW', name: 'Jonas Weber', label: 'Away', desc: 'half-filled', bg: dc[3], fg: '#FFFFFF', dot: 'background: linear-gradient(90deg, var(--warning) 50%, var(--surface) 50%); box-shadow: inset 0 0 0 2px var(--warning); ', bar: false },
+      { i: 'PS', name: 'Priya Shah', label: 'Do not disturb', desc: 'dash', bg: dc[6], fg: '#FFFFFF', dot: 'background: var(--danger); ', bar: true },
+      { i: 'TB', name: 'Tomasz Bielecki', label: 'Offline', desc: 'hollow ring', bg: 'var(--fill-hover)', fg: 'var(--text-muted)', dot: 'background: var(--surface); box-shadow: inset 0 0 0 2px var(--border-control); ', bar: false }
+    ];
+    var ppl = [ person('MK', 'Maja Kowalczyk', 0), person('ON', 'Ola Nowak', 2), person('JW', 'Jonas Weber', 3), person('PS', 'Priya Shah', 6) ];
+    var groups = [ { note: 'md · 32px · 8px overlap', aria: 'Project members: 9 people', s: 32, fs: 12, overlap: 8, people: ppl }, { note: 'sm · 24px · 6px overlap', aria: 'Reviewers: 9 people', s: 24, fs: 10, overlap: 6, people: ppl } ];
+    groups.forEach(function (g) { g.people = g.people.map(function (p, i) { return Object.assign({}, p); }); g.people[0].first = true; });
+    var spark = function (data) {
+      var min = Math.min.apply(null, data), max = Math.max.apply(null, data), n = data.length;
+      var pts = data.map(function (v, i) { return [ +(i * 200 / (n - 1)).toFixed(1), +(40 - (v - min) / (max - min || 1) * 34).toFixed(1) ]; });
+      var line = 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
+      return { line: line, area: line + ' L200 44 L0 44 Z' };
+    };
+    var st = function (o) { var s = spark(o.data); o.line = s.line; o.area = s.area; return o; };
+    var stats = [
+      st({ label: 'Revenue', period: 'Nov 2026', value: '€ 482,910', delta: '+12.4%', tone: 'success', arrow: ic.up, note: 'vs October', color: dc[0], from: '1 Nov', to: '30 Nov', aria: 'Revenue per day in November, rising from about 12k to 21k euros', data: [12, 13, 12.5, 14, 13.8, 15, 14.6, 16, 17.2, 16.8, 18, 19.4, 18.9, 21] }),
+      st({ label: 'Orders', period: 'Nov 2026', value: '1,284', delta: '−3.1%', tone: 'danger', arrow: ic.down, note: 'vs October · fewer', color: dc[2], from: '1 Nov', to: '30 Nov', aria: 'Orders per day in November, slightly falling', data: [48, 46, 47, 44, 45, 43, 44, 42, 43, 41, 42, 40, 41, 40] }),
+      st({ label: 'Avg. fulfilment time', period: 'Last 30 days', value: '1.8 days', delta: '−0.4 d', tone: 'success', arrow: ic.down, note: 'faster is better', color: dc[3], from: '6 Nov', to: '6 Dec', aria: 'Fulfilment time falling from 2.2 to 1.8 days', data: [2.3, 2.2, 2.25, 2.1, 2.15, 2.0, 2.05, 1.95, 1.9, 1.92, 1.85, 1.86, 1.8, 1.8] }),
+      st({ label: 'Refund rate', period: 'Last 30 days', value: '2.3%', delta: '+0.6 pp', tone: 'warning', arrow: ic.up, note: 'above 2% target', color: dc[1], from: '6 Nov', to: '6 Dec', aria: 'Refund rate rising from 1.7 to 2.3 percent', data: [1.7, 1.75, 1.7, 1.8, 1.85, 1.9, 1.88, 2.0, 2.05, 2.1, 2.08, 2.2, 2.25, 2.3] })
+    ];
+    var miniStats = [ { k: 'Conversion', v: '3.42%', d: '+0.3 pp', tone: 'success' }, { k: 'AOV', v: '€ 376.10', d: '+4.1%', tone: 'success' }, { k: 'Churn', v: '1.9%', d: '+0.2 pp', tone: 'warning' } ];
+    var meters = [
+      { id: 'a', label: 'API calls this month', value: '4.2M', max: '10M', pct: 42, pctLabel: '42%', tone: 'accent', textTone: 'text-muted', status: 'Within plan', icon: ic.check, valuetext: '4.2 million of 10 million, within plan' },
+      { id: 'b', label: 'Storage', value: '43 GB', max: '50 GB', pct: 86, pctLabel: '86%', tone: 'warning', textTone: 'warning-text', status: 'Above 80% · exports pause at 100%', icon: ic.alert, valuetext: '43 of 50 gigabytes, warning' },
+      { id: 'c', label: 'Seats', value: '48', max: '50', pct: 96, pctLabel: '96%', tone: 'danger', textTone: 'danger-text', status: 'Above 95% · 2 seats left', icon: ic.xcircle, valuetext: '48 of 50 seats, critical' }
+    ];
+    var rings = [ { pct: 72, off: (94.2 * 0.28).toFixed(1), text: '72%', label: 'Profile complete', tone: 'accent' }, { pct: 100, off: 0, text: 'Done', label: 'Import finished', tone: 'success' }, { pct: 35, off: (94.2 * 0.65).toFixed(1), text: '35%', label: 'Sync failed at', tone: 'danger' } ];
+    var dl1 = [
+      { k: 'Customer', v: 'Bergmann Logistik GmbH', cls: '', copy: false }, { k: 'VAT ID', v: 'DE 298 471 556', cls: 'mono', copy: true },
+      { k: 'Billing email', v: 'ap@bergmann-logistik.de', cls: '', copy: true }, { k: 'Payment terms', v: 'Net 30 · SEPA direct debit', cls: '', copy: false },
+      { k: 'Credit limit', v: '€ 25,000.00', cls: 'num', copy: false }, { k: 'Customer since', v: '14 March 2023', cls: 'num', copy: false }
+    ];
+    var dl2 = [
+      { k: 'Order', v: '#10492', cls: 'mono' }, { k: 'Status', v: 'In transit', cls: '' }, { k: 'Placed', v: '2 Dec 2026, 11:42', cls: 'num' }, { k: 'Warehouse', v: 'WAW-1 · Warsaw', cls: '' },
+      { k: 'Items', v: '4 items · 38.2 kg', cls: 'num' }, { k: 'Carrier', v: 'DHL Express', cls: '' }, { k: 'Subtotal', v: '€ 3,349.59', cls: 'num' }, { k: 'Total incl. VAT', v: '€ 4,120.00', cls: 'num' }
+    ];
+    var tl = function (o) { o.icon = o.icon || ''; o.initials = o.initials || ''; o.comment = o.comment || ''; o.change = !!o.from; o.from = o.from || ''; o.to = o.to || ''; o.line = o.last ? 'transparent' : 'var(--border)'; return o; };
+    var timeline = [
+      tl({ who: 'DHL Express', what: 'marked the parcel', obj: 'In transit', when: '4 Dec, 21:40', icon: ic.truck, css: 'background: var(--info-soft); color: var(--info-text); ' }),
+      tl({ initials: 'ON', who: 'Ola Nowak', what: 'commented', obj: '', when: '4 Dec, 16:08', css: 'background: ' + dc[0] + '; color: #FFFFFF; ', comment: 'Customer asked for delivery before Friday. Upgraded to Express at no charge.' }),
+      tl({ initials: 'JW', who: 'Jonas Weber', what: 'changed shipping', obj: '', when: '4 Dec, 15:51', css: 'background: ' + dc[3] + '; color: #FFFFFF; ', from: 'DHL Standard', to: 'DHL Express' }),
+      tl({ who: 'Stripe', what: 'received payment', obj: '€ 4,120.00', when: '3 Dec, 09:02', icon: ic.card, css: 'background: var(--success-soft); color: var(--success-text); ' }),
+      tl({ who: 'System', what: 'sent invoice', obj: 'INV-2026-0412', when: '2 Dec, 11:43', icon: ic.mail, css: 'background: var(--fill); color: var(--text-muted); ' }),
+      tl({ who: 'Bergmann Logistik', what: 'placed order', obj: '#10492', when: '2 Dec, 11:42', icon: ic.box, css: 'background: var(--fill); color: var(--text-muted); ', last: true })
+    ];
+    var skelRows = [ { a: 60, b: 70, c: 60 }, { a: 52, b: 54, c: 48 }, { a: 64, b: 80, c: 70 }, { a: 56, b: 62, c: 52 }, { a: 60, b: 48, c: 64 } ];
+    var cols = [
+      { label: 'Invoice', align: 'left', sort: 'none', icon: 'M8 9l4-4 4 4M8 15l4 4 4-4', iconOp: '.45', color: 'var(--text-muted)' },
+      { label: 'Customer', align: 'left', sort: 'none', icon: 'M8 9l4-4 4 4M8 15l4 4 4-4', iconOp: '.45', color: 'var(--text-muted)', hover: true },
+      { label: 'Issued', align: 'left', sort: 'none', icon: 'M8 9l4-4 4 4M8 15l4 4 4-4', iconOp: '.45', color: 'var(--text-muted)' },
+      { label: 'Due', align: 'left', sort: 'ascending', icon: 'M12 19V5M6 11l6-6 6 6', iconOp: '1', color: 'var(--text)' },
+      { label: 'Status', align: 'left', sort: 'none', icon: 'M8 9l4-4 4 4M8 15l4 4 4-4', iconOp: '.45', color: 'var(--text-muted)' },
+      { label: 'Amount', align: 'right', sort: 'none', icon: 'M8 9l4-4 4 4M8 15l4 4 4-4', iconOp: '.45', color: 'var(--text-muted)' }
+    ].map(function (c) { c.btnCss = c.hover ? 'color: var(--text); text-decoration: underline; text-underline-offset: 3px; ' : ''; if (c.align === 'right') c.btnCss += 'flex-direction: row-reverse; '; return c; });
+    var S = { paid: ['success', 'Paid', ic.check], over: ['warning', 'Overdue', ic.alert], open: ['info', 'Open', ic.clock], draft: ['neutral', 'Draft', ic.minusc], fail: ['danger', 'Failed', ic.xcircle] };
+    var rowData = [
+      ['INV-2026-0371', 'Bergmann Logistik GmbH', '1 Nov', '1 Dec', 'over', '€ 4,120.00', true],
+      ['INV-2026-0380', 'Rosenberg & Söhne KG', '3 Nov', '3 Dec', 'over', '€ 12,880.55', true],
+      ['INV-2026-0388', 'Majewski Transport', '5 Nov', '5 Dec', 'fail', '€ 7,400.55', true],
+      ['INV-2026-0394', 'Marine Supply BV', '8 Nov', '8 Dec', 'open', '€ 2,214.00', false],
+      ['INV-2026-0401', 'Heidelberg Print Sp. z o.o.', '10 Nov', '10 Dec', 'open', '€ 980.40', false],
+      ['INV-2026-0405', 'Bergen Sjømat AS', '12 Nov', '12 Dec', 'paid', '€ 18,240.00', false],
+      ['INV-2026-0409', 'Malmö Frakt AB', '14 Nov', '14 Dec', 'open', '€ 3,105.75', false],
+      ['INV-2026-0412', 'Northwind Ltd.', '16 Nov', '16 Dec', 'paid', '€ 12,480.00', false],
+      ['INV-2026-0415', 'Martel SARL', '18 Nov', '18 Dec', 'draft', '€ 640.00', false],
+      ['INV-2026-0419', 'Markt Partner AG', '20 Nov', '20 Dec', 'open', '€ 5,512.30', false]
+    ];
+    var cbOn = 'background: var(--accent); border: 1px solid var(--accent); ', cbOff = 'background: var(--surface); border: 1px solid var(--border-control); ';
+    var rows = rowData.map(function (r, i) {
+      var s = S[r[4]], sel = r[6], hover = i === 4, focus = i === 6;
+      var css = sel ? 'background: var(--accent-soft); ' : hover ? 'background: var(--hover); ' : '';
+      if (focus) css += 'outline: 2px solid var(--focus); outline-offset: -2px; ';
+      return { id: r[0], customer: r[1], issued: r[2] + ' 2026', due: r[3] + ' 2026', tone: s[0], status: s[1], icon: s[2], amount: r[5], sel: sel ? 'true' : 'false', selB: sel, box: sel ? cbOn : cbOff,
+        css: css, first: sel ? 'box-shadow: inset 2px 0 0 var(--accent); ' : '', dueWeight: r[4] === 'over' || r[4] === 'fail' ? 600 : 400, actOp: hover || focus ? '1' : '.6' };
+    });
+    var reloadRows = [ { id: 'INV-2026-0371', status: 'Overdue', amount: '€ 4,120.00' }, { id: 'INV-2026-0380', status: 'Overdue', amount: '€ 12,880.55' }, { id: 'INV-2026-0388', status: 'Failed', amount: '€ 7,400.55' }, { id: 'INV-2026-0394', status: 'Open', amount: '€ 2,214.00' } ];
+    var tableRules = [
+      { name: 'Sorting', spec: 'Header button with aria-sort; arrow shows direction, a faint double arrow means sortable.' },
+      { name: 'Selection', spec: 'Header checkbox selects the page (mixed when partial). The bulk bar replaces the toolbar.' },
+      { name: 'Numbers', spec: 'Right-aligned, tabular, same decimals per column. Totals in the footer row.' },
+      { name: 'Sticky', spec: 'Header sticks with a soft shadow once rows scroll under it (z-sticky).' },
+      { name: 'Rows', spec: 'row-height per density; hover hover-token; selected accent-soft + 2px bar; row actions always present, dimmed.' },
+      { name: 'Status', spec: 'Soft badge with icon and word. Overdue due dates also go semibold.' }
+    ];
+    return {
+      rootClass: (dark ? 'dark' : 'light') + ' d-' + density,
+      themeLabel: dark ? 'Dark theme' : 'Light theme',
+      densityLabel: density.charAt(0).toUpperCase() + density.slice(1),
+      ic: ic, elevCards: elevCards, clickCards: clickCards, mediaBars: mediaBars, badges: badges, filterChips: filterChips,
+      removeChips: removeChips, personChips: personChips, avatarRows: avatarRows, presence: presence, groups: groups,
+      stats: stats, miniStats: miniStats, meters: meters, rings: rings, dl1: dl1, dl2: dl2, timeline: timeline, skelRows: skelRows,
+      cols: cols, rows: rows, reloadRows: reloadRows, tableRules: tableRules
+    };
+  }
+}
+</script>
+</body>
+</html>

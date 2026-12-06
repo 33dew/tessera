@@ -1,0 +1,48 @@
+---
+title: CheckboxGroup
+description: "Grupa pól wyboru z rodzicem „zaznacz wszystkie”."
+sidebar:
+  order: 8
+---
+
+import { CheckboxGroupExample } from "../../../components/Examples.tsx";
+
+`CheckboxGroup` trzyma tablicę zaznaczonych wartości. `CheckboxGroup.SelectAll` jest rodzicem z trzema stanami, liczonym z włączonych elementów grupy.
+
+<CheckboxGroupExample client:visible />
+
+## Anatomia
+
+```tsx
+<CheckboxGroup label="…">            // div[role=group] z legendą, opisem i błędem
+  <CheckboxGroup.SelectAll />        // Checkbox z indeterminate
+  <CheckboxGroup.Items>              // wcięte elementy
+    <Checkbox value="…" />
+  </CheckboxGroup.Items>
+</CheckboxGroup>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string[]` | `[]` | Zaznaczone wartości. |
+| `onValueChange` | `(value: string[]) => void` | — | Nowa tablica. |
+| `name` | `string` | — | Wspólna nazwa pól w formularzu. |
+| `label`, `description`, `error` | `ReactNode` | — | Nazwa grupy, opis i błąd. |
+| `max` | `number` | — | Limit zaznaczeń; pozostałe pola się wyłączają. |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Układ. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi po kolejnych polach. |
+| Spacja | Przełącza pole; na „zaznacz wszystkie” zaznacza albo odznacza całą grupę. |
+
+## Dostępność
+
+- Grupa ma `role="group"` i nazwę z `label`, więc pytanie jest czytane z każdą odpowiedzią.
+- „Zaznacz wszystkie” ma stan `mixed`, gdy zaznaczona jest część elementów; pomija wyłączone.
+- `required` i `invalid` trafiają na grupę jako `aria-required` i `aria-invalid`.

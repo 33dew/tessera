@@ -1,0 +1,66 @@
+---
+title: NumberField
+description: "Pole liczbowe ze strzałkami, krokami, granicami i formatowaniem Intl."
+sidebar:
+  order: 6
+---
+
+import { NumberFieldExample } from "../../../components/Examples.tsx";
+
+`NumberField` przyjmuje liczbę, pilnuje `min` i `max`, ma przyciski kroku i formatuje wartość przez `Intl.NumberFormat` po opuszczeniu pola. W trakcie edycji pokazuje surową liczbę.
+
+```tsx
+<NumberField
+  locale="pl-PL"
+  formatOptions={{ style: "currency", currency: "PLN", useGrouping: "always" }}
+  defaultValue={1250}
+/>
+// 1 250,00 zł
+```
+
+<NumberFieldExample client:visible />
+
+## Anatomia
+
+```tsx
+<NumberField.Root>                   // div.ts-input.ts-number-field
+  <NumberField.Decrement />          // button, tabIndex -1
+  <NumberField.Input />              // input[role=spinbutton]
+  <NumberField.Increment />
+  <input type="hidden" />            // wartość liczbowa w formularzu, gdy jest name
+</NumberField.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `number \| null` | `null` | Wartość; `null` to puste pole. |
+| `onValueChange` | `(value: number \| null) => void` | — | Wywoływane po kroku albo zatwierdzeniu wpisu. |
+| `min`, `max` | `number` | — | Granice; wpis spoza zakresu jest przycinany. |
+| `step` | `number` | `1` | Krok strzałek. |
+| `largeStep` | `number` | `step × 10` | Krok z Shift oraz Page Up/Down. |
+| `locale` | `string` | język strony | Locale formatowania i parsowania. |
+| `formatOptions` | `Intl.NumberFormatOptions` | — | Waluta, procent, miejsca po przecinku. Dla `pl-PL` z tysiącami użyj `useGrouping: "always"` (CLDR nie grupuje liczb czterocyfrowych). |
+| `name` | `string` | — | Ukryty input z liczbą (bez formatowania). |
+| `decrementLabel`, `incrementLabel` | `string` | `"Decrease"`, `"Increase"` | Nazwy przycisków kroku. |
+| `hideSteppers` | `boolean` | `false` | Ukrywa przyciski kroku. |
+| `align` | `"start" \| "center" \| "end"` | `"end"` | Wyrównanie liczby. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ↑ / ↓ | Krok w górę i w dół. |
+| Shift + ↑ / ↓ | Duży krok. |
+| Page Up / Page Down | Duży krok. |
+| Home / End | Minimum / maksimum (gdy są ustawione). |
+| Enter | Zatwierdza i formatuje wpis. |
+
+## Dostępność
+
+- `role="spinbutton"` z `aria-valuenow`, `aria-valuemin`, `aria-valuemax` i `aria-valuetext` w postaci sformatowanej.
+- Przyciski kroku nie są w kolejności tabulacji (klawiatura ma strzałki) i wyłączają się na granicach.
+- Niepoprawny wpis wraca do ostatniej poprawnej wartości po opuszczeniu pola.
+- Reset formularza przywraca `defaultValue`.

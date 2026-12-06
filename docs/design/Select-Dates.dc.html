@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tessera · Select and dates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4531B0}a:hover{color:#221659}
+.tsr{--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--dur-fast:120ms;--dur-base:180ms;--dur-slow:240ms;--ease:cubic-bezier(0.2,0,0,1);font-family:var(--font-ui);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.tsr *{box-sizing:border-box}
+.tsr.light{--bg:#F6F7F9;--surface:#FFFFFF;--surface-raised:#FFFFFF;--surface-sunken:#EEF0F3;--fill:#EEF0F3;--fill-hover:#E6E9ED;--hover:#F6F7F9;--border:#DDE1E6;--border-strong:#C2C8D0;--border-control:#8A939E;--border-hover:#7A838E;--text:#1B1F24;--text-muted:#5D6570;--text-faint:#8A939E;--accent:#5B43D6;--accent-hover:#4E36C4;--on-accent:#FFFFFF;--accent-soft:#F0EDFE;--accent-text:#4531B0;--focus:#5B43D6;--success:#1E7B3E;--success-soft:#E7F5EC;--success-text:#18653A;--warning:#B45309;--warning-soft:#FEF3E2;--warning-text:#8A4A0B;--danger:#C8312B;--danger-hover:#B02A25;--danger-soft:#FDECEC;--danger-text:#A82520;--info:#1F6FC4;--info-soft:#E8F1FC;--info-text:#1A5DA6;--e1:0 1px 2px rgba(16,20,24,.06),0 1px 1px rgba(16,20,24,.04);--e2:0 6px 16px -4px rgba(16,20,24,.12),0 2px 4px -2px rgba(16,20,24,.06);--e3:0 20px 48px -12px rgba(16,20,24,.22),0 6px 16px -6px rgba(16,20,24,.10)}
+.tsr.dark{--bg:#111315;--surface:#16191C;--surface-raised:#1C2024;--surface-sunken:#0C0E10;--fill:#22272C;--fill-hover:#282E34;--hover:#1C2024;--border:#282E34;--border-strong:#3C444C;--border-control:#6B7580;--border-hover:#7A848F;--text:#EDEFF2;--text-muted:#A9B1BA;--text-faint:#6B7580;--accent:#6E58E8;--accent-hover:#6250DD;--on-accent:#FFFFFF;--accent-soft:#201B3F;--accent-text:#B3A6FF;--focus:#6E58E8;--success:#23824A;--success-soft:#12261A;--success-text:#6DD394;--warning:#A8570A;--warning-soft:#2A1D0B;--warning-text:#F2B65A;--danger:#D13C35;--danger-hover:#BC342E;--danger-soft:#2C1414;--danger-text:#FF8F87;--info:#2A74C9;--info-soft:#0F1E33;--info-text:#79B3F5;--e1:0 1px 2px rgba(0,0,0,.45);--e2:0 8px 20px -4px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);--e3:0 24px 56px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04)}
+.tsr.d-compact{--ctl-h:28px;--ctl-px:8px;--ctl-fs:13px;--ico:14px;--fgap:12px;--chk:14px;--item-h:28px;--card-p:16px;--lbl-fs:12px}
+.tsr.d-default{--ctl-h:32px;--ctl-px:12px;--ctl-fs:14px;--ico:16px;--fgap:16px;--chk:16px;--item-h:32px;--card-p:20px;--lbl-fs:13px}
+.tsr.d-comfortable{--ctl-h:40px;--ctl-px:14px;--ctl-fs:14px;--ico:20px;--fgap:20px;--chk:18px;--item-h:36px;--card-p:24px;--lbl-fs:13px}
+.tsr :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tsr .tf:focus-within{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--accent) !important}
+.tsr .tf input,.tsr .tf textarea{border:0;outline:none;background:transparent;color:inherit;font:inherit;padding:0;margin:0;min-width:0;flex:1}
+.tsr .num{font-variant-numeric:tabular-nums}
+.tsr .mono{font-family:var(--font-mono)}
+.tsr .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tsr .spin{animation:tsr-spin 800ms linear infinite;transform-origin:50% 50%}
+.tsr .ibar{animation:tsr-bar 1400ms var(--ease) infinite}
+@keyframes tsr-spin{to{transform:rotate(360deg)}}
+@keyframes tsr-bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.tsr .spin{animation-duration:1600ms}.tsr .ibar{animation:none}}
+.tsr .doc-h2{margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.tsr .cap{font-family:var(--font-mono);font-size:11px;line-height:16px;color:var(--text-muted)}
+.tsr .th{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.tsr .hue{background:linear-gradient(90deg,#FF0000 0%,#FFFF00 17%,#00FF00 33%,#00FFFF 50%,#0000FF 67%,#FF00FF 83%,#FF0000 100%)}
+</style>
+</helmet>
+<div class="tsr {{rootClass}}" style="width: 1440px; min-height: 5200px; background: var(--bg); color: var(--text); padding: 64px 64px 96px; display: flex; flex-direction: column; gap: 72px">
+
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="var(--text)"></rect><rect x="15" y="1" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="1" y="15" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="15" y="15" width="12" height="12" rx="3" fill="var(--accent)"></rect></svg>
+<span style="font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em">Tessera</span>
+<span class="mono" style="font-size: 12px; line-height: 16px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; margin-left: 4px">v0.1.0</span>
+</div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted)">
+<span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--accent)"></span>{{themeLabel}}</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">{{densityLabel}} density</span>
+<span class="mono" style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">{{locale}} · week starts Monday</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">Board 3 of 7</span>
+</div>
+</div>
+<h1 style="margin: 0; font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em">Select and dates</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); max-width: 900px">Picking one value from a list, many values from a long list, and dates and times. Calendars use ISO weeks starting Monday; month names, date order and presets come from the locale (switch it in the board settings). Today is {{todayLong}}.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; line-height: 20px; color: var(--text-muted)"><span>01 Select</span><span>02 Combobox</span><span>03 Calendar</span><span>04 DatePicker</span><span>05 DateRangePicker</span><span>06 TimeField · DateTimePicker</span></div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">01</span><h2 class="doc-h2">Select</h2></div><p style="margin: 0; color: var(--text-muted)">One value from a short, known list (up to ~15 options). Longer or searchable lists use Combobox.</p></div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px">
+<sc-for list="{{selStates}}" as="s" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="cap" style="text-transform: uppercase; letter-spacing: .04em">{{s.state}}</span>
+<span id="sl-{{s.id}}" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500; color: {{s.labelColor}}">Warehouse</span>
+<button type="button" aria-haspopup="listbox" aria-expanded="{{s.open}}" aria-labelledby="sl-{{s.id}}" aria-invalid="{{s.inv}}" aria-busy="{{s.busy}}" disabled="{{s.dis}}" style="height: var(--ctl-h); padding: 0 8px 0 var(--ctl-px); border-radius: 6px; font: 400 var(--ctl-fs)/20px var(--font-ui); display: flex; align-items: center; gap: 8px; text-align: left; width: 100%; {{s.css}}">
+<sc-if value="{{s.icon}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.building}}"></path></svg></sc-if>
+<span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{s.valueColor}}">{{s.value}}</span>
+<sc-if value="{{s.spin}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{s.lock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.lock}}"></path></svg></sc-if>
+<sc-if value="{{s.chev}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{s.rot}}deg)"><path d="{{ic.chevron}}"></path></svg></sc-if>
+</button>
+<span style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px; color: {{s.msgColor}}"><sc-if value="{{s.err}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.xcircle}}"></path></svg></sc-if>{{s.msg}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 420px 1fr; gap: 16px; align-items: start">
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span id="wh-l" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Ship from warehouse</span>
+<button type="button" aria-haspopup="listbox" aria-expanded="true" aria-labelledby="wh-l" aria-controls="wh-list" style="height: var(--ctl-h); padding: 0 8px 0 var(--ctl-px); border-radius: 6px; border: 1px solid var(--accent); background: var(--surface); color: var(--text); font: 400 var(--ctl-fs)/20px var(--font-ui); display: flex; align-items: center; gap: 8px; text-align: left; outline: 2px solid var(--focus); outline-offset: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.building}}"></path></svg><span style="flex: 1">Berlin · BER-1</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="{{ic.chevron}}"></path></svg></button>
+<div id="wh-list" role="listbox" aria-labelledby="wh-l" aria-activedescendant="opt-gdn" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 4px; display: flex; flex-direction: column">
+<sc-for list="{{whRows}}" as="r" hint-placeholder-count="8">
+<sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}"><div role="presentation" class="th" style="padding: 8px 8px 4px">{{r.label}}</div></sc-if>
+<sc-if value="{{r.sep}}" hint-placeholder-val="{{ false }}"><div role="separator" style="height: 1px; background: var(--border); margin: 4px 0"></div></sc-if>
+<sc-if value="{{r.opt}}" hint-placeholder-val="{{ true }}">
+<div id="opt-{{r.id}}" role="option" aria-selected="{{r.sel}}" aria-disabled="{{r.dis}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 4px; min-height: var(--item-h); {{r.css}}">
+<span style="width: 24px; height: 24px; border-radius: 4px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--fill); font: 600 10px/1 var(--font-mono); color: var(--text-muted)">{{r.flag}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; line-height: 20px; font-weight: {{r.weight}}">{{r.label}} <span class="mono" style="font-size: 11px; color: var(--text-muted); font-weight: 400">{{r.code}}</span></span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{r.desc}}</span></span>
+<sc-if value="{{r.selB}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px"><path d="{{ic.check}}"></path></svg></sc-if>
+<sc-if value="{{r.disB}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 3px"><path d="{{ic.lock}}"></path></svg></sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Option anatomy and behaviour</span>
+<sc-for list="{{selAnatomy}}" as="a" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 13px; font-weight: 600">{{a.name}}</span><span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">{{a.spec}}</span></div>
+</sc-for>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="6"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--text-muted)"><span class="mono" style="font-size: 11px; line-height: 16px; padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-sunken); color: var(--text)">{{k.k}}</span>{{k.d}}</span></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">02</span><h2 class="doc-h2">Combobox</h2></div><p style="margin: 0; color: var(--text-muted)">A text input that filters a listbox. Shares trigger states with Select; adds filtering, multiple values, creation, async loading and virtualisation.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start">
+
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="cap">filtering · match highlighted</span>
+<label for="cb-1" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Customer</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 8px 0 var(--ctl-px); border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); outline: 2px solid var(--focus); outline-offset: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input id="cb-1" role="combobox" aria-expanded="true" aria-controls="cb-1-l" aria-autocomplete="list" value="berg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="{{ic.chevron}}"></path></svg></div>
+<div id="cb-1-l" role="listbox" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 4px">
+<sc-for list="{{filterOpts}}" as="o" hint-placeholder-count="4">
+<div role="option" aria-selected="false" style="display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 4px; min-height: var(--item-h); font-size: 13px; line-height: 20px; {{o.css}}"><span>{{o.pre}}<mark style="background: var(--accent-soft); color: var(--accent-text); font-weight: 600; border-radius: 2px; padding: 0 1px">{{o.match}}</mark>{{o.post}}</span><span style="font-size: 12px; color: var(--text-muted)">{{o.meta}}</span></div>
+</sc-for>
+<div role="status" style="padding: 6px 8px 4px; font-size: 12px; line-height: 16px; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4px">4 of 12,480 customers</div>
+</div>
+</div>
+
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="cap">multiple · tags · +3 overflow · create</span>
+<label for="cb-2" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Labels</label>
+<div class="tf" style="display: flex; align-items: center; gap: 4px; min-height: var(--ctl-h); padding: 3px 8px 3px 4px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); outline: 2px solid var(--focus); outline-offset: 2px; flex-wrap: wrap">
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 2px; height: 22px; padding: 0 2px 0 8px; border-radius: 4px; background: var(--fill); font-size: 12px; line-height: 16px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 9999px; background: {{t.color}}; margin-right: 4px"></span>{{t.label}}<button type="button" aria-label="Remove {{t.label}}" style="width: 18px; height: 18px; border: 0; padding: 0; border-radius: 4px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></sc-for>
+<button type="button" aria-label="Show 3 more labels: refund, q4, priority-b" style="height: 22px; padding: 0 6px; border-radius: 4px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-muted); font: 500 12px/16px var(--font-ui)">+3</button>
+<input id="cb-2" role="combobox" aria-expanded="true" aria-controls="cb-2-l" value="bug" style="min-width: 40px; padding: 0 4px">
+</div>
+<div id="cb-2-l" role="listbox" aria-multiselectable="true" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 4px">
+<sc-for list="{{tagOpts}}" as="o" hint-placeholder-count="3">
+<div role="option" aria-selected="{{o.sel}}" style="display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 4px; min-height: var(--item-h); font-size: 13px; line-height: 20px; {{o.css}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; flex: none; display: inline-flex; align-items: center; justify-content: center; {{o.box}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if></span><span style="flex: 1">{{o.pre}}<mark style="background: var(--accent-soft); color: var(--accent-text); font-weight: 600; border-radius: 2px; padding: 0 1px">{{o.match}}</mark>{{o.post}}</span><span class="num" style="font-size: 12px; color: var(--text-muted)">{{o.meta}}</span></div>
+</sc-for>
+<div role="separator" style="height: 1px; background: var(--border); margin: 4px 0"></div>
+<div role="option" aria-selected="false" style="display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 4px; min-height: var(--item-h); font-size: 13px; line-height: 20px; background: var(--fill)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg><span style="flex: 1">Create label <strong style="font-weight: 600">“bug”</strong></span><span class="mono" style="font-size: 11px; padding: 0 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; color: var(--text-muted)">↵</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="cap">async loading</span>
+<label for="cb-3" class="sr-only">Customer</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 8px 0 var(--ctl-px); border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input id="cb-3" role="combobox" aria-expanded="true" aria-busy="true" value="nordic"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg></div>
+<div role="listbox" aria-busy="true" aria-label="Customers" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 10px; width: 64%; border-radius: 4px; background: var(--fill-hover)"></span><span style="height: 8px; width: 36%; border-radius: 4px; background: var(--fill)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 10px; width: 52%; border-radius: 4px; background: var(--fill-hover)"></span><span style="height: 8px; width: 28%; border-radius: 4px; background: var(--fill)"></span></div>
+<span role="status" style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Searching 12,480 customers…</span>
+</div>
+</div>
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="cap">empty state</span>
+<label for="cb-4" class="sr-only">Customer</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input id="cb-4" role="combobox" aria-expanded="true" value="Nordwnd"><button type="button" aria-label="Clear" style="width: 24px; height: 24px; border: 0; border-radius: 4px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></div>
+<div role="listbox" aria-label="Customers" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg>
+<span role="status" style="font-size: 13px; font-weight: 600">No results for “Nordwnd”</span>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Check the spelling, or search by VAT ID or customer number.</span>
+<button type="button" style="margin-top: 4px; height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New customer “Nordwnd”</button>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start">
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="cap">virtualised long list · 12,480 options</span>
+<label for="cb-5" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Bill to</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 8px 0 var(--ctl-px); border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><input id="cb-5" role="combobox" aria-expanded="true" placeholder="Search 12,480 customers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="{{ic.chevron}}"></path></svg></div>
+<div style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); display: flex; overflow: hidden">
+<div role="listbox" aria-label="Customers" style="flex: 1; padding: 4px; display: flex; flex-direction: column">
+<div class="th" style="padding: 6px 8px; background: var(--surface-raised); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between"><span>M</span><span class="num" style="text-transform: none; letter-spacing: 0; font-weight: 400">612 customers</span></div>
+<sc-for list="{{vrows}}" as="v" hint-placeholder-count="9">
+<div role="option" aria-selected="{{v.sel}}" aria-posinset="{{v.pos}}" aria-setsize="12480" style="display: grid; grid-template-columns: 52px 1fr auto 20px; gap: 8px; align-items: center; height: var(--item-h); padding: 0 8px; border-radius: 4px; font-size: 13px; {{v.css}}"><span class="mono num" style="font-size: 11px; color: var(--text-muted)">{{v.pos}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{v.weight}}">{{v.name}}</span><span class="num" style="font-size: 12px; color: var(--text-muted)">{{v.meta}}</span><span style="display: inline-flex"><sc-if value="{{v.selB}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if></span></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="width: 12px; border-left: 1px solid var(--border); position: relative; background: var(--surface-sunken)"><span style="position: absolute; left: 3px; right: 3px; top: 46%; height: 24px; border-radius: 9999px; background: var(--border-strong)"></span></div>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Rendering 18 of 12,480 rows (9 visible + overscan). Group header stays pinned; aria-posinset / setsize give the true position.</span>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 8px">Combobox rules</span>
+<sc-for list="{{cbRules}}" as="a" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 13px; font-weight: 600">{{a.name}}</span><span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">{{a.spec}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">03</span><h2 class="doc-h2">Calendar</h2></div><p style="margin: 0; color: var(--text-muted)">Day, month and year views. ISO week numbers on the left; cells follow control-height. Today has a ring, selection a solid fill, disabled days a strike.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 260px; gap: 16px; align-items: start">
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span class="cap">day view</span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" aria-label="Choose month and year" style="height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font: 600 14px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 4px">{{calDec.title}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.chevron}}"></path></svg></button>
+<button type="button" aria-label="Next month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div role="grid" aria-label="{{calDec.title}}" style="display: grid; grid-template-columns: 24px repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<span class="cap" style="text-align: center; font-size: 10px">{{t.wk}}</span>
+<sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 11px; line-height: 24px; font-weight: 600; color: var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{calDec.cells}}" as="c" hint-placeholder-count="40">
+<sc-if value="{{c.isWk}}" hint-placeholder-val="{{ false }}"><span class="mono num" style="font-size: 10px; color: var(--text-muted); display: flex; align-items: center; justify-content: center">{{c.n}}</span></sc-if>
+<sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}"><div role="gridcell" style="display: flex; {{c.band}}"><button type="button" aria-label="{{c.aria}}" aria-current="{{c.current}}" aria-pressed="{{c.pressed}}" disabled="{{c.dis}}" tabindex="{{c.tab}}" style="width: 100%; height: var(--ctl-h); border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; position: relative; {{c.css}}">{{c.d}}</button></div></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 10px"><button type="button" style="height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">{{t.today}}</button><span style="font-size: 12px; line-height: 28px; color: var(--text-muted)">{{selectedLong}}</span></div>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span class="cap">month view</span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous year" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" aria-label="Choose year" style="height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font: 600 14px/20px var(--font-ui); display: inline-flex; align-items: center; gap: 4px">2026<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.chevron}}"></path></svg></button>
+<button type="button" aria-label="Next year" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div role="grid" aria-label="Months of 2026" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{monthCells}}" as="m" hint-placeholder-count="12"><button type="button" aria-pressed="{{m.sel}}" aria-current="{{m.current}}" style="height: 40px; border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; {{m.css}}">{{m.label}}</button></sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Current month ringed, selected filled. Months before the account opened (March 2026) are disabled.</span>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span class="cap">year view</span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous 12 years" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span class="num" style="font: 600 14px/28px var(--font-ui)">2020 – 2031</span>
+<button type="button" aria-label="Next 12 years" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div role="grid" aria-label="Years" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{yearCells}}" as="m" hint-placeholder-count="12"><button type="button" aria-pressed="{{m.sel}}" aria-current="{{m.current}}" style="height: 40px; border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; {{m.css}}">{{m.label}}</button></sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">PageUp / PageDown move 12 years. Years before data retention (2022) are disabled.</span>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Day cell states</span>
+<sc-for list="{{dayLegend}}" as="l" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; display: flex; {{l.band}}"><span style="width: 32px; height: 32px; margin: 0 auto; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; {{l.css}}">{{l.d}}</span></span><span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500">{{l.name}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{l.spec}}</span></span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">04</span><h2 class="doc-h2">DatePicker</h2></div><p style="margin: 0; color: var(--text-muted)">Type the date or pick it. Segments follow the locale order ({{datePattern}}).</p></div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{dpStates}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="cap" style="text-transform: uppercase; letter-spacing: .04em">{{s.state}}</span>
+<label for="dp-{{s.id}}" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Delivery date</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); width: 260px; {{s.css}}"><input id="dp-{{s.id}}" class="num" value="{{s.value}}" placeholder="{{datePattern}}" aria-invalid="{{s.inv}}"><button type="button" aria-label="Open calendar" aria-expanded="{{s.open}}" style="width: 28px; height: 28px; border: 0; border-radius: 4px; background: {{s.btnBg}}; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></button></div>
+<span style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px; color: {{s.msgColor}}"><sc-if value="{{s.err}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.xcircle}}"></path></svg></sc-if>{{s.msg}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">04 · open</span><p style="margin: 0; color: var(--text-muted)">The popover opens under the field; focus moves to the selected day (or today). Typing in the field keeps the calendar in sync.</p></div>
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<label for="dp-open" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Delivery date</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); width: 300px; border: 1px solid var(--accent)"><input id="dp-open" class="num" value="{{selShort}}"><button type="button" aria-label="Close calendar" aria-expanded="true" style="width: 28px; height: 28px; border: 0; border-radius: 4px; background: var(--fill); color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></button></div>
+<div role="dialog" aria-label="Choose delivery date" style="margin-top: 4px; width: 300px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span style="font: 600 14px/20px var(--font-ui)">{{calDp.title}}</span>
+<button type="button" aria-label="Next month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div role="grid" aria-label="{{calDp.title}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 11px; line-height: 24px; font-weight: 600; color: var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{calDp.cells}}" as="c" hint-placeholder-count="35">
+<sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}"><div role="gridcell" style="display: flex; {{c.band}}"><button type="button" aria-label="{{c.aria}}" aria-current="{{c.current}}" aria-pressed="{{c.pressed}}" disabled="{{c.dis}}" tabindex="{{c.tab}}" style="width: 100%; height: var(--ctl-h); border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; {{c.css}}">{{c.d}}</button></div></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px"><button type="button" style="height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">{{t.today}}</button><span style="font-size: 12px; color: var(--text-muted)">{{t.noSundays}}</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">05</span><h2 class="doc-h2">DateRangePicker</h2></div><p style="margin: 0; color: var(--text-muted)">Two consecutive months and a presets column. The first click sets the start; hovering previews the range; the second click sets the end. Apply commits.</p></div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start">
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<label for="dr-1" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Report period</label>
+<div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); width: 300px; border: 1px solid var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg><input id="dr-1" class="num" value="{{rangeShort}}"></div>
+<div role="dialog" aria-label="Choose report period" style="margin-top: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex">
+<div role="listbox" aria-label="Presets" style="width: 184px; padding: 8px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+<div role="option" aria-selected="{{p.sel}}" style="display: flex; flex-direction: column; padding: 6px 8px; border-radius: 4px; {{p.css}}"><span style="font-size: 13px; line-height: 20px; font-weight: {{p.weight}}; display: flex; align-items: center; justify-content: space-between">{{p.label}}<sc-if value="{{p.selB}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if></span><span class="num" style="font-size: 11px; line-height: 16px; color: var(--text-muted)">{{p.hint}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 24px; padding: 12px 16px">
+<sc-for list="{{rangeCals}}" as="cal" hint-placeholder-count="2">
+<div style="width: 260px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 28px">
+<span style="width: 28px; display: inline-flex"><sc-if value="{{cal.prev}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Previous month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if></span>
+<span style="font: 600 14px/20px var(--font-ui)">{{cal.title}}</span>
+<span style="width: 28px; display: inline-flex"><sc-if value="{{cal.next}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Next month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></sc-if></span>
+</div>
+<div role="grid" aria-label="{{cal.title}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 11px; line-height: 24px; font-weight: 600; color: var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{cal.cells}}" as="c" hint-placeholder-count="35">
+<sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}"><div role="gridcell" style="display: flex; {{c.band}}"><button type="button" aria-label="{{c.aria}}" aria-current="{{c.current}}" aria-pressed="{{c.pressed}}" disabled="{{c.dis}}" tabindex="{{c.tab}}" style="width: 100%; height: var(--ctl-h); border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; {{c.css}}">{{c.d}}</button></div></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 1px solid var(--border)">
+<span class="num" style="font-size: 13px"><span style="font-weight: 600">{{rangeLong}}</span> <span style="color: var(--text-muted)">· {{rangeDays}}</span></span>
+<div style="display: flex; gap: 8px"><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui)">{{t.cancel}}</button><button type="button" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 500 13px/20px var(--font-ui)">{{t.apply}}</button></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600">Hover preview · start chosen, pointer on {{previewDay}}</span>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 40px); row-gap: 2px">
+<sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 11px; line-height: 24px; font-weight: 600; color: var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{previewRow}}" as="c" hint-placeholder-count="7"><div style="display: flex; {{c.band}}"><span style="width: 100%; height: 32px; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; {{c.css}}">{{c.d}}</span></div></sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Preview uses a dashed band and a dashed end cell, so it reads as “not yet chosen” without relying on colour. The footer announces “Select end date”.</span>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Range rules</span>
+<sc-for list="{{rangeRules}}" as="a" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 13px; font-weight: 600">{{a.name}}</span><span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">{{a.spec}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">06</span><h2 class="doc-h2">TimeField and DateTimePicker</h2></div><p style="margin: 0; color: var(--text-muted)">Segmented time entry: each part is its own spin button. 24-hour by default for {{locale}}; 12-hour adds a day-period segment.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; align-items: start">
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{timeFields}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="cap" style="text-transform: uppercase; letter-spacing: .04em">{{f.state}}</span>
+<span id="tl-{{f.id}}" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500; color: {{f.labelColor}}">{{f.label}}</span>
+<div role="group" aria-labelledby="tl-{{f.id}}" style="display: flex; align-items: center; gap: 1px; height: var(--ctl-h); padding: 0 8px 0 6px; border-radius: 6px; width: 200px; font-size: var(--ctl-fs); {{f.css}}">
+<sc-for list="{{f.segs}}" as="g" hint-placeholder-count="3"><span style="display: contents"><sc-if value="{{g.sep}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: var(--text-muted)">{{g.sep}}</span></sc-if><span role="spinbutton" tabindex="0" aria-label="{{g.aria}}" aria-valuenow="{{g.now}}" class="num" style="padding: 1px 3px; border-radius: 4px; {{g.css}}">{{g.v}}</span></span></sc-for>
+<span style="flex: 1"></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.clock}}"></path></svg>
+</div>
+<span style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px; color: {{f.msgColor}}"><sc-if value="{{f.err}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.xcircle}}"></path></svg></sc-if>{{f.msg}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="dt-1" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Publish at · 24-hour</label><div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); border: 1px solid var(--accent); outline: 2px solid var(--focus); outline-offset: 2px"><input id="dt-1" class="num" value="{{dt24}}"><button type="button" aria-label="Close date and time picker" aria-expanded="true" style="width: 28px; height: 28px; border: 0; border-radius: 4px; background: var(--fill); color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></button></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="dt-2" style="font-size: var(--lbl-fs); line-height: 20px; font-weight: 500">Publish at · 12-hour (en-US)</label><div class="tf" style="display: flex; align-items: center; gap: 8px; height: var(--ctl-h); padding: 0 4px 0 var(--ctl-px); border-radius: 6px; background: var(--surface); font-size: var(--ctl-fs); border: 1px solid var(--border-control)"><input id="dt-2" class="num" value="Dec 18, 2026, 2:30 PM"><button type="button" aria-label="Open date and time picker" aria-expanded="false" style="width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></button></div></div>
+</div>
+<div role="dialog" aria-label="Choose publish date and time" style="margin-top: 4px; align-self: flex-start; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex">
+<div style="width: 288px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span style="font: 600 14px/20px var(--font-ui)">{{calDt.title}}</span>
+<button type="button" aria-label="Next month" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div role="grid" aria-label="{{calDt.title}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 11px; line-height: 24px; font-weight: 600; color: var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{calDt.cells}}" as="c" hint-placeholder-count="35">
+<sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}"><div role="gridcell" style="display: flex; {{c.band}}"><button type="button" aria-label="{{c.aria}}" aria-current="{{c.current}}" aria-pressed="{{c.pressed}}" disabled="{{c.dis}}" tabindex="{{c.tab}}" style="width: 100%; height: var(--ctl-h); border: 0; border-radius: 6px; font: 400 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; {{c.css}}">{{c.d}}</button></div></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="width: 112px; border-left: 1px solid var(--border); display: flex; flex-direction: column">
+<div class="th" style="padding: 12px 12px 8px">24h</div>
+<div role="listbox" aria-label="Time" style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 8px; height: 286px; overflow: hidden">
+<sc-for list="{{slots24}}" as="s" hint-placeholder-count="9"><div role="option" aria-selected="{{s.sel}}" aria-disabled="{{s.dis}}" class="num" style="height: 28px; padding: 0 8px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; {{s.css}}">{{s.v}}<sc-if value="{{s.selB}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if></div></sc-for>
+</div>
+</div>
+<div style="width: 112px; border-left: 1px solid var(--border); display: flex; flex-direction: column">
+<div class="th" style="padding: 12px 12px 8px">12h · en-US</div>
+<div role="listbox" aria-label="Time, 12-hour" style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 8px; height: 286px; overflow: hidden">
+<sc-for list="{{slots12}}" as="s" hint-placeholder-count="9"><div role="option" aria-selected="{{s.sel}}" aria-disabled="{{s.dis}}" class="num" style="height: 28px; padding: 0 8px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; white-space: nowrap; {{s.css}}">{{s.v}}<sc-if value="{{s.selB}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg></sc-if></div></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); gap: 16px">
+<span style="font-size: 12px; color: var(--text-muted); display: inline-flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.globe}}"></path></svg>Europe/Warsaw · CET (UTC+01:00)</span>
+<div style="display: flex; gap: 8px"><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui)">{{t.cancel}}</button><button type="button" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 500 13px/20px var(--font-ui)">{{t.apply}}</button></div>
+</div>
+</div>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Slots after 17:00 are disabled (after the warehouse cut-off). Both columns are shown together here only to compare formats; a real picker shows one, chosen by locale or the user's setting.</span>
+</div>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--text-muted)"><span>Tessera · Select and dates</span><span class="mono">@tessera/react · Select · Combobox · Calendar · DatePicker · DateRangePicker · TimeField · DateTimePicker</span></footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"density":{"editor":"enum","options":["compact","default","comfortable"],"default":"default","section":"Theme"},"locale":{"editor":"enum","options":["pl-PL","en-GB","de-DE"],"default":"pl-PL","section":"Locale"},"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var dark = (this.props.theme ?? 'light') === 'dark';
+    var density = this.props.density ?? 'default';
+    var locale = this.props.locale ?? 'pl-PL';
+    var ic = {
+      plus: 'M12 5v14M5 12h14', check: 'M20 6 9 17l-5-5', x: 'M18 6 6 18M6 6l12 12', chevron: 'm6 9 6 6 6-6',
+      search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3',
+      lock: 'M7 11h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4',
+      xcircle: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM15 9l-6 6M9 9l6 6',
+      calendar: 'M7 3v4M17 3v4M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
+      building: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2',
+      globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'
+    };
+    var LOC = {
+      'en-GB': { months: ['January','February','March','April','May','June','July','August','September','October','November','December'], wd: ['Mo','Tu','We','Th','Fr','Sa','Su'], sep: '/', pattern: 'DD/MM/YYYY', wk: 'W',
+        today: 'Today', cancel: 'Cancel', apply: 'Apply', noSundays: 'No Sunday deliveries', presets: ['Today','Last 7 days','Last 30 days','This month','Last quarter','Custom'],
+        days: function (n) { return n + ' days'; }, long: function (d, m, y, L) { return d + ' ' + L.months[m] + ' ' + y; }, shortM: function (d, m, L) { return d + ' ' + L.months[m].slice(0, 3); } },
+      'pl-PL': { months: ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'], gen: ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'], wd: ['Pn','Wt','Śr','Cz','Pt','So','Nd'], sep: '.', pattern: 'DD.MM.RRRR', wk: 'T',
+        today: 'Dziś', cancel: 'Anuluj', apply: 'Zastosuj', noSundays: 'Bez dostaw w niedziele', presets: ['Dziś','Ostatnie 7 dni','Ostatnie 30 dni','Ten miesiąc','Ostatni kwartał','Niestandardowy'],
+        days: function (n) { return n + ' dni'; }, long: function (d, m, y, L) { return d + ' ' + L.gen[m] + ' ' + y; }, shortM: function (d, m, L) { return d + ' ' + L.gen[m].slice(0, 3); } },
+      'de-DE': { months: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'], wd: ['Mo','Di','Mi','Do','Fr','Sa','So'], sep: '.', pattern: 'TT.MM.JJJJ', wk: 'KW',
+        today: 'Heute', cancel: 'Abbrechen', apply: 'Übernehmen', noSundays: 'Keine Lieferung sonntags', presets: ['Heute','Letzte 7 Tage','Letzte 30 Tage','Dieser Monat','Letztes Quartal','Benutzerdefiniert'],
+        days: function (n) { return n + ' Tage'; }, long: function (d, m, y, L) { return d + '. ' + L.months[m] + ' ' + y; }, shortM: function (d, m, L) { return d + '. ' + L.months[m].slice(0, 3) + '.'; } }
+    };
+    var L = LOC[locale] || LOC['pl-PL'];
+    var DAY = 86400000;
+    var U = function (y, m, d) { return Date.UTC(y, m, d); };
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var parts = function (t) { var d = new Date(t); return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), (d.getUTCDay() + 6) % 7]; };
+    var short = function (t) { var p = parts(t); return pad(p[2]) + L.sep + pad(p[1] + 1) + L.sep + p[0]; };
+    var dm = function (t) { var p = parts(t); return pad(p[2]) + L.sep + pad(p[1] + 1); };
+    var long = function (t) { var p = parts(t); return L.long(p[2], p[1], p[0], L); };
+    var mondayOf = function (t) { return t - parts(t)[3] * DAY; };
+    var isoWeek = function (t) { var mon = mondayOf(t); var th = mon + 3 * DAY; var y = parts(th)[0]; var w1 = mondayOf(U(y, 0, 4)); return 1 + Math.round((mon - w1) / (7 * DAY)); };
+    var TODAY = U(2026, 11, 6), SEL = U(2026, 11, 18);
+    var cal = function (y, m, o) {
+      var first = U(y, m, 1), last = U(y, m + 1, 0), cells = [];
+      for (var w = mondayOf(first); w <= last; w += 7 * DAY) {
+        if (o.weeks) cells.push({ isWk: true, isDay: false, n: isoWeek(w) });
+        for (var i = 0; i < 7; i++) {
+          var t = w + i * DAY, p = parts(t), out = p[1] !== m;
+          if (out && o.hideOutside) { cells.push({ isWk: false, isDay: true, d: '', css: 'visibility: hidden; ', band: '', dis: true, aria: '', current: 'false', pressed: 'false', tab: '-1' }); continue; }
+          var dis = !!(o.dis && o.dis(t)), isToday = t === TODAY;
+          var sel = (o.sel && o.sel.indexOf(t) >= 0) || t === o.rs || t === o.re;
+          var inR = o.rs && o.re && t > o.rs && t < o.re;
+          var css = 'background: transparent; color: var(--text); cursor: pointer; ';
+          var band = '';
+          if (out) css = 'background: transparent; color: var(--text-muted); cursor: pointer; ';
+          if (dis) css = 'background: transparent; color: var(--text-faint); text-decoration: line-through; cursor: not-allowed; ';
+          if (t === o.hover && !sel) css = 'background: var(--fill); color: var(--text); cursor: pointer; ';
+          if (inR) { css = 'background: transparent; color: var(--text); cursor: pointer; '; band = 'background: var(--accent-soft); ' + (p[3] === 0 ? 'border-radius: 6px 0 0 6px; ' : p[3] === 6 ? 'border-radius: 0 6px 6px 0; ' : ''); }
+          if (o.rs && o.re && o.rs !== o.re) { if (t === o.rs && p[3] !== 6) band = 'background: linear-gradient(90deg, transparent 50%, var(--accent-soft) 50%); '; if (t === o.re && p[3] !== 0) band = 'background: linear-gradient(90deg, var(--accent-soft) 50%, transparent 50%); '; }
+          if (isToday) css += 'box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; ';
+          if (sel) css = 'background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; ' + (isToday ? 'box-shadow: inset 0 0 0 2px var(--surface-raised); ' : '');
+          if (t === o.focus) css += 'outline: 2px solid var(--focus); outline-offset: 1px; position: relative; z-index: 1; ';
+          var flags = [isToday ? L.today : '', sel ? 'selected' : '', dis ? 'unavailable' : ''].filter(Boolean).join(', ');
+          cells.push({ isWk: false, isDay: true, d: p[2], css: css, band: band, dis: dis, aria: long(t) + (flags ? ', ' + flags : ''), current: isToday ? 'date' : 'false', pressed: sel ? 'true' : 'false', tab: (sel || t === o.focus) ? '0' : '-1' });
+        }
+      }
+      return { title: L.months[m] + ' ' + y, cells: cells };
+    };
+    var hol = [U(2026, 11, 24), U(2026, 11, 25), U(2026, 11, 26)];
+    var calDec = cal(2026, 11, { weeks: true, sel: [SEL], dis: function (t) { return hol.indexOf(t) >= 0; }, hover: U(2026, 11, 10), focus: U(2026, 11, 15) });
+    var calDp = cal(2026, 11, { sel: [SEL], dis: function (t) { return t < TODAY || parts(t)[3] === 6; } });
+    var calDt = cal(2026, 11, { sel: [SEL], dis: function (t) { return t < TODAY || parts(t)[3] === 6; } });
+    var RS = U(2026, 10, 23), RE = U(2026, 11, 4);
+    var c1 = cal(2026, 10, { rs: RS, re: RE, hideOutside: true }); c1.prev = true; c1.next = false;
+    var c2 = cal(2026, 11, { rs: RS, re: RE, hideOutside: true }); c2.prev = false; c2.next = true;
+    var rangeCals = [c1, c2];
+    var accentSel = 'background: var(--accent); color: var(--on-accent); font-weight: 600; ';
+    var monthCells = L.months.map(function (n, i) {
+      var dis = i < 2, cur = i === 11, sel = i === 9;
+      var css = dis ? 'background: transparent; color: var(--text-faint); text-decoration: line-through; cursor: not-allowed; ' : sel ? accentSel : 'background: transparent; color: var(--text); ';
+      if (cur) css += 'box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; ';
+      return { label: n, css: css, sel: sel ? 'true' : 'false', current: cur ? 'date' : 'false' };
+    });
+    var yearCells = [];
+    for (var yy = 2020; yy <= 2031; yy++) {
+      var dis = yy < 2022, sel = yy === 2026;
+      yearCells.push({ label: yy, css: dis ? 'background: transparent; color: var(--text-faint); text-decoration: line-through; cursor: not-allowed; ' : sel ? accentSel : 'background: transparent; color: var(--text); ', sel: sel ? 'true' : 'false', current: yy === 2026 ? 'date' : 'false' });
+    }
+    var dayLegend = [
+      { d: 9, name: 'Default', spec: 'text, transparent', css: 'color: var(--text); ', band: '' },
+      { d: 10, name: 'Hover', spec: 'fill background', css: 'background: var(--fill); color: var(--text); ', band: '' },
+      { d: 15, name: 'Focus-visible', spec: '2px ring, roving tabindex', css: 'color: var(--text); outline: 2px solid var(--focus); outline-offset: 1px; ', band: '' },
+      { d: 6, name: 'Today', spec: '1px accent ring + semibold', css: 'color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; ', band: '' },
+      { d: 18, name: 'Selected', spec: 'accent fill, on-accent text', css: accentSel, band: '' },
+      { d: 27, name: 'In range', spec: 'accent-soft band, no gaps', css: 'color: var(--text); ', band: 'background: var(--accent-soft); ' },
+      { d: 30, name: 'Outside month', spec: 'text-muted, still selectable', css: 'color: var(--text-muted); ', band: '' },
+      { d: 25, name: 'Disabled', spec: 'faint + strike-through, skipped', css: 'color: var(--text-faint); text-decoration: line-through; ', band: '' }
+    ];
+    var base = 'background: var(--surface); border: 1px solid var(--border-control); color: var(--text); ';
+    var selStates = [
+      { id: 'a', state: 'Default · empty', value: 'Choose a warehouse', valueColor: 'var(--text-muted)', css: base, msg: 'Stock is reserved here.', msgColor: 'var(--text-muted)' },
+      { id: 'b', state: 'Hover', value: 'Choose a warehouse', valueColor: 'var(--text-muted)', css: 'background: var(--surface); border: 1px solid var(--border-hover); color: var(--text); ', msg: 'Stock is reserved here.', msgColor: 'var(--text-muted)' },
+      { id: 'c', state: 'Focus-visible · filled', value: 'Berlin · BER-1', icon: true, css: base + 'outline: 2px solid var(--focus); outline-offset: 2px; ', msg: 'Stock is reserved here.', msgColor: 'var(--text-muted)' },
+      { id: 'd', state: 'Open', value: 'Berlin · BER-1', icon: true, open: 'true', rot: 180, css: 'background: var(--surface); border: 1px solid var(--accent); color: var(--text); ', msg: 'Listbox below, see anatomy.', msgColor: 'var(--text-muted)' },
+      { id: 'e', state: 'Disabled', value: 'Berlin · BER-1', icon: true, dis: true, css: 'background: var(--surface-sunken); border: 1px solid var(--border); color: var(--text-faint); cursor: not-allowed; ', msg: 'Shipped orders can’t change warehouse.', msgColor: 'var(--text-muted)' },
+      { id: 'f', state: 'Read-only', value: 'Berlin · BER-1', icon: true, lock: true, chev: false, css: 'background: var(--surface-sunken); border: 1px dashed var(--border-strong); color: var(--text); ', msg: 'Set by the fulfilment rule.', msgColor: 'var(--text-muted)' },
+      { id: 'g', state: 'Invalid', value: 'Choose a warehouse', valueColor: 'var(--text-muted)', inv: 'true', err: true, css: 'background: var(--surface); border: 1px solid var(--danger); color: var(--text); ', msg: 'Choose where the order ships from.', msgColor: 'var(--danger-text)' },
+      { id: 'h', state: 'Loading', value: 'Loading warehouses…', valueColor: 'var(--text-muted)', spin: true, chev: false, busy: 'true', css: base + 'cursor: progress; ', msg: 'Options arrive from the API.', msgColor: 'var(--text-muted)' }
+    ].map(function (s) {
+      s.valueColor = s.valueColor || (s.dis ? 'var(--text-faint)' : 'var(--text)'); s.icon = !!s.icon; s.open = s.open || 'false'; s.rot = s.rot || 0;
+      s.chev = s.chev !== false; s.spin = !!s.spin; s.lock = !!s.lock; s.inv = s.inv || 'false'; s.busy = s.busy || 'false'; s.dis = !!s.dis; s.err = !!s.err;
+      s.labelColor = s.dis ? 'var(--text-faint)' : 'var(--text)'; return s;
+    });
+    var opt = function (o) { o.opt = true; o.group = false; o.sep = false; o.sel = o.sel ? 'true' : 'false'; o.selB = o.sel === 'true'; o.disB = !!o.dis; o.dis = o.dis ? 'true' : 'false';
+      o.weight = o.selB ? 600 : 400; o.css = o.disB ? 'color: var(--text-faint); cursor: not-allowed; ' : o.hl ? 'background: var(--fill); color: var(--text); ' : 'color: var(--text); '; return o; };
+    var whRows = [
+      { group: true, opt: false, sep: false, label: 'Poland' },
+      opt({ id: 'waw', flag: 'PL', label: 'Warsaw', code: 'WAW-1', desc: 'Main hub · 12,480 SKUs · cut-off 14:00' }),
+      opt({ id: 'gdn', flag: 'PL', label: 'Gdańsk', code: 'GDN-2', desc: 'Port · 3,210 SKUs · keyboard-highlighted', hl: true }),
+      opt({ id: 'poz', flag: 'PL', label: 'Poznań', code: 'POZ-1', desc: 'Closed for stocktake until 15 Dec', dis: true }),
+      { group: false, opt: false, sep: true },
+      { group: true, opt: false, sep: false, label: 'Germany' },
+      opt({ id: 'ber', flag: 'DE', label: 'Berlin', code: 'BER-1', desc: 'Returns centre · 5,904 SKUs', sel: true }),
+      opt({ id: 'ham', flag: 'DE', label: 'Hamburg', code: 'HAM-3', desc: 'Cold chain · 812 SKUs' })
+    ];
+    var selAnatomy = [
+      { name: 'Trigger', spec: 'A button showing the value (or a muted placeholder), optional leading icon, chevron that flips when open.' },
+      { name: 'Listbox', spec: 'Floating (e2), radius-lg, 4px inset, max-height 320px then scrolls. Matches the trigger width, at least 200px.' },
+      { name: 'Group label', spec: 'Overline style, not focusable. A separator divides groups.' },
+      { name: 'Option', spec: 'item-height per density; 24px icon slot, label, optional mono code and description line.' },
+      { name: 'Selected', spec: 'Semibold + check icon + aria-selected. Never colour alone.' },
+      { name: 'Highlighted', spec: 'fill background via aria-activedescendant. Pointer and keyboard share one highlight.' },
+      { name: 'Disabled option', spec: 'Faint text, lock icon and the reason in the description. Skipped by arrow keys, still announced.' }
+    ];
+    var keys = [ { k: '↑ ↓', d: 'move' }, { k: 'Home End', d: 'first / last' }, { k: '↵', d: 'select' }, { k: 'Esc', d: 'close' }, { k: 'A–Z', d: 'typeahead' }, { k: 'Tab', d: 'select and leave' } ];
+    var dataL = ['#5B43D6','#C27A0E','#2F7FD8','#00897B','#9446C4','#5E9A22','#E0609A','#B4531B'];
+    var dataD = ['#7C68F0','#D08C22','#4C9BF0','#1FB3A1','#B26AE6','#6FAA2E','#E46CB4','#E0702E'];
+    var dc = dark ? dataD : dataL;
+    var filterOpts = [
+      { pre: '', match: 'Berg', post: 'mann Logistik GmbH', meta: 'Berlin · DE', css: 'background: var(--fill); ' },
+      { pre: 'Rosen', match: 'berg', post: ' & Söhne KG', meta: 'Hamburg · DE', css: '' },
+      { pre: '', match: 'Berg', post: 'en Sjømat AS', meta: 'Bergen · NO', css: '' },
+      { pre: 'Heidel', match: 'berg', post: ' Print Sp. z o.o.', meta: 'Wrocław · PL', css: '' }
+    ];
+    var tags = [ { label: 'billing', color: dc[2] }, { label: 'urgent', color: dc[6] }, { label: 'eu-vat', color: dc[3] } ];
+    var tagOpts = [
+      { pre: '', match: 'bug', post: '-triage', meta: '128', on: true },
+      { pre: 'de', match: 'bug', post: 'ging', meta: '42', on: false }
+    ].map(function (o) { o.sel = o.on ? 'true' : 'false'; o.box = o.on ? 'background: var(--accent); border: 1px solid var(--accent); ' : 'background: var(--surface); border: 1px solid var(--border-control); '; o.css = ''; return o; });
+    var vnames = [ ['Maier Logistik GmbH', 'DE · 34 orders'], ['Majewski Transport', 'PL · 12 orders'], ['Malmö Frakt AB', 'SE · 8 orders'], ['Mannheim Kühlhaus', 'DE · 51 orders'], ['Marek & Syn s.c.', 'PL · 3 orders'], ['Marine Supply BV', 'NL · 27 orders'], ['Markt Partner AG', 'AT · 19 orders'], ['Martel SARL', 'FR · 6 orders'], ['Matysiak Hurtownia', 'PL · 44 orders'] ];
+    var vrows = vnames.map(function (v, i) { var sel = i === 5, hl = i === 6; return { pos: (1201 + i).toLocaleString('en-US'), name: v[0], meta: v[1], sel: sel ? 'true' : 'false', selB: sel, weight: sel ? 600 : 400, css: hl ? 'background: var(--fill); ' : '' }; });
+    var cbRules = [
+      { name: 'Filtering', spec: 'Case- and accent-insensitive (“lodz” finds “Łódź”). The match is semibold on accent-soft, so it reads without colour.' },
+      { name: 'Multiple values', spec: 'Tags sit inside the field. Backspace on an empty input removes the last tag. Past two rows, extra tags collapse to +N, which expands on click.' },
+      { name: 'Creating', spec: 'Create “…” appears last, only when there is no exact match. ↵ creates and keeps the list open.' },
+      { name: 'Async', spec: '200ms debounce, spinner in the field, skeleton rows, aria-busy. Late responses for old queries are dropped.' },
+      { name: 'Empty', spec: 'Repeat what was searched, suggest how to search, offer the next action.' },
+      { name: 'Virtualised', spec: 'Fixed item-height per density, 5 rows of overscan, pinned group header, aria-posinset/setsize on each option.' },
+      { name: 'Errors', spec: 'A failed request shows an inline row with the reason and Retry; typed text is kept.' }
+    ];
+    var dpStates = [
+      { id: 'a', state: 'Empty', value: '', css: 'border: 1px solid var(--border-control); ', btnBg: 'transparent', open: 'false', inv: 'false', err: false, msg: L.noSundays + ' · ' + L.pattern, msgColor: 'var(--text-muted)' },
+      { id: 'b', state: 'Filled', value: short(SEL), css: 'border: 1px solid var(--border-control); ', btnBg: 'transparent', open: 'false', inv: 'false', err: false, msg: long(SEL), msgColor: 'var(--text-muted)' },
+      { id: 'c', state: 'Invalid typed date', value: '31' + L.sep + '02' + L.sep + '2027', css: 'border: 1px solid var(--danger); ', btnBg: 'transparent', open: 'false', inv: 'true', err: true, msg: 'February 2027 has 28 days.', msgColor: 'var(--danger-text)' },
+      { id: 'd', state: 'Out of range', value: short(U(2026, 11, 1)), css: 'border: 1px solid var(--danger); ', btnBg: 'transparent', open: 'false', inv: 'true', err: true, msg: 'Pick ' + short(U(2026, 11, 7)) + ' or later.', msgColor: 'var(--danger-text)' }
+    ];
+    var hints = [ dm(TODAY), dm(TODAY - 6 * DAY) + ' – ' + dm(TODAY), dm(TODAY - 29 * DAY) + ' – ' + dm(TODAY), dm(U(2026, 11, 1)) + ' – ' + dm(U(2026, 11, 31)), dm(U(2026, 6, 1)) + ' – ' + dm(U(2026, 8, 30)), dm(RS) + ' – ' + dm(RE) ];
+    var presets = L.presets.map(function (p, i) { var sel = i === 5; return { label: p, hint: hints[i], sel: sel ? 'true' : 'false', selB: sel, weight: sel ? 600 : 400, css: sel ? 'background: var(--accent-soft); ' : '' }; });
+    var rangeDays = Math.round((RE - RS) / DAY) + 1;
+    var rp = parts(RS), rq = parts(RE);
+    var previewRow = [14, 15, 16, 17, 18, 19, 20].map(function (d) {
+      var dash = 'border-top: 1px dashed var(--accent); border-bottom: 1px dashed var(--accent); ';
+      if (d === 15) return { d: d, css: accentSel, band: 'background: linear-gradient(90deg, transparent 50%, var(--accent-soft) 50%); ' };
+      if (d === 16 || d === 17) return { d: d, css: 'color: var(--text); height: 30px; ', band: 'background: var(--accent-soft); ' + dash };
+      if (d === 18) return { d: d, css: 'color: var(--accent-text); font-weight: 600; border: 1px dashed var(--accent); background: var(--surface); ', band: 'background: linear-gradient(90deg, var(--accent-soft) 50%, transparent 50%); ' };
+      return { d: d, css: 'color: var(--text); ', band: '' };
+    });
+    var rangeRules = [
+      { name: 'Presets', spec: 'Picking one fills both months and the footer. Choosing days by hand switches to Custom.' },
+      { name: 'Start and end', spec: 'Solid accent cells; the band between is accent-soft with no gaps and rounds at week edges.' },
+      { name: 'Keyboard', spec: 'Arrows move, ↵ sets start then end, Shift+arrows extend from the start.' },
+      { name: 'Limits', spec: 'Max length (e.g. 366 days) disables cells beyond it while a start is set, with the reason in the footer.' },
+      { name: 'Commit', spec: 'Apply commits; Esc or Cancel restores the previous range. Inline mode (in filter bars) commits on the end click.' }
+    ];
+    var seg = function (v, aria, now, sep, css) { return { v: v, aria: aria, now: now, sep: sep || '', css: css || 'color: var(--text); ' }; };
+    var hiSeg = 'background: var(--accent); color: var(--on-accent); ';
+    var fBase = 'background: var(--surface); border: 1px solid var(--border-control); color: var(--text); ';
+    var timeFields = [
+      { id: 'a', state: '24h · empty', label: 'Pickup time', css: fBase, segs: [seg('––', 'Hours', '0', '', 'color: var(--text-muted); '), seg('––', 'Minutes', '0', ':', 'color: var(--text-muted); ')], msg: 'Warehouse open 07:00–17:00', msgColor: 'var(--text-muted)' },
+      { id: 'b', state: '24h · minutes focused', label: 'Pickup time', css: 'background: var(--surface); border: 1px solid var(--accent); color: var(--text); outline: 2px solid var(--focus); outline-offset: 2px; ', segs: [seg('14', 'Hours', '14'), seg('30', 'Minutes', '30', ':', hiSeg)], msg: '↑ ↓ change the focused part, ← → move between parts', msgColor: 'var(--text-muted)' },
+      { id: 'c', state: '24h with seconds · read-only', label: 'Logged at', css: 'background: var(--surface-sunken); border: 1px dashed var(--border-strong); color: var(--text); ', segs: [seg('14', 'Hours', '14'), seg('30', 'Minutes', '30', ':'), seg('05', 'Seconds', '5', ':')], msg: 'Recorded by the scanner', msgColor: 'var(--text-muted)' },
+      { id: 'd', state: '12h · en-US', label: 'Pickup time', css: fBase, segs: [seg('2', 'Hours', '2'), seg('30', 'Minutes', '30', ':'), seg('PM', 'AM/PM', '1', ' ')], msg: 'Type A or P to switch day period', msgColor: 'var(--text-muted)' },
+      { id: 'e', state: 'Invalid', label: 'Pickup time', css: 'background: var(--surface); border: 1px solid var(--danger); color: var(--text); ', segs: [seg('18', 'Hours', '18'), seg('45', 'Minutes', '45', ':')], err: true, msg: 'After the 17:00 cut-off. Choose an earlier time.', msgColor: 'var(--danger-text)' }
+    ].map(function (f) { f.err = !!f.err; f.labelColor = 'var(--text)'; return f; });
+    var mkSlots = function (fmt) {
+      var out = [];
+      for (var h = 13; h <= 17; h++) for (var mm = 0; mm < 60; mm += 30) {
+        var sel = h === 14 && mm === 30, dis = h > 17 || (h === 17 && mm > 0);
+        out.push({ v: fmt(h, mm), sel: sel ? 'true' : 'false', selB: sel, dis: dis ? 'true' : 'false', css: sel ? accentSel : dis ? 'color: var(--text-faint); text-decoration: line-through; ' : 'color: var(--text); ' });
+      }
+      return out;
+    };
+    var slots24 = mkSlots(function (h, m) { return pad(h) + ':' + pad(m); });
+    var slots12 = mkSlots(function (h, m) { return (h > 12 ? h - 12 : h) + ':' + pad(m) + ' ' + (h >= 12 ? 'PM' : 'AM'); });
+    return {
+      rootClass: (dark ? 'dark' : 'light') + ' d-' + density,
+      themeLabel: dark ? 'Dark theme' : 'Light theme',
+      densityLabel: density.charAt(0).toUpperCase() + density.slice(1),
+      locale: locale, ic: ic, t: L, wd: L.wd, todayLong: long(TODAY), datePattern: L.pattern,
+      selStates: selStates, whRows: whRows, selAnatomy: selAnatomy, keys: keys,
+      filterOpts: filterOpts, tags: tags, tagOpts: tagOpts, vrows: vrows, cbRules: cbRules,
+      calDec: calDec, calDp: calDp, calDt: calDt, monthCells: monthCells, yearCells: yearCells, dayLegend: dayLegend,
+      selectedLong: long(SEL), selShort: short(SEL), dpStates: dpStates,
+      rangeCals: rangeCals, presets: presets, rangeShort: short(RS) + ' – ' + short(RE),
+      rangeLong: L.shortM(rp[2], rp[1], L) + ' – ' + L.shortM(rq[2], rq[1], L) + ' ' + rq[0], rangeDays: L.days(rangeDays),
+      previewRow: previewRow, previewDay: '18', rangeRules: rangeRules,
+      timeFields: timeFields, slots24: slots24, slots12: slots12, dt24: short(SEL) + ' 14:30'
+    };
+  }
+}
+</script>
+</body>
+</html>

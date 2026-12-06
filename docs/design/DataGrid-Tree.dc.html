@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tessera · DataGrid and TreeView</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4531B0}a:hover{color:#221659}
+.tsr{--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--dur-fast:120ms;--dur-base:180ms;--dur-slow:240ms;--ease:cubic-bezier(0.2,0,0,1);font-family:var(--font-ui);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.tsr *{box-sizing:border-box}
+.tsr.light{--bg:#F6F7F9;--surface:#FFFFFF;--surface-raised:#FFFFFF;--surface-sunken:#EEF0F3;--fill:#EEF0F3;--fill-hover:#E6E9ED;--hover:#F6F7F9;--border:#DDE1E6;--border-strong:#C2C8D0;--border-control:#8A939E;--border-hover:#7A838E;--text:#1B1F24;--text-muted:#5D6570;--text-faint:#8A939E;--accent:#5B43D6;--accent-hover:#4E36C4;--on-accent:#FFFFFF;--accent-soft:#F0EDFE;--accent-text:#4531B0;--focus:#5B43D6;--success:#1E7B3E;--success-soft:#E7F5EC;--success-text:#18653A;--warning:#B45309;--warning-soft:#FEF3E2;--warning-text:#8A4A0B;--danger:#C8312B;--danger-hover:#B02A25;--danger-soft:#FDECEC;--danger-text:#A82520;--info:#1F6FC4;--info-soft:#E8F1FC;--info-text:#1A5DA6;--e1:0 1px 2px rgba(16,20,24,.06),0 1px 1px rgba(16,20,24,.04);--e2:0 6px 16px -4px rgba(16,20,24,.12),0 2px 4px -2px rgba(16,20,24,.06);--e3:0 20px 48px -12px rgba(16,20,24,.22),0 6px 16px -6px rgba(16,20,24,.10)}
+.tsr.dark{--bg:#111315;--surface:#16191C;--surface-raised:#1C2024;--surface-sunken:#0C0E10;--fill:#22272C;--fill-hover:#282E34;--hover:#1C2024;--border:#282E34;--border-strong:#3C444C;--border-control:#6B7580;--border-hover:#7A848F;--text:#EDEFF2;--text-muted:#A9B1BA;--text-faint:#6B7580;--accent:#6E58E8;--accent-hover:#6250DD;--on-accent:#FFFFFF;--accent-soft:#201B3F;--accent-text:#B3A6FF;--focus:#6E58E8;--success:#23824A;--success-soft:#12261A;--success-text:#6DD394;--warning:#A8570A;--warning-soft:#2A1D0B;--warning-text:#F2B65A;--danger:#D13C35;--danger-hover:#BC342E;--danger-soft:#2C1414;--danger-text:#FF8F87;--info:#2A74C9;--info-soft:#0F1E33;--info-text:#79B3F5;--e1:0 1px 2px rgba(0,0,0,.45);--e2:0 8px 20px -4px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);--e3:0 24px 56px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04)}
+.tsr.d-compact{--ctl-h:28px;--ctl-px:8px;--ctl-fs:13px;--ico:14px;--fgap:12px;--chk:14px;--item-h:28px;--row-h:32px;--cell-px:8px;--card-p:16px;--lbl-fs:12px}
+.tsr.d-default{--ctl-h:32px;--ctl-px:12px;--ctl-fs:14px;--ico:16px;--fgap:16px;--chk:16px;--item-h:32px;--row-h:40px;--cell-px:12px;--card-p:20px;--lbl-fs:13px}
+.tsr.d-comfortable{--ctl-h:40px;--ctl-px:14px;--ctl-fs:14px;--ico:20px;--fgap:20px;--chk:18px;--item-h:36px;--row-h:48px;--cell-px:16px;--card-p:24px;--lbl-fs:13px}
+.tsr :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tsr .tf:focus-within{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--accent) !important}
+.tsr .tf input,.tsr .tf textarea{border:0;outline:none;background:transparent;color:inherit;font:inherit;padding:0;margin:0;min-width:0;flex:1}
+.tsr .num{font-variant-numeric:tabular-nums}
+.tsr .mono{font-family:var(--font-mono)}
+.tsr .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tsr .spin{animation:tsr-spin 800ms linear infinite;transform-origin:50% 50%}
+.tsr .ibar{animation:tsr-bar 1400ms var(--ease) infinite}
+@keyframes tsr-spin{to{transform:rotate(360deg)}}
+@keyframes tsr-bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.tsr .spin{animation-duration:1600ms}.tsr .ibar{animation:none}}
+.tsr .doc-h2{margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.tsr .cap{font-family:var(--font-mono);font-size:11px;line-height:16px;color:var(--text-muted)}
+.tsr .th{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.tsr .hue{background:linear-gradient(90deg,#FF0000 0%,#FFFF00 17%,#00FF00 33%,#00FFFF 50%,#0000FF 67%,#FF00FF 83%,#FF0000 100%)}
+.tsr .card{background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.tsr .pop{background:var(--surface-raised);border:1px solid var(--border);border-radius:10px;box-shadow:var(--e2)}
+.tsr .kbd{font-family:var(--font-mono);font-size:11px;line-height:16px;padding:0 5px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;color:var(--text-muted);background:var(--surface-sunken)}
+.tsr .mi{display:flex;align-items:center;gap:8px;min-height:var(--item-h);padding:0 8px;border-radius:4px;font-size:13px;line-height:20px;color:var(--text)}
+.tsr .ib{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tsr .btn{height:32px;padding:0 12px;border-radius:6px;font:500 14px/20px var(--font-ui);display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.tsr .btn-p{background:var(--accent);color:var(--on-accent)}
+.tsr .btn-o{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.tsr .btn-d{background:var(--danger);color:#FFFFFF}
+.tsr .arrow{position:absolute;width:10px;height:10px;background:var(--surface-raised);border:1px solid var(--border);transform:rotate(45deg)}
+.tsr .shim{background:linear-gradient(90deg,var(--fill) 0%,var(--fill-hover) 40%,var(--fill) 80%);background-size:300% 100%;animation:tsr-shim 1400ms linear infinite}
+@keyframes tsr-shim{0%{background-position:100% 0}100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.tsr .shim{animation:none}}
+.tsr.light{--scrim:rgba(16,20,24,.40);--pin-shadow:rgba(16,20,24,.22)}
+.tsr.dark{--scrim:rgba(0,0,0,.62);--pin-shadow:rgba(0,0,0,.7)}
+</style>
+</helmet>
+<div class="tsr {{rootClass}}" style="width: 1440px; min-height: 6800px; background: var(--bg); color: var(--text); padding: 64px 64px 96px; display: flex; flex-direction: column; gap: 72px">
+
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="var(--text)"></rect><rect x="15" y="1" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="1" y="15" width="12" height="12" rx="3" fill="var(--border-strong)"></rect><rect x="15" y="15" width="12" height="12" rx="3" fill="var(--accent)"></rect></svg>
+<span style="font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em">Tessera</span>
+<span class="mono" style="font-size: 12px; line-height: 16px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; margin-left: 4px">v0.1.0</span>
+</div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted)">
+<span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--accent)"></span>{{themeLabel}}</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">{{densityLabel}} density</span>
+<span style="border: 1px solid var(--border); background: var(--surface); border-radius: 9999px; padding: 4px 10px">Board 6 of 7 · Flagship</span>
+</div>
+</div>
+<h1 style="margin: 0; font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em">DataGrid and TreeView</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); max-width: 940px">The two components people spend whole days inside. DataGrid handles tens of thousands of rows with sorting, filtering, grouping, pinning, editing and range selection; TreeView handles deep hierarchies with tri-state selection, lazy loading and drag and drop. Both are keyboard-first and follow the ARIA grid and tree patterns.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; line-height: 20px; color: var(--text-muted)"><span>01 DataGrid · overview</span><span>02 Toolbar · columns · density</span><span>03 Header · sort · menu · resize · reorder</span><span>04 Cell states and editing</span><span>05 Column filters</span><span>06 Footer · loading · empty</span><span>07 TreeView</span></div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">01</span><h2 class="doc-h2">DataGrid · Orders</h2></div><p style="margin: 0; color: var(--text-muted)">One grid, many things at once: 3 rows selected, grouped by status, sorted by Status then Total, scrolled right so both pinned columns cast shadows, one row expanded, one cell being edited, one invalid, one focused, and a 2 × 3 range selected.</p></div>
+<div role="grid" aria-label="Orders" aria-rowcount="1290" aria-colcount="11" aria-multiselectable="true" class="card" style="overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--e1)">
+
+<div style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; background: var(--accent-soft); border-bottom: 1px solid var(--border)">
+<span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; margin: 0 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"></path></svg></span>
+<span role="status" style="font-size: 14px; font-weight: 600; color: var(--accent-text)"><span class="num">3 selected</span> <span style="font-weight: 400">· € 24,401.10</span></span>
+<button type="button" style="height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui); text-decoration: underline; text-underline-offset: 3px">Select all 1 284</button>
+<span style="flex: 1"></span>
+<button type="button" class="btn btn-o" style="height: 30px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.truck}}"></path></svg>Mark shipped</button>
+<button type="button" class="btn btn-o" style="height: 30px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.mail}}"></path></svg>Send reminder</button>
+<button type="button" class="btn btn-o" style="height: 30px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Export 3</button>
+<button type="button" class="btn" style="height: 30px; font-size: 13px; background: transparent; color: var(--danger-text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>Cancel orders</button>
+<span style="width: 1px; height: 20px; background: var(--border-strong)"></span>
+<button type="button" class="ib" aria-label="Clear selection (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px">
+<span style="color: var(--text-muted)">Filtered by</span>
+<sc-for list="{{activeFilters}}" as="f" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 2px 0 8px; border-radius: 9999px; background: var(--fill); gap: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.filter}}"></path></svg><span style="color: var(--text-muted)">{{f.k}}</span><span style="font-weight: 500">{{f.v}}</span><button type="button" aria-label="Remove filter {{f.k}} {{f.v}}" style="width: 22px; height: 22px; border: 0; padding: 0; border-radius: 9999px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></span></sc-for>
+<span style="color: var(--text-muted)">· Grouped by <span style="color: var(--text); font-weight: 500">Status</span> · Sorted by <span style="color: var(--text); font-weight: 500">Status ↑, Total ↓</span></span>
+<span style="flex: 1"></span>
+<span class="num" style="color: var(--text-muted)">1 284 of 18 402 orders</span>
+</div>
+
+<div role="row" aria-rowindex="1" style="display: flex; height: var(--row-h); border-bottom: 1px solid var(--border); background: var(--surface-sunken)">
+<div style="position: relative; z-index: 2; width: 172px; flex: none; display: flex; align-items: center; background: var(--surface-sunken); box-shadow: 8px 0 8px -8px var(--pin-shadow); border-right: 1px solid var(--border)">
+<span role="columnheader" style="width: 40px; display: inline-flex; justify-content: center"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"></path></svg></span><span class="sr-only">Select all rows on this page</span></span>
+<span role="columnheader" aria-sort="none" class="th" style="flex: 1; padding-left: 26px; display: inline-flex; align-items: center; gap: 6px">Order<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.pin}}"></path></svg></span>
+</div>
+<div style="flex: 1; overflow: hidden; position: relative">
+<div style="display: grid; grid-template-columns: {{gridCols}}; height: 100%; transform: translateX(-{{scrollX}}px)">
+<sc-for list="{{headCols}}" as="h" hint-placeholder-count="8">
+<div role="columnheader" aria-sort="{{h.sort}}" style="position: relative; display: flex; align-items: center; gap: 6px; padding: 0 var(--cell-px); justify-content: {{h.justify}}; {{h.css}}">
+<span class="th" style="color: {{h.color}}; white-space: nowrap">{{h.label}}</span>
+<sc-if value="{{h.sorted}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 1px; color: var(--accent-text)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.arrow}}"></path></svg><span class="mono" style="font-size: 10px; line-height: 14px; min-width: 14px; height: 14px; border-radius: 9999px; background: var(--accent-soft); text-align: center; font-weight: 600">{{h.n}}</span></span></sc-if>
+<sc-if value="{{h.filtered}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent-text)" stroke="var(--accent-text)" stroke-width="1.5" stroke-linejoin="round" aria-label="Filtered"><path d="M4 5h16l-6 7v6l-4 2v-8Z"></path></svg></sc-if>
+<span aria-hidden="true" style="position: absolute; right: 0; {{h.handle}}"></span>
+<sc-if value="{{h.tip}}" hint-placeholder-val="{{ false }}"><span class="mono num" style="position: absolute; right: -28px; top: calc(100% + 4px); z-index: 4; background: var(--text); color: var(--surface); font-size: 11px; padding: 2px 6px; border-radius: 4px; white-space: nowrap">{{h.tip}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div role="columnheader" style="position: relative; z-index: 2; width: 52px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--surface-sunken); box-shadow: -8px 0 8px -8px var(--pin-shadow); border-left: 1px solid var(--border)"><button type="button" class="ib" aria-label="Column settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.columns}}"></path></svg></button></div>
+</div>
+
+<div style="position: relative">
+<sc-for list="{{gridRows}}" as="r" hint-placeholder-count="12">
+<sc-if value="{{r.isDetail}}" hint-placeholder-val="{{ false }}">
+<div role="row" style="height: 232px; border-bottom: 1px solid var(--border); background: var(--surface-sunken); display: flex; box-shadow: inset 2px 0 0 var(--accent)">
+<div role="gridcell" aria-colspan="11" style="flex: 1; padding: 14px 16px 14px 64px; display: grid; grid-template-columns: 1fr 300px; gap: 24px">
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden">
+<div class="th" style="display: grid; grid-template-columns: 110px 1fr 60px 110px 110px; height: 30px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--border)"><span>SKU</span><span>Product</span><span style="text-align: right">Qty</span><span style="text-align: right">Unit</span><span style="text-align: right">Line total</span></div>
+<sc-for list="{{lineItems}}" as="l" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 110px 1fr 60px 110px 110px; height: 32px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px"><span class="mono" style="font-size: 12px; color: var(--text-muted)">{{l.sku}}</span><span>{{l.name}}</span><span class="num" style="text-align: right">{{l.qty}}</span><span class="num" style="text-align: right; color: var(--text-muted)">{{l.unit}}</span><span class="num" style="text-align: right; font-weight: 500">{{l.total}}</span></div></sc-for>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 100px 1fr; gap: 6px 12px; font-size: 13px; align-content: start">
+<dt style="color: var(--text-muted)">Ship to</dt><dd style="margin: 0">ul. Grochowska 278, 03-841 Warszawa</dd>
+<dt style="color: var(--text-muted)">Carrier</dt><dd style="margin: 0">InPost Kurier · <span class="mono" style="font-size: 12px">6800 2041 8812</span></dd>
+<dt style="color: var(--text-muted)">Payment</dt><dd style="margin: 0; color: var(--warning-text); display: inline-flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.alert}}"></path></svg>15 days overdue</dd>
+<dt style="color: var(--text-muted)">Note</dt><dd style="margin: 0; color: var(--text-muted)">Deliver before 12:00, gate B.</dd>
+<dd style="grid-column: 1 / -1; margin: 6px 0 0; display: flex; gap: 8px"><button type="button" class="btn btn-o" style="height: 28px; font-size: 13px">Open order</button><button type="button" class="btn btn-o" style="height: 28px; font-size: 13px">Send reminder</button></dd>
+</dl>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{r.isLine}}" hint-placeholder-val="{{ true }}">
+<div role="row" aria-rowindex="{{r.index}}" aria-selected="{{r.sel}}" aria-level="{{r.level}}" aria-expanded="{{r.expanded}}" style="display: flex; height: var(--row-h); border-bottom: 1px solid var(--border); background: {{r.bg}}; {{r.rowCss}}">
+<div style="position: relative; z-index: 2; width: 172px; flex: none; display: flex; align-items: center; background: {{r.bg}}; box-shadow: 8px 0 8px -8px var(--pin-shadow){{r.pinBar}}; border-right: 1px solid var(--border)">
+<sc-if value="{{r.isGroup}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{r.toggleLabel}}" style="width: 40px; height: 100%; border: 0; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{r.rot}}deg)"><path d="m9 18 6-6-6-6"></path></svg></button>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 4px; background: var(--{{r.tone}}-soft); color: var(--{{r.tone}}-text); font-size: 12px; font-weight: 600; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.label}}</span>
+<span class="num" style="margin-left: 8px; font-size: 12px; color: var(--text-muted); white-space: nowrap">{{r.count}}</span>
+</sc-if>
+<sc-if value="{{r.isData}}" hint-placeholder-val="{{ true }}">
+<span role="gridcell" style="width: 40px; height: 100%; display: inline-flex; align-items: center; justify-content: center"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; {{r.box}}"><sc-if value="{{r.selB}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if></span><span class="sr-only">Select order {{r.id}}</span></span>
+<button type="button" aria-label="{{r.toggleLabel}}" aria-expanded="{{r.expanded}}" style="width: 24px; height: 24px; border: 0; padding: 0; border-radius: 4px; background: {{r.expBg}}; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{r.rot}}deg)"><path d="m9 18 6-6-6-6"></path></svg></button>
+<span role="rowheader" class="mono" style="padding-left: 6px; font-size: 12px; font-weight: 500"><a href="#" style="color: var(--text); text-decoration: none">{{r.id}}</a></span>
+</sc-if>
+</div>
+<div style="flex: 1; overflow: hidden; position: relative">
+<div style="display: grid; grid-template-columns: {{gridCols}}; height: 100%; transform: translateX(-{{scrollX}}px)">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="8">
+<div role="gridcell" aria-selected="{{c.ariaSel}}" aria-invalid="{{c.inv}}" aria-readonly="{{c.ro}}" style="position: relative; display: flex; align-items: center; gap: 8px; padding: 0 var(--cell-px); justify-content: {{c.justify}}; min-width: 0; {{c.css}}">
+<sc-if value="{{c.avatar}}" hint-placeholder-val="{{ false }}"><span style="width: 22px; height: 22px; border-radius: 9999px; background: {{c.avBg}}; color: #FFFFFF; font: 600 9px/22px var(--font-ui); text-align: center; flex: none">{{c.initials}}</span></sc-if>
+<sc-if value="{{c.badge}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px 0 4px; border-radius: 4px; background: var(--{{c.tone}}-soft); color: var(--{{c.tone}}-text); font-size: 12px; font-weight: 500; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>{{c.text}}</span></sc-if>
+<sc-if value="{{c.plain}}" hint-placeholder-val="{{ true }}"><span class="{{c.cls}}" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{c.textCss}}">{{c.text}}</span></sc-if>
+<sc-if value="{{c.edit}}" hint-placeholder-val="{{ false }}"><input aria-label="{{c.aria}}" value="{{c.text}}" class="num" style="position: absolute; inset: 2px; width: calc(100% - 4px); border: 1px solid var(--accent); border-radius: 4px; padding: 0 8px; background: var(--surface); color: var(--text); font: 500 var(--ctl-fs)/20px var(--font-ui); text-align: right; box-shadow: 0 0 0 3px var(--accent-soft), var(--e2); outline: none"></sc-if>
+<sc-if value="{{c.errMark}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-top: 8px solid var(--danger); border-left: 8px solid transparent"></span></sc-if>
+<sc-if value="{{c.fill}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; background: var(--accent); border: 1px solid var(--surface)"></span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="position: relative; z-index: 2; width: 52px; flex: none; display: flex; align-items: center; justify-content: center; background: {{r.bg}}; box-shadow: -8px 0 8px -8px var(--pin-shadow); border-left: 1px solid var(--border)">
+<sc-if value="{{r.isData}}" hint-placeholder-val="{{ true }}"><button type="button" class="ib" aria-label="Actions for order {{r.id}}" style="opacity: {{r.actOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button></sc-if>
+</div>
+</div>
+</sc-if>
+</sc-for>
+<div role="tooltip" id="err-date" style="position: absolute; z-index: 5; left: {{errLeft}}px; top: calc(var(--row-h) * 8 + 232px + 4px); width: 236px; background: var(--surface-raised); border: 1px solid var(--danger); border-radius: 6px; box-shadow: var(--e2); padding: 8px 10px; display: flex; gap: 8px; font-size: 12px; line-height: 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--danger-text)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="{{ic.xcircle}}"></path></svg><span><span style="font-weight: 600; color: var(--danger-text)">November has 30 days.</span> <span style="color: var(--text-muted)">Enter a date like 30 Nov 2026. Esc restores 28 Nov.</span></span></div>
+</div>
+
+<div role="row" style="display: flex; height: 40px; border-top: 1px solid var(--border-strong); background: var(--surface-sunken); font-size: 13px">
+<div style="position: relative; z-index: 2; width: 172px; flex: none; display: flex; align-items: center; padding-left: 14px; background: var(--surface-sunken); box-shadow: 8px 0 8px -8px var(--pin-shadow); border-right: 1px solid var(--border); font-weight: 600">Σ All groups</div>
+<div style="flex: 1; overflow: hidden"><div style="display: grid; grid-template-columns: {{gridCols}}; height: 100%; transform: translateX(-{{scrollX}}px)">
+<sc-for list="{{aggCells}}" as="a" hint-placeholder-count="8"><div role="gridcell" style="display: flex; align-items: center; justify-content: {{a.justify}}; padding: 0 var(--cell-px); gap: 6px"><span style="font-size: 11px; color: var(--text-muted)">{{a.fn}}</span><span class="num" style="font-weight: 600">{{a.v}}</span></div></sc-for>
+</div></div>
+<div style="position: relative; z-index: 2; width: 52px; flex: none; background: var(--surface-sunken); box-shadow: -8px 0 8px -8px var(--pin-shadow); border-left: 1px solid var(--border)"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; height: 40px; padding: 0 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted)">
+<span class="num">Showing <span style="color: var(--text); font-weight: 600">1 284</span> rows · virtualised</span>
+<span style="width: 1px; height: 16px; background: var(--border)"></span>
+<span class="num" style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border: 1px solid var(--accent); background: var(--accent-soft)"></span>Range 6 cells · Items Σ 13 · Total Σ € 10,832.05 · Avg € 3,610.68</span>
+<span style="flex: 1"></span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><span class="kbd">⌘C</span>copy as TSV</span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><span class="kbd">F2</span>edit</span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><span class="kbd">Space</span>select row</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{heroNotes}}" as="n" hint-placeholder-count="8"><div style="display: grid; grid-template-columns: 22px 1fr; gap: 8px"><span class="mono num" style="font-size: 12px; color: var(--accent-text)">{{n.n}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">{{n.t}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{n.d}}</span></span></div></sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">02</span><h2 class="doc-h2">Toolbar, column visibility and density</h2></div><p style="margin: 0; color: var(--text-muted)">The default toolbar. Selecting rows swaps it for the bulk bar above; filters stay visible in their own row either way.</p></div>
+<div class="card" style="overflow: visible">
+<div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 12px">
+<div class="tf" style="display: flex; align-items: center; gap: 8px; width: 280px; height: 32px; padding: 0 6px 0 10px; border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface); font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><label for="tb-s" class="sr-only">Search orders</label><input id="tb-s" placeholder="Search orders, customers, SKUs"><span class="kbd">/</span></div>
+<button type="button" class="btn btn-o" aria-haspopup="dialog" style="font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.filter}}"></path></svg>Filters<span class="num" style="min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--accent); color: var(--on-accent); font-size: 11px; line-height: 18px; font-weight: 600">3</span></button>
+<button type="button" class="btn btn-o" style="font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.group}}"></path></svg>Group: Status</button>
+<span style="flex: 1"></span>
+<div role="radiogroup" aria-label="Row density" style="display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--fill)">
+<sc-for list="{{densityOpts}}" as="d" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{d.on}}" aria-label="{{d.label}} density" style="width: 30px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; {{d.css}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg></button></sc-for>
+</div>
+<div style="position: relative">
+<button type="button" class="btn btn-o" aria-haspopup="menu" aria-expanded="true" style="font-size: 13px; background: var(--fill)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.columns}}"></path></svg>Columns<span class="num" style="font-size: 12px; color: var(--text-muted)">9/11</span></button>
+<div class="pop" role="dialog" aria-label="Columns" style="position: absolute; right: 0; top: calc(100% + 6px); width: 280px; z-index: 5; padding: 8px; display: flex; flex-direction: column; gap: 6px">
+<div class="tf" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><label for="col-s" class="sr-only">Find a column</label><input id="col-s" placeholder="Find a column"></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{colVis}}" as="c" hint-placeholder-count="11">
+<label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 4px; border-radius: 4px; font-size: 13px; {{c.css}}"><span aria-hidden="true" style="color: var(--text-faint); display: inline-flex; cursor: grab"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg></span><input type="checkbox" class="sr-only" checked="{{c.on}}" disabled="{{c.locked}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; {{c.box}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{c.mark}}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if></span><span style="flex: 1; color: {{c.color}}">{{c.label}}</span><sc-if value="{{c.pin}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: var(--text-muted); display: inline-flex; gap: 3px; align-items: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.pin}}"></path></svg>{{c.pin}}</span></sc-if></label>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px"><button type="button" style="height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui)">Show all</button><button type="button" style="height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--text-muted); font: 500 13px/20px var(--font-ui)">Reset to default</button></div>
+</div>
+</div>
+<button type="button" class="btn btn-o" style="font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Export</button>
+<button type="button" class="btn btn-p" style="font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New order</button>
+</div>
+<div style="padding: 16px 12px 24px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 300px; gap: 24px; min-height: 420px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Toolbar rules</span>
+<sc-for list="{{toolbarRules}}" as="a" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border)"><span style="font-size: 12px; font-weight: 600">{{a.name}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{a.spec}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Density switch · same 3 rows</span>
+<sc-for list="{{densityDemo}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start"><span class="cap" style="width: 92px; padding-top: 6px">{{d.label}} · {{d.h}}px</span>
+<div style="flex: 1; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-size: {{d.fs}}px">
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 90px 1fr 90px; height: {{d.h}}px; align-items: center; padding: 0 {{d.px}}px; border-bottom: 1px solid var(--border)"><span class="mono" style="font-size: 12px">{{r.id}}</span><span>{{r.c}}</span><span class="num" style="text-align: right">{{r.t}}</span></div></sc-for>
+</div></div>
+</sc-for>
+</div>
+<div></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">03</span><h2 class="doc-h2">Header: sort, column menu, resize and reorder</h2></div><p style="margin: 0; color: var(--text-muted)">Click a header to sort, Shift+click to add a sort level. Every header has a menu button that appears on hover and focus, a resize handle on its right edge, and can be dragged.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 520px">
+<span style="font-size: 13px; font-weight: 600">Multi-sort and column menu</span>
+<div style="display: grid; grid-template-columns: 150px 120px 130px 1fr; height: 40px; border: 1px solid var(--border); border-radius: 6px 6px 0 0; background: var(--surface-sunken); position: relative">
+<div role="columnheader" aria-sort="ascending" style="display: flex; align-items: center; gap: 6px; padding: 0 12px; border-right: 1px solid var(--border)"><span class="th" style="color: var(--text)">Status</span><span style="display: inline-flex; align-items: center; gap: 1px; color: var(--accent-text)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg><span class="mono" style="font-size: 10px; line-height: 14px; min-width: 14px; height: 14px; border-radius: 9999px; background: var(--accent-soft); text-align: center; font-weight: 600">1</span></span></div>
+<div role="columnheader" aria-sort="none" style="display: flex; align-items: center; gap: 6px; padding: 0 12px; border-right: 1px solid var(--border)"><span class="th">Date</span></div>
+<div role="columnheader" aria-sort="descending" style="display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 6px 0 12px; border-right: 1px solid var(--border); background: var(--fill)"><span class="th" style="color: var(--text)">Total</span><span style="display: inline-flex; align-items: center; gap: 1px; color: var(--accent-text)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg><span class="mono" style="font-size: 10px; line-height: 14px; min-width: 14px; height: 14px; border-radius: 9999px; background: var(--accent-soft); text-align: center; font-weight: 600">2</span></span><button type="button" class="ib" aria-label="Total column menu" aria-haspopup="menu" aria-expanded="true" style="width: 24px; height: 24px; background: var(--fill-hover); color: var(--text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button></div>
+<div style="display: flex; align-items: center; padding: 0 12px"><span class="th">Country</span></div>
+<div class="pop" role="menu" aria-label="Total column" style="position: absolute; left: 190px; top: calc(100% + 6px); width: 232px; padding: 4px; z-index: 5; display: flex; flex-direction: column">
+<sc-for list="{{colMenu}}" as="m" hint-placeholder-count="12">
+<sc-if value="{{m.sep}}" hint-placeholder-val="{{ false }}"><div role="separator" style="height: 1px; background: var(--border); margin: 4px 0"></div></sc-if>
+<sc-if value="{{m.item}}" hint-placeholder-val="{{ true }}"><div role="{{m.role}}" aria-checked="{{m.checked}}" tabindex="-1" class="mi" style="{{m.css}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: {{m.iconColor}}"><path d="{{m.icon}}"></path></svg><span style="flex: 1">{{m.label}}</span><span class="mono" style="font-size: 11px; color: var(--text-muted)">{{m.kbd}}</span></div></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 380px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 16px; color: var(--text-muted)">
+<span>Sort order numbers appear once there are 2+ sort levels. aria-sort is set on the primary sort column only; the full order is announced in a live region (“Sorted by Status ascending, then Total descending”).</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600">Resize handle</span>
+<sc-for list="{{resizeStates}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="cap">{{s.state}}</span>
+<div style="position: relative; display: grid; grid-template-columns: {{s.cols}}; height: 72px; border: 1px solid var(--border); border-radius: 6px; overflow: visible">
+<div style="position: relative; display: flex; flex-direction: column"><div class="th" style="height: 32px; display: flex; align-items: center; padding: 0 10px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)">Customer</div><div style="flex: 1; display: flex; align-items: center; padding: 0 10px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Heidelberg Print Sp. z o.o.</div><span aria-hidden="true" style="position: absolute; right: -1px; {{s.handle}}"></span><sc-if value="{{s.tip}}" hint-placeholder-val="{{ false }}"><span class="mono num" style="position: absolute; right: -26px; top: -26px; background: var(--text); color: var(--surface); font-size: 11px; padding: 2px 6px; border-radius: 4px">{{s.tip}}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; border-left: 1px solid var(--border)"><div class="th" style="height: 32px; display: flex; align-items: center; padding: 0 10px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)">Status</div><div style="flex: 1; display: flex; align-items: center; padding: 0 10px; font-size: 13px">Processing</div></div>
+</div></div>
+</sc-for>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">8px hit area, 1px border at rest, 3px accent line on hover, full-height guide with a width readout while dragging. Double-click autosizes; ← → with the handle focused resize by 8px.</span>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Drag to reorder · Country moving between Date and Items</span>
+<div style="position: relative; height: 112px; padding-top: 34px">
+<div style="display: grid; grid-template-columns: 140px 110px 90px 120px; height: 36px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-sunken); overflow: hidden">
+<div class="th" style="display: flex; align-items: center; padding: 0 10px; border-right: 1px solid var(--border)">Customer</div>
+<div class="th" style="display: flex; align-items: center; padding: 0 10px">Date</div>
+<div class="th" style="display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; border-left: 1px solid var(--border)">Items</div>
+<div style="display: flex; align-items: center; padding: 0 10px; border-left: 1px dashed var(--border-strong); background: repeating-linear-gradient(135deg, var(--fill) 0 6px, transparent 6px 12px)"><span class="cap">was here</span></div>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 249px; top: 26px; width: 2px; height: 52px; background: var(--accent); border-radius: 1px"></span><span aria-hidden="true" style="position: absolute; left: 245px; top: 22px; width: 10px; height: 10px; border-radius: 9999px; border: 2px solid var(--accent); background: var(--surface)"></span>
+<div aria-hidden="true" style="position: absolute; left: 196px; top: 0; width: 132px; height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--surface-raised); border: 1px solid var(--accent); border-radius: 6px; box-shadow: var(--e2); cursor: grabbing"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--text-muted)" aria-hidden="true"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg><span class="th" style="color: var(--text)">Country</span></div>
+<span role="status" class="sr-only">Moving Country. Position 3 of 9.</span>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">The lifted header follows the pointer (e2, accent border); a 2px insertion line with a ring marks the drop; the origin slot is hatched. Keyboard: focus a header, Ctrl+Shift+← →. Pinned columns can only reorder within their pin zone.</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">04</span><h2 class="doc-h2">Cell states and inline editing</h2></div><p style="margin: 0; color: var(--text-muted)">Navigation mode moves a focused cell with arrows; Enter or F2 (or typing) enters edit mode; Enter commits and moves down, Tab commits and moves right, Esc cancels.</p></div>
+<div class="card" style="padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px">
+<sc-for list="{{cellStates}}" as="s" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="cap" style="text-transform: uppercase; letter-spacing: .04em">{{s.state}}</span>
+<div style="position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 13px; {{s.wrap}}">
+<sc-for list="{{s.cells}}" as="c" hint-placeholder-count="4"><div style="position: relative; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 10px; justify-content: {{c.justify}}; border-bottom: 1px solid var(--border); {{c.css}}">
+<sc-if value="{{c.input}}" hint-placeholder-val="{{ false }}"><input aria-label="{{c.aria}}" value="{{c.v}}" class="num" style="position: absolute; inset: 2px; width: calc(100% - 4px); border: 1px solid {{c.inputBorder}}; border-radius: 4px; padding: 0 8px; background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui); text-align: {{c.align}}; box-shadow: 0 0 0 3px {{c.ring}}; outline: none"></sc-if>
+<sc-if value="{{c.select}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 2px; border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px 0 8px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 0 3px var(--accent-soft)">{{c.v}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(180deg)"><path d="m6 9 6 6 6-6"></path></svg></span></sc-if>
+<sc-if value="{{c.text}}" hint-placeholder-val="{{ true }}"><span class="{{c.cls}}" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.v}}</span></sc-if>
+<sc-if value="{{c.lock}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.lock}}"></path></svg></sc-if>
+<sc-if value="{{c.dirty}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 0; height: 0; border-top: 7px solid var(--warning); border-right: 7px solid transparent"></span></sc-if>
+<sc-if value="{{c.err}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 0; height: 0; border-top: 8px solid var(--danger); border-left: 8px solid transparent"></span></sc-if>
+<sc-if value="{{c.fill}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; background: var(--accent); border: 1px solid var(--surface)"></span></sc-if>
+</div></sc-for>
+<sc-if value="{{s.menu}}" hint-placeholder-val="{{ false }}"><div class="pop" role="listbox" aria-label="Status" style="position: absolute; left: 50%; top: 44px; width: 50%; padding: 4px; z-index: 3"><div class="mi" style="height: 28px; font-size: 12px">Processing</div><div class="mi" style="height: 28px; font-size: 12px; background: var(--fill); font-weight: 600">Shipped</div><div class="mi" style="height: 28px; font-size: 12px">Delivered</div></div></sc-if>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: {{s.noteColor}}">{{s.note}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">05</span><h2 class="doc-h2">Column filters</h2></div><p style="margin: 0; color: var(--text-muted)">Each column type gets its own filter popover, opened from the column menu or the filter icon. Changes preview the row count; Apply commits and adds a chip to the filter row.</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-sunken); justify-content: {{f.justify}}"><span class="th" style="color: var(--text)">{{f.col}}</span><span style="display: inline-flex; width: 20px; height: 20px; border-radius: 4px; background: var(--accent-soft); align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent-text)" stroke="var(--accent-text)" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8Z"></path></svg></span></div>
+<div class="pop" role="dialog" aria-label="Filter {{f.col}}" style="padding: 12px; display: flex; flex-direction: column; gap: 12px; min-height: 330px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; font-weight: 600">{{f.title}}</span><span class="cap">{{f.type}}</span></div>
+
+<sc-if value="{{f.isText}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button type="button" aria-haspopup="listbox" aria-label="Operator" style="height: 30px; padding: 0 8px 0 10px; border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface); color: var(--text); font: 400 13px/20px var(--font-ui); display: flex; align-items: center; justify-content: space-between">contains<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="tf" style="display: flex; align-items: center; height: 30px; padding: 0 4px 0 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); font-size: 13px; outline: 2px solid var(--focus); outline-offset: 2px"><label for="ft-1" class="sr-only">Customer contains</label><input id="ft-1" value="berg"><button type="button" class="ib" aria-label="Clear" style="width: 22px; height: 22px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></div>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" class="sr-only"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border-control)"></span>Match case</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" class="sr-only" checked="checked"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); border: 1px solid var(--accent); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></span>Ignore accents (ö = o)</label>
+<div style="border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted)"><span>Preview</span><span>Bergmann Logistik GmbH</span><span>Rosenberg &amp; Söhne KG</span><span>Bergen Sjømat AS</span><span>+ 20 more</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{f.isNum}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 56px">
+<sc-for list="{{histogram}}" as="b" hint-placeholder-count="20"><span style="flex: 1; height: {{b.h}}%; border-radius: 2px 2px 0 0; background: {{b.c}}"></span></sc-for>
+</div>
+<div aria-hidden="true" style="position: relative; height: 16px; margin-top: -6px"><div style="position: absolute; left: 0; right: 0; top: 6px; height: 4px; border-radius: 2px; background: var(--border)"></div><div style="position: absolute; left: 20%; width: 45%; top: 6px; height: 4px; background: var(--accent)"></div><div style="position: absolute; left: calc(20% - 8px); top: 0; width: 16px; height: 16px; border-radius: 9999px; background: #FFFFFF; border: 1px solid var(--border-control); box-shadow: var(--e1)"></div><div style="position: absolute; left: calc(65% - 8px); top: 0; width: 16px; height: 16px; border-radius: 9999px; background: #FFFFFF; border: 1px solid var(--border-control); box-shadow: var(--e1)"></div></div>
+<div style="display: grid; grid-template-columns: 1fr 12px 1fr; gap: 6px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="fn-1" style="font-size: 12px; color: var(--text-muted)">Min</label><div class="tf" style="display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><span style="color: var(--text-muted)">€</span><input id="fn-1" class="num" value="1,000" style="text-align: right"></div></div>
+<span style="text-align: center; color: var(--text-muted); line-height: 30px">–</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="fn-2" style="font-size: 12px; color: var(--text-muted)">Max</label><div class="tf" style="display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><span style="color: var(--text-muted)">€</span><input id="fn-2" class="num" value="5,000" style="text-align: right"></div></div>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Histogram of all 1 284 totals; bars inside the range use the accent.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 104px 1fr; gap: 10px">
+<div role="listbox" aria-label="Presets" style="display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--border); padding-right: 8px">
+<sc-for list="{{datePresets}}" as="p" hint-placeholder-count="5"><span role="option" aria-selected="{{p.sel}}" style="font-size: 12px; line-height: 16px; padding: 6px; border-radius: 4px; {{p.css}}">{{p.l}}</span></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="fd-1" style="font-size: 12px; color: var(--text-muted)">From</label><div class="tf" style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><input id="fd-1" class="num" value="01.11.2026"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="fd-2" style="font-size: 12px; color: var(--text-muted)">To</label><div class="tf" style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><input id="fd-2" class="num" value="30.11.2026"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg></div></div>
+<span class="num" style="font-size: 12px; line-height: 16px; color: var(--text-muted)">30 days · opens the DateRangePicker on focus</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{f.isMulti}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="tf" style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg><label for="fm-1" class="sr-only">Find a status</label><input id="fm-1" placeholder="Find a status"></div>
+<label style="display: flex; gap: 8px; align-items: center; height: 30px; padding: 0 4px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border)"><input type="checkbox" class="sr-only" aria-checked="mixed"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"></path></svg></span><span style="flex: 1">Select all</span><span class="num" style="font-size: 12px; color: var(--text-muted); font-weight: 400">2 of 6</span></label>
+<sc-for list="{{statusOpts}}" as="o" hint-placeholder-count="6"><label style="display: flex; gap: 8px; align-items: center; height: 30px; padding: 0 4px; border-radius: 4px; font-size: 13px; {{o.css}}"><input type="checkbox" class="sr-only" checked="{{o.on}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; {{o.box}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if></span><span style="flex: 1; display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px 0 4px; border-radius: 4px; background: var(--{{o.tone}}-soft); color: var(--{{o.tone}}-text); font-size: 12px; font-weight: 500"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>{{o.label}}</span></span><span class="num" style="font-size: 12px; color: var(--text-muted)">{{o.n}}</span></label></sc-for>
+</div>
+</sc-if>
+
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px"><span class="num" style="font-size: 12px; color: var(--text-muted)">{{f.count}}</span><span style="display: flex; gap: 6px"><button type="button" class="btn" style="height: 28px; padding: 0 8px; font-size: 13px; background: transparent; color: var(--text-muted)">Clear</button><button type="button" class="btn btn-p" style="height: 28px; padding: 0 10px; font-size: 13px">Apply</button></span></div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">06</span><h2 class="doc-h2">Footer, loading and empty states</h2></div><p style="margin: 0; color: var(--text-muted)">Paginated mode for APIs that page; virtualised mode streams rows and shows the true total. Loading never blanks the grid once it has data.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<div class="card" style="overflow: hidden">
+<div class="cap" style="padding: 10px 12px; border-bottom: 1px solid var(--border)">paginated footer with aggregates</div>
+<div style="display: grid; grid-template-columns: 1fr 100px 140px; height: 40px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); font-size: 13px"><span style="font-weight: 600">Σ This page · 50 orders</span><span class="num" style="text-align: right"><span style="font-size: 11px; color: var(--text-muted)">avg </span><span style="font-weight: 600">4.3</span></span><span class="num" style="text-align: right; font-weight: 600">€ 18,904.20</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 12px; font-size: 13px">
+<span class="num" style="color: var(--text-muted)">1–50 of 1 284</span>
+<span style="display: inline-flex; gap: 4px; align-items: center"><button type="button" class="ib" aria-label="Previous page" disabled="disabled" style="color: var(--text-faint)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" aria-current="page" style="min-width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font: 600 13px/20px var(--font-ui)">1</button><button type="button" style="min-width: 28px; height: 28px; border-radius: 6px; border: 0; background: transparent; color: var(--text); font: 500 13px/20px var(--font-ui)">2</button><button type="button" style="min-width: 28px; height: 28px; border-radius: 6px; border: 0; background: transparent; color: var(--text); font: 500 13px/20px var(--font-ui)">3</button><span aria-hidden="true" style="color: var(--text-muted)">…</span><button type="button" style="min-width: 28px; height: 28px; border-radius: 6px; border: 0; background: transparent; color: var(--text); font: 500 13px/20px var(--font-ui)">26</button><button type="button" class="ib" aria-label="Next page" style="color: var(--text)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></span>
+<button type="button" aria-haspopup="listbox" style="height: 28px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: 6px; background: var(--surface); color: var(--text); font: 400 13px/20px var(--font-ui)"><span class="num">50</span> per page ▾</button>
+</div>
+</div>
+<div class="card" style="overflow: hidden">
+<div class="cap" style="padding: 10px 12px; border-bottom: 1px solid var(--border)">virtualised footer · scrolled to row 401</div>
+<div style="display: grid; grid-template-columns: 1fr 100px 140px; height: 40px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); font-size: 13px"><span style="font-weight: 600">Σ All 1 284 orders</span><span class="num" style="text-align: right"><span style="font-size: 11px; color: var(--text-muted)">avg </span><span style="font-weight: 600">4.1</span></span><span class="num" style="text-align: right; font-weight: 600">€ 482,910.00</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 12px; font-size: 13px; color: var(--text-muted)">
+<span class="num">Showing <strong style="color: var(--text)">1 284</strong> rows</span>
+<span aria-hidden="true" style="flex: 1; height: 6px; border-radius: 3px; background: var(--fill-hover); position: relative"><span style="position: absolute; left: 31%; width: 3%; top: 0; bottom: 0; border-radius: 3px; background: var(--accent)"></span></span>
+<span class="num">rows 401–432</span>
+<span class="num" style="display: inline-flex; gap: 6px; align-items: center"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg>fetching 433–600</span>
+</div>
+</div>
+<div class="card" style="overflow: hidden; position: relative" aria-busy="true">
+<div class="th" style="display: grid; grid-template-columns: 40px 110px 1fr 120px 120px; height: 36px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)"><span></span><span>Order</span><span>Customer</span><span>Status</span><span style="text-align: right">Total</span></div>
+<span class="ibar" aria-hidden="true" style="position: absolute; left: 0; top: 36px; height: 2px; width: 40%; background: var(--accent); z-index: 2"></span>
+<div style="opacity: .45">
+<sc-for list="{{loadRows}}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 40px 110px 1fr 120px 120px; height: 40px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px"><span style="width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--border-control)"></span><span class="mono" style="font-size: 12px">{{r.id}}</span><span>{{r.c}}</span><span>{{r.s}}</span><span class="num" style="text-align: right">{{r.t}}</span></div></sc-for>
+</div>
+<div role="status" style="position: absolute; left: 50%; top: 110px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--e2); font-size: 13px; font-weight: 500"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg>Applying filters…<button type="button" style="border: 0; background: transparent; color: var(--accent-text); font: 500 13px/20px var(--font-ui); padding: 0 2px">Cancel</button></div>
+<div class="cap" style="padding: 8px 12px">loading overlay · rows dim, interactions paused, header stays live</div>
+</div>
+<div class="card" style="overflow: hidden">
+<div class="th" style="display: grid; grid-template-columns: 40px 110px 1fr 120px 120px; height: 36px; align-items: center; padding: 0 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border)"><span></span><span>Order</span><span>Customer</span><span>Status</span><span style="text-align: right">Total</span></div>
+<div style="padding: 36px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: var(--fill); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.filter}}"></path></svg></span>
+<span role="status" style="font-size: 16px; font-weight: 600">No orders match these filters</span>
+<span style="font-size: 13px; line-height: 20px; color: var(--text-muted)">Status is <strong style="color: var(--text); font-weight: 500">Refunded</strong>, Country is <strong style="color: var(--text); font-weight: 500">Norway</strong>, Total is <strong style="color: var(--text); font-weight: 500">over € 50,000</strong>.</span>
+<div style="display: flex; gap: 8px; margin-top: 6px"><button type="button" class="btn btn-o" style="height: 30px; font-size: 13px">Remove last filter</button><button type="button" class="btn btn-p" style="height: 30px; font-size: 13px">Clear all filters</button></div>
+</div>
+<div class="cap" style="padding: 8px 12px">empty after filtering · header and toolbar stay usable</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: baseline; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent-text)">07</span><h2 class="doc-h2">TreeView</h2></div><p style="margin: 0; color: var(--text-muted)">Hierarchies of folders and files. Rows follow item-height; each level indents 16px with a faint guide line. Parents reflect their children's check state.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 360px; gap: 16px; align-items: start">
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 12px 8px"><span style="font-size: 13px; font-weight: 600">Export selection · checkboxes</span><span class="cap">tri-state · lazy</span></div>
+<div role="tree" aria-label="Northwind Drive" aria-multiselectable="true" style="padding: 0 6px 8px; display: flex; flex-direction: column">
+<sc-for list="{{tree1}}" as="n" hint-placeholder-count="13">
+<div role="treeitem" aria-level="{{n.level}}" aria-expanded="{{n.exp}}" aria-checked="{{n.checked}}" aria-busy="{{n.busy}}" aria-selected="{{n.sel}}" tabindex="{{n.tab}}" style="position: relative; display: flex; align-items: center; gap: 6px; height: var(--item-h); padding-right: 8px; border-radius: 4px; font-size: 13px; padding-left: {{n.pad}}px; background-image: {{n.guides}}; background-repeat: no-repeat; background-position: 0 0; {{n.css}}">
+<span style="width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted)"><sc-if value="{{n.chev}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{n.rot}}deg)"><path d="m9 18 6-6-6-6"></path></svg></sc-if><sc-if value="{{n.spin}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.75" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg></sc-if></span>
+<sc-if value="{{n.hasBox}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 16px; height: 16px; flex: none; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; {{n.box}}"><sc-if value="{{n.tick}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.check}}"></path></svg></sc-if><sc-if value="{{n.mixed}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"></path></svg></sc-if></span></sc-if>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{n.iconColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{n.icon}}"></path></svg>
+<span class="{{n.cls}}" style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{n.color}}; font-weight: {{n.weight}}">{{n.label}}</span>
+<span class="num" style="font-size: 12px; color: var(--text-muted); white-space: nowrap">{{n.meta}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface-sunken)"><span class="num" style="font-size: 13px"><strong style="font-weight: 600">163 files</strong> <span style="color: var(--text-muted)">· 41.2 MB</span></span><button type="button" class="btn btn-p" style="height: 28px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.download}}"></path></svg>Download .zip</button></div>
+</div>
+<div class="card" style="overflow: visible; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 12px 8px"><span style="font-size: 13px; font-weight: 600">Navigation · drag and drop</span><span class="cap">dragging contract-bergmann.pdf</span></div>
+<div role="tree" aria-label="Projects" style="position: relative; padding: 0 6px 8px; display: flex; flex-direction: column">
+<sc-for list="{{tree2}}" as="n" hint-placeholder-count="12">
+<div style="position: relative">
+<div role="treeitem" aria-level="{{n.level}}" aria-expanded="{{n.exp}}" aria-selected="{{n.sel}}" tabindex="{{n.tab}}" style="position: relative; display: flex; align-items: center; gap: 6px; height: var(--item-h); padding-right: 8px; border-radius: 4px; font-size: 13px; padding-left: {{n.pad}}px; background-image: {{n.guides}}; background-repeat: no-repeat; background-position: 0 0; {{n.css}}">
+<span style="width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted)"><sc-if value="{{n.chev}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{n.rot}}deg)"><path d="m9 18 6-6-6-6"></path></svg></sc-if></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{n.iconColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{n.icon}}"></path></svg>
+<span class="{{n.cls}}" style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{n.color}}; font-weight: {{n.weight}}">{{n.label}}</span>
+<span class="num" style="font-size: 12px; color: var(--text-muted)">{{n.meta}}</span>
+</div>
+<sc-if value="{{n.lineAfter}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: {{n.linePad}}px; right: 8px; bottom: -1px; height: 2px; background: var(--accent); border-radius: 1px; z-index: 2"></span><span aria-hidden="true" style="position: absolute; left: {{n.ringPad}}px; bottom: -4px; width: 8px; height: 8px; border-radius: 9999px; border: 2px solid var(--accent); background: var(--surface); z-index: 2"></span>
+<div aria-hidden="true" style="position: absolute; left: 140px; top: 20px; z-index: 4; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; background: var(--surface-raised); border: 1px solid var(--accent); border-radius: 6px; box-shadow: var(--e2); font-size: 13px; white-space: nowrap; cursor: grabbing"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--danger-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.file}}"></path></svg><span class="mono" style="font-size: 12px">contract-bergmann.pdf</span><span style="font-size: 11px; color: var(--accent-text); font-weight: 600">→ Warehouse Ops</span></div></sc-if>
+</div>
+</sc-for>
+<span role="status" class="sr-only">Moving contract-bergmann.pdf. Drop after pick-routes.csv in Warehouse Ops.</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Drop targets</span>
+<sc-for list="{{dropDemo}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="cap">{{d.state}}</span>
+<div style="position: relative; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 28px; border-radius: 4px; font-size: 13px; {{d.css}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{d.iconColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg><span style="flex: 1">{{d.label}}</span><sc-if value="{{d.badge}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; gap: 4px; align-items: center; font-size: 11px; font-weight: 600; color: {{d.badgeColor}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.badgeIcon}}"></path></svg>{{d.badge}}</span></sc-if></div></div>
+</sc-for>
+<span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Hovering a collapsed folder for 600ms expands it. Edges scroll the tree. Esc cancels the drag.</span>
+</div>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Node states and keys</span>
+<sc-for list="{{treeRules}}" as="a" hint-placeholder-count="8"><div style="display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border)"><span class="mono" style="font-size: 11px; font-weight: 600">{{a.k}}</span><span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">{{a.d}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--text-muted)"><span>Tessera · DataGrid and TreeView</span><span class="mono">@tessera/grid · DataGrid · ColumnMenu · ColumnFilter · @tessera/react · TreeView</span></footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"density":{"editor":"enum","options":["compact","default","comfortable"],"default":"default","section":"Theme"},"$preview":{"width":1440,"height":6800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var dark = (this.props.theme ?? 'light') === 'dark';
+    var density = this.props.density ?? 'default';
+    var ic = {
+      plus: 'M12 5v14M5 12h14', check: 'M20 6 9 17l-5-5', x: 'M18 6 6 18M6 6l12 12', more: 'M5 12h.01M12 12h.01M19 12h.01',
+      search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3', filter: 'M3 5h18M6 12h12M10 19h4',
+      alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01',
+      xcircle: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM15 9l-6 6M9 9l6 6', clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2',
+      minusc: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12h8', undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+      truck: 'M3 6h11v10H3ZM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+      mail: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3 7l9 6 9-6', download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
+      trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3', columns: 'M4 4h16v16H4ZM10 4v16M15 4v16',
+      pin: 'M9 4h6l-1 6 3 3H7l3-3ZM12 13v7', group: 'M4 5h16M8 10h12M8 15h12M4 5v15', lock: 'M7 11h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4',
+      calendar: 'M7 3v4M17 3v4M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
+      folder: 'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z', folderOpen: 'M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v1H3ZM3 10h18l-2 9H5Z',
+      file: 'M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4ZM14 3v4h4', sheet: 'M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4ZM9 12h6M9 16h6M12 10v8',
+      drive: 'M4 15h16v5H4ZM6 15l3-11h6l3 11M8 18h.01', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0',
+      up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', sigma: 'M18 5H6l6 7-6 7h12', eyeoff: 'M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6',
+      width: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4', pinL: 'M4 4v16M9 4h6l-1 6 3 3H7l3-3ZM12 13v7', pinR: 'M20 4v16M9 4h6l-1 6 3 3H7l3-3ZM12 13v7', move: 'M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20'
+    };
+    var dl = ['#5B43D6','#C27A0E','#2F7FD8','#00897B','#9446C4','#5E9A22','#E0609A','#B4531B'];
+    var dd = ['#7C68F0','#D08C22','#4C9BF0','#1FB3A1','#B26AE6','#6FAA2E','#E46CB4','#E0702E'];
+    var dc = dark ? dd : dl;
+    var widths = [260, 130, 128, 84, 136, 150, 112, 120, 140];
+    var gridCols = widths.map(function (w) { return w + 'px'; }).join(' ');
+    var scrollX = 120;
+    var ST = { overdue: ['warning', 'Overdue', ic.alert], processing: ['info', 'Processing', ic.clock], shipped: ['accent', 'Shipped', ic.truck], delivered: ['success', 'Delivered', ic.check], refunded: ['neutral', 'Refunded', ic.undo], cancelled: ['danger', 'Cancelled', ic.xcircle] };
+    var headCols = [
+      { label: 'Customer', align: 'left' }, { label: 'Status', sort: 'ascending', n: 1, filtered: true }, { label: 'Date', filtered: true, resize: true },
+      { label: 'Items', align: 'right' }, { label: 'Total', align: 'right', sort: 'descending', n: 2 }, { label: 'Country' }, { label: 'Channel', filtered: true }, { label: 'Warehouse' }, { label: 'Placed by' }
+    ].map(function (h, i) {
+      h.sorted = !!h.n; h.sort = h.sort || 'none'; h.arrow = h.sort === 'ascending' ? ic.up : ic.down; h.filtered = !!h.filtered;
+      h.justify = h.align === 'right' ? 'flex-end' : 'flex-start'; h.color = h.sorted ? 'var(--text)' : 'var(--text-muted)';
+      h.css = h.sorted ? 'background: var(--fill); ' : '';
+      h.handle = h.resize ? 'top: 0; bottom: 0; width: 3px; right: -2px; background: var(--accent); cursor: col-resize; z-index: 3; ' : 'top: 10px; bottom: 10px; width: 1px; background: var(--border); ';
+      h.tip = h.resize ? '128 px' : ''; return h;
+    });
+    var cbOn = 'background: var(--accent); border: 1px solid var(--accent); ', cbOff = 'background: var(--surface); border: 1px solid var(--border-control); ';
+    var range = { rows: ['P2', 'P3', 'P4'], cols: [3, 4] };
+    var orders = [
+      { key: 'O1', id: '#10471', cust: 'Bergmann Logistik GmbH', ini: 'BL', av: 0, st: 'overdue', date: '18 Nov 2026', items: 6, total: '€ 4,120.00', country: 'DE · Germany', ch: 'Web', wh: 'WAW-1', by: 'Ola Nowak', sel: true },
+      { key: 'O2', id: '#10474', cust: 'Rosenberg & Söhne KG', ini: 'RS', av: 3, st: 'overdue', date: '19 Nov 2026', items: 3, total: '€ 12,880.55', country: 'DE · Germany', ch: 'Sales', wh: 'BER-1', by: 'Jonas Weber', focusCol: 0 },
+      { key: 'O3', id: '#10480', cust: 'Majewski Transport', ini: 'MT', av: 6, st: 'overdue', date: '21 Nov 2026', items: 9, total: '€ 7,400.55', country: 'PL · Poland', ch: 'API', wh: 'WAW-1', by: 'API · erp-sync', sel: true, expanded: true },
+      { key: 'O4', id: '#10483', cust: 'Marine Supply BV', ini: 'MS', av: 2, st: 'overdue', date: '22 Nov 2026', items: 5, total: '€ 6,814.30', country: 'NL · Netherlands', ch: 'Web', wh: 'HAM-3', by: 'Priya Shah' },
+      { key: 'P1', id: '#10521', cust: 'Heidelberg Print Sp. z o.o.', ini: 'HP', av: 5, st: 'processing', date: '4 Dec 2026', items: 12, total: '1240.00', country: 'PL · Poland', ch: 'Web', wh: 'POZ-1', by: 'Maja Kowalczyk', editCol: 4 },
+      { key: 'P2', id: '#10524', cust: 'Bergen Sjømat AS', ini: 'BS', av: 1, st: 'processing', date: '31 Nov 2026', items: 4, total: '€ 2,214.00', country: 'NO · Norway', ch: 'Sales', wh: 'GDN-2', by: 'Jonas Weber', errCol: 2 },
+      { key: 'P3', id: '#10527', cust: 'Malmö Frakt AB', ini: 'MF', av: 4, st: 'processing', date: '5 Dec 2026', items: 7, total: '€ 3,105.75', country: 'SE · Sweden', ch: 'API', wh: 'GDN-2', by: 'API · erp-sync', sel: true },
+      { key: 'P4', id: '#10530', cust: 'Markt Partner AG', ini: 'MP', av: 7, st: 'processing', date: '5 Dec 2026', items: 2, total: '€ 5,512.30', country: 'AT · Austria', ch: 'Web', wh: 'BER-1', by: 'Ola Nowak', hover: true }
+    ];
+    var mkCell = function (o) { return Object.assign({ avatar: false, badge: false, plain: true, edit: false, errMark: false, fill: false, justify: 'flex-start', css: '', cls: '', textCss: '', text: '', ariaSel: 'false', inv: 'false', ro: 'false', aria: '' }, o); };
+    var dataRow = function (o) {
+      var s = ST[o.st];
+      var cells = [
+        mkCell({ avatar: true, initials: o.ini, avBg: dc[o.av], text: o.cust }),
+        mkCell({ badge: true, plain: false, tone: s[0], icon: s[2], text: s[1] }),
+        mkCell({ text: o.date, cls: 'num' }),
+        mkCell({ text: String(o.items), cls: 'num', justify: 'flex-end' }),
+        mkCell({ text: o.total, cls: 'num', justify: 'flex-end', textCss: 'font-weight: 500; ' }),
+        mkCell({ text: o.country }),
+        mkCell({ text: o.ch, textCss: 'color: var(--text-muted); ' }),
+        mkCell({ text: o.wh, cls: 'mono', textCss: 'font-size: 12px; ' }),
+        mkCell({ text: o.by, textCss: 'color: var(--text-muted); ' })
+      ];
+      if (o.focusCol !== undefined) cells[o.focusCol].css += 'outline: 2px solid var(--focus); outline-offset: -2px; ';
+      if (o.editCol !== undefined) { var e = cells[o.editCol]; e.plain = false; e.edit = true; e.aria = 'Total for order ' + o.id; e.css += 'overflow: visible; z-index: 3; '; }
+      if (o.errCol !== undefined) { var x = cells[o.errCol]; x.css += 'background: var(--danger-soft); box-shadow: inset 0 0 0 1px var(--danger); '; x.textCss = 'color: var(--danger-text); font-weight: 500; '; x.errMark = true; x.inv = 'true'; }
+      var ri = range.rows.indexOf(o.key);
+      if (ri >= 0) range.cols.forEach(function (ci) {
+        var sh = [];
+        if (ri === 0) sh.push('inset 0 1px 0 var(--accent)');
+        if (ri === range.rows.length - 1) sh.push('inset 0 -1px 0 var(--accent)');
+        if (ci === range.cols[0]) sh.push('inset 1px 0 0 var(--accent)');
+        if (ci === range.cols[range.cols.length - 1]) sh.push('inset -1px 0 0 var(--accent)');
+        cells[ci].css += 'background: var(--accent-soft); ' + (sh.length ? 'box-shadow: ' + sh.join(', ') + '; ' : '');
+        cells[ci].ariaSel = 'true';
+        if (ri === range.rows.length - 1 && ci === range.cols[range.cols.length - 1]) cells[ci].fill = true;
+      });
+      var bg = o.sel ? 'var(--accent-soft)' : o.hover ? 'var(--hover)' : 'var(--surface)';
+      return { isLine: true, isDetail: false, isGroup: false, isData: true, id: o.id, index: 0, level: 2, sel: o.sel ? 'true' : 'false', selB: !!o.sel, box: o.sel ? cbOn : cbOff,
+        expanded: o.expanded ? 'true' : 'false', rot: o.expanded ? 90 : 0, expBg: o.expanded ? 'var(--fill-hover)' : 'transparent', toggleLabel: (o.expanded ? 'Collapse ' : 'Expand ') + 'order ' + o.id,
+        bg: bg, rowCss: '', pinBar: o.sel ? ', inset 2px 0 0 var(--accent)' : '', actOp: o.hover ? '1' : '.55', cells: cells };
+    };
+    var groupRow = function (st, count, itemsSum, totalSum, open) {
+      var s = ST[st];
+      var cells = widths.map(function (w, i) { return mkCell({ text: '' }); });
+      cells[3] = mkCell({ text: itemsSum, cls: 'num', justify: 'flex-end', textCss: 'font-weight: 600; ' });
+      cells[4] = mkCell({ text: 'Σ ' + totalSum, cls: 'num', justify: 'flex-end', textCss: 'font-weight: 600; ' });
+      return { isLine: true, isDetail: false, isGroup: true, isData: false, level: 1, sel: 'false', expanded: open ? 'true' : 'false', rot: open ? 90 : 0, toggleLabel: (open ? 'Collapse ' : 'Expand ') + s[1] + ' group',
+        tone: s[0], icon: s[2], label: s[1], count: count, bg: 'var(--surface-sunken)', rowCss: 'font-size: 13px; ', pinBar: '', cells: cells, id: '' };
+    };
+    var gridRows = [
+      groupRow('overdue', '4 orders', '23', '€ 31,215.40', true),
+      dataRow(orders[0]), dataRow(orders[1]), dataRow(orders[2]),
+      { isLine: false, isDetail: true },
+      dataRow(orders[3]),
+      groupRow('processing', '128 orders', '540', '€ 61,402.80', true),
+      dataRow(orders[4]), dataRow(orders[5]), dataRow(orders[6]), dataRow(orders[7]),
+      groupRow('shipped', '562 orders', '2,361', '€ 214,980.10', false),
+      groupRow('delivered', '590 orders', '2,402', '€ 175,311.70', false)
+    ];
+    var idx = 2; gridRows.forEach(function (r) { if (r.isLine) r.index = idx++; });
+    var lineItems = [
+      { sku: 'PAL-EUR-120', name: 'Euro pallet 1200 × 800, heat-treated', qty: 4, unit: '€ 18.50', total: '€ 74.00' },
+      { sku: 'STR-50-BLK', name: 'Stretch film 50 cm, black', qty: 2, unit: '€ 24.90', total: '€ 49.80' },
+      { sku: 'SCN-ZB-220', name: 'Handheld scanner ZB-220', qty: 2, unit: '€ 1,489.00', total: '€ 2,978.00' },
+      { sku: 'PRN-LBL-4X', name: 'Thermal label printer, 4 inch', qty: 1, unit: '€ 3,416.94', total: '€ 3,416.94' },
+      { sku: '—', name: 'Express shipping and insurance', qty: '', unit: '', total: '€ 881.81' }
+    ];
+    var aggCells = widths.map(function () { return { fn: '', v: '', justify: 'flex-start' }; });
+    aggCells[3] = { fn: 'avg', v: '4.1', justify: 'flex-end' };
+    aggCells[4] = { fn: 'Σ', v: '€ 482,910.00', justify: 'flex-end' };
+    aggCells[5] = { fn: 'distinct', v: '14', justify: 'flex-start' };
+    var heroNotes = [
+      { n: '01', t: 'Bulk bar', d: 'Replaces the toolbar while rows are selected; “Select all 1 284” reaches beyond the page.' },
+      { n: '02', t: 'Multi-sort', d: 'Arrow plus order number on each sorted header; the sorted column gets a fill tint.' },
+      { n: '03', t: 'Pinned columns', d: 'Checkbox + Order pinned left, actions pinned right. Shadows appear only when content scrolls under them.' },
+      { n: '04', t: 'Grouping', d: 'Group rows show status, count and sums of Items and Total; chevron or ← → collapses.' },
+      { n: '05', t: 'Expanded row', d: 'Line items and shipping in a sunken panel with an accent edge; Enter on the chevron toggles.' },
+      { n: '06', t: 'Editing', d: 'The edited cell lifts (e2, accent border, soft ring) above its neighbours; numbers stay right-aligned.' },
+      { n: '07', t: 'Validation', d: 'Invalid cells get a red corner, tint and border, plus a tooltip with the fix. Esc restores the old value.' },
+      { n: '08', t: 'Range selection', d: 'Shift+arrows or drag. One outer border, a fill handle, and live Σ / avg in the status bar.' }
+    ];
+    var activeFilters = [ { k: 'Date', v: '18 Nov – 6 Dec' }, { k: 'Status', v: 'Overdue, Processing +2' }, { k: 'Channel', v: 'is not Marketplace' } ];
+    var densityOpts = [ { label: 'Compact', icon: 'M4 5h16M4 9.5h16M4 14h16M4 18.5h16', on: density === 'compact' }, { label: 'Default', icon: 'M4 6h16M4 12h16M4 18h16', on: density === 'default' }, { label: 'Comfortable', icon: 'M4 7h16M4 17h16', on: density === 'comfortable' } ]
+      .map(function (d) { return { label: d.label, icon: d.icon, on: d.on ? 'true' : 'false', css: d.on ? 'border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--e1); ' : 'border: 1px solid transparent; background: transparent; color: var(--text-muted); ' }; });
+    var colVis = [ ['Order', true, 'left', true], ['Customer', true], ['Status', true], ['Date', true], ['Items', true], ['Total', true], ['Country', true], ['Channel', true], ['Warehouse', true], ['Placed by', false], ['Margin', false], ['Actions', true, 'right', true] ]
+      .map(function (c, i) { var on = c[1], locked = !!c[3]; return { label: c[0], on: on, locked: locked, pin: c[2] || '', box: locked ? 'background: var(--fill-hover); border: 1px solid var(--border-strong); ' : on ? cbOn : cbOff, mark: locked ? 'var(--text-muted)' : 'var(--on-accent)', color: on ? 'var(--text)' : 'var(--text-muted)', css: i === 4 ? 'background: var(--fill); ' : '' }; });
+    var toolbarRules = [
+      { name: 'Search', spec: 'Searches all visible text columns, 250ms debounce; “/” focuses it from anywhere in the grid.' },
+      { name: 'Filters', spec: 'Button shows the active count; chips in the row below edit or remove each filter.' },
+      { name: 'Columns', spec: 'Show, hide and drag to reorder. Pinned and required columns are locked and say why.' },
+      { name: 'Density', spec: 'Radio group of three; the choice persists per user and grid.' },
+      { name: 'Export', spec: 'Exports the current view (filters, sort, visible columns) as CSV or XLSX; large exports run in the background with a toast.' }
+    ];
+    var drows = [ { id: '#10521', c: 'Heidelberg Print', t: '€ 1,240.00' }, { id: '#10524', c: 'Bergen Sjømat AS', t: '€ 2,214.00' }, { id: '#10527', c: 'Malmö Frakt AB', t: '€ 3,105.75' } ];
+    var densityDemo = [ { label: 'Compact', h: 32, fs: 13, px: 8, rows: drows }, { label: 'Default', h: 40, fs: 14, px: 12, rows: drows }, { label: 'Comfortable', h: 48, fs: 14, px: 16, rows: drows } ];
+    var mi = function (label, icon, o) { o = o || {}; return { item: true, sep: false, label: label, icon: icon, kbd: o.kbd || '', role: o.role || 'menuitem', checked: o.role ? (o.on ? 'true' : 'false') : undefined,
+      css: o.dis ? 'color: var(--text-faint); ' : o.hl ? 'background: var(--fill); ' : o.on ? 'font-weight: 600; ' : '', iconColor: o.on ? 'var(--accent-text)' : o.dis ? 'var(--text-faint)' : 'var(--text-muted)' }; };
+    var msep = { sep: true, item: false };
+    var colMenu = [
+      mi('Sort ascending', ic.up, { role: 'menuitemradio', on: false }), mi('Sort descending', ic.down, { role: 'menuitemradio', on: true }), mi('Clear sort', ic.x),
+      msep, mi('Filter…', ic.filter, { kbd: '⌘⇧F', hl: true }), mi('Aggregate: Sum', ic.sigma, { role: 'menuitemcheckbox', on: true }),
+      msep, mi('Pin to left', ic.pinL), mi('Pin to right', ic.pinR),
+      msep, mi('Group by Total', ic.group, { dis: true }), mi('Autosize column', ic.width, { kbd: '⌥ dbl-click' }), mi('Hide column', ic.eyeoff)
+    ];
+    var resizeStates = [
+      { state: 'idle · 1px divider', cols: '200px 1fr', handle: 'top: 8px; height: 16px; width: 1px; background: var(--border); ', tip: '' },
+      { state: 'hover · 3px accent, col-resize cursor', cols: '200px 1fr', handle: 'top: 0; bottom: 0; width: 3px; right: -2px; background: var(--accent); ', tip: '' },
+      { state: 'dragging · full-height guide + width', cols: '248px 1fr', handle: 'top: -8px; bottom: -8px; width: 2px; background: var(--accent); ', tip: '248 px' }
+    ];
+    var tile = function (state, note, mod, noteColor) {
+      var cells = [ { v: '#10524', cls: 'mono', justify: 'flex-start' }, { v: '€ 2,214.00', cls: 'num', justify: 'flex-end' }, { v: '#10527', cls: 'mono', justify: 'flex-start' }, { v: '€ 3,105.75', cls: 'num', justify: 'flex-end' } ]
+        .map(function (c) { return Object.assign({ text: true, input: false, select: false, lock: false, dirty: false, err: false, fill: false, css: 'font-size: 12px; ', aria: '', align: 'right', inputBorder: 'var(--accent)', ring: 'var(--accent-soft)' }, c); });
+      cells[2].css += 'border-bottom: 0; '; cells[3].css += 'border-bottom: 0; ';
+      cells[0].css += 'border-right: 1px solid var(--border); '; cells[2].css += 'border-right: 1px solid var(--border); ';
+      var t = { state: state, note: note, noteColor: noteColor || 'var(--text-muted)', wrap: '', menu: false, cells: cells };
+      mod(t, cells); return t;
+    };
+    var cellStates = [
+      tile('Default', 'Navigation mode. Arrows move, Home/End jump.', function () {}),
+      tile('Row hover', 'Whole row tints; row actions reach full opacity.', function (t, c) { c[0].css += 'background: var(--hover); '; c[1].css += 'background: var(--hover); '; }),
+      tile('Row selected', 'accent-soft plus a 2px bar on the pinned edge.', function (t, c) { c[0].css += 'background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); '; c[1].css += 'background: var(--accent-soft); '; }),
+      tile('Focused cell', 'Roving tabindex; one cell in the grid is tabbable.', function (t, c) { c[1].css += 'outline: 2px solid var(--focus); outline-offset: -2px; '; }),
+      tile('Editing · number', 'Raw value while typing, formatted on commit.', function (t, c) { c[1].text = false; c[1].input = true; c[1].v = '2214.00'; c[1].aria = 'Total'; }),
+      tile('Editing · select', 'Status edits with a listbox; type to jump.', function (t, c) { c[1].text = false; c[1].select = true; c[1].v = 'Shipped'; t.menu = true; t.wrap = 'margin-bottom: 72px; '; }),
+      tile('Invalid', 'Total can’t be negative. Tooltip on focus and hover.', function (t, c) { c[1].text = false; c[1].input = true; c[1].v = '-120.00'; c[1].inputBorder = 'var(--danger)'; c[1].ring = 'var(--danger-soft)'; c[1].err = true; c[1].aria = 'Total, invalid'; }, 'var(--danger-text)'),
+      tile('Read-only', 'Paid orders keep their total. Lock explains on hover.', function (t, c) { c[1].css += 'background: var(--surface-sunken); color: var(--text-muted); '; c[1].lock = true; }),
+      tile('Unsaved change', 'Amber corner until saved; ⌘Z undoes per cell.', function (t, c) { c[1].dirty = true; c[1].css += 'font-weight: 600; '; }),
+      tile('Copied', 'Dashed outline until the next action; ⌘V pastes.', function (t, c) { t.wrap = 'outline: 1px dashed var(--accent); outline-offset: -3px; '; }),
+      tile('Range', 'One outer border, accent-soft fill, fill handle.', function (t, c) { c.forEach(function (x) { x.css += 'background: var(--accent-soft); '; }); t.wrap = 'box-shadow: inset 0 0 0 1px var(--accent); '; c[3].fill = true; }),
+      tile('Saving', 'Optimistic; reverts with a toast if the server rejects it.', function (t, c) { c[1].css += 'opacity: .55; '; })
+    ];
+    var filters = [
+      { col: 'Customer', title: 'Customer', type: 'text', isText: true, count: '23 orders match', justify: 'flex-start' },
+      { col: 'Total', title: 'Total between', type: 'number', isNum: true, count: '312 orders match', justify: 'flex-end' },
+      { col: 'Date', title: 'Order date', type: 'date range', isDate: true, count: '1 102 orders match', justify: 'flex-start' },
+      { col: 'Status', title: 'Status is any of', type: 'multi-select', isMulti: true, count: '132 orders match', justify: 'flex-start' }
+    ].map(function (f) { f.isText = !!f.isText; f.isNum = !!f.isNum; f.isDate = !!f.isDate; f.isMulti = !!f.isMulti; return f; });
+    var hist = [6, 12, 22, 38, 54, 70, 82, 100, 92, 80, 66, 52, 40, 30, 22, 16, 12, 8, 6, 4];
+    var histogram = hist.map(function (h, i) { return { h: h, c: (i >= 4 && i <= 12) ? 'var(--accent)' : 'var(--border-strong)' }; });
+    var datePresets = ['Today', 'Last 7 days', 'This month', 'Last month', 'Last quarter', 'Custom'].map(function (l, i) { var s = i === 3; return { l: l, sel: s ? 'true' : 'false', css: s ? 'background: var(--accent-soft); color: var(--accent-text); font-weight: 600; ' : '' }; });
+    var statusOpts = [ ['processing', 128, true], ['overdue', 4, true], ['shipped', 562, false], ['delivered', 590, false], ['refunded', 37, false], ['cancelled', 19, false] ]
+      .map(function (s, i) { var t = ST[s[0]]; return { tone: t[0], label: t[1], icon: t[2], n: s[1], on: s[2], box: s[2] ? cbOn : cbOff, css: i === 2 ? 'background: var(--fill); ' : '' }; });
+    var loadRows = [ { id: '#10521', c: 'Heidelberg Print Sp. z o.o.', s: 'Processing', t: '€ 1,240.00' }, { id: '#10524', c: 'Bergen Sjømat AS', s: 'Processing', t: '€ 2,214.00' }, { id: '#10527', c: 'Malmö Frakt AB', s: 'Processing', t: '€ 3,105.75' }, { id: '#10530', c: 'Markt Partner AG', s: 'Processing', t: '€ 5,512.30' }, { id: '#10533', c: 'Martel SARL', s: 'Processing', t: '€ 640.00' } ];
+    var guide = function (level) { return level > 1 ? 'repeating-linear-gradient(90deg, transparent 0 13px, var(--border) 13px 14px, transparent 14px 16px)' : 'none'; };
+    var node = function (o) {
+      var L = o.level, pad = 6 + (L - 1) * 16;
+      var folder = o.type === 'folder' || o.type === 'drive';
+      var n = { level: L, pad: pad, guides: guide(L), label: o.label, meta: o.meta || '', cls: o.type === 'file' || o.type === 'sheet' ? 'mono' : '',
+        chev: folder && !o.loadingRow, rot: o.exp ? 90 : 0, exp: folder ? (o.exp ? 'true' : 'false') : undefined, spin: !!o.loadingRow, busy: o.busy ? 'true' : 'false',
+        icon: o.type === 'drive' ? ic.drive : folder ? (o.exp ? ic.folderOpen : ic.folder) : o.type === 'sheet' ? ic.sheet : ic.file,
+        iconColor: o.loadingRow ? 'transparent' : folder ? 'var(--text-muted)' : o.type === 'sheet' ? (dark ? dd[5] : dl[5]) : (o.label.slice(-4) === '.pdf' ? 'var(--danger-text)' : 'var(--text-muted)'),
+        color: o.loadingRow ? 'var(--text-muted)' : 'var(--text)', weight: o.sel ? 600 : (L === 1 ? 600 : 400), sel: o.sel ? 'true' : 'false', tab: (o.focus || o.sel) ? '0' : '-1',
+        hasBox: o.box !== undefined && !o.loadingRow, tick: o.box === 'on', mixed: o.box === 'mixed', checked: o.box === 'on' ? 'true' : o.box === 'mixed' ? 'mixed' : o.box === 'off' ? 'false' : undefined,
+        box: o.box === 'off' ? cbOff : cbOn, lineAfter: !!o.lineAfter, linePad: pad + 22, ringPad: pad + 16,
+        css: 'background-size: ' + Math.max(0, (L - 1) * 16 + 6) + 'px 100%; ' };
+      if (o.sel) n.css += 'background-color: var(--accent-soft); ';
+      if (o.focus) n.css += 'outline: 2px solid var(--focus); outline-offset: -2px; ';
+      if (o.dragOrigin) n.css += 'opacity: .4; ';
+      if (o.loadingRow) { n.cls = ''; n.css += 'font-style: italic; '; }
+      return n;
+    };
+    var tree1 = [
+      node({ level: 1, type: 'drive', label: 'Northwind Drive', exp: true, box: 'mixed' }),
+      node({ level: 2, type: 'folder', label: 'Invoices', exp: true, box: 'mixed', meta: '412' }),
+      node({ level: 3, type: 'folder', label: '2026', exp: true, box: 'mixed', meta: '138' }),
+      node({ level: 4, type: 'folder', label: 'Q3', exp: false, box: 'on', meta: '135 files' }),
+      node({ level: 4, type: 'folder', label: 'Q4', exp: true, box: 'mixed', meta: '3' }),
+      node({ level: 5, type: 'file', label: 'invoice-oct-2026.pdf', box: 'on', meta: '201 KB' }),
+      node({ level: 5, type: 'file', label: 'invoice-nov-2026.pdf', box: 'off', meta: '196 KB', focus: true }),
+      node({ level: 5, type: 'file', label: 'invoice-dec-2026.pdf', box: 'off', meta: 'draft' }),
+      node({ level: 3, type: 'folder', label: '2025', exp: false, box: 'off', meta: '274' }),
+      node({ level: 2, type: 'folder', label: 'Contracts', exp: false, box: 'on', meta: '27' }),
+      node({ level: 2, type: 'folder', label: 'Exports', exp: true, box: 'off', busy: true }),
+      node({ level: 3, type: 'folder', label: 'Loading 1 240 items…', loadingRow: true }),
+      node({ level: 2, type: 'folder', label: 'Brand', exp: false, box: 'off', meta: '9' })
+    ];
+    var tree2 = [
+      node({ level: 1, type: 'folder', label: 'Projects', exp: true }),
+      node({ level: 2, type: 'folder', label: 'Northwind Billing', exp: true, meta: '3' }),
+      node({ level: 3, type: 'folder', label: 'Specs', exp: false, focus: true, meta: '12' }),
+      node({ level: 3, type: 'file', label: 'contract-bergmann.pdf', dragOrigin: true, meta: '1.1 MB' }),
+      node({ level: 3, type: 'sheet', label: 'pricing-2027.xlsx', sel: true, meta: '88 KB' }),
+      node({ level: 2, type: 'folder', label: 'Warehouse Ops', exp: true, meta: '3' }),
+      node({ level: 3, type: 'file', label: 'pick-routes.csv', meta: '412 KB', lineAfter: true }),
+      node({ level: 3, type: 'file', label: 'shift-plan-dec.pdf', meta: '240 KB' }),
+      node({ level: 3, type: 'folder', label: 'Safety', exp: false, meta: '6' }),
+      node({ level: 2, type: 'folder', label: 'Archive', exp: false, meta: '2019–2025' }),
+      node({ level: 1, type: 'folder', label: 'Shared with me', exp: false })
+    ];
+    tree2.forEach(function (n) { n.hasBox = false; });
+    var dropDemo = [
+      { state: 'into a folder', label: 'Contracts', icon: ic.folderOpen, iconColor: 'var(--accent-text)', css: 'background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); ', badge: 'Move into', badgeIcon: ic.check, badgeColor: 'var(--accent-text)' },
+      { state: 'between items', label: 'pick-routes.csv', icon: ic.file, iconColor: 'var(--text-muted)', css: 'box-shadow: inset 0 -2px 0 var(--accent); ', badge: 'Insert after', badgeIcon: ic.down, badgeColor: 'var(--accent-text)' },
+      { state: 'not allowed', label: 'Northwind Billing', icon: ic.folder, iconColor: 'var(--text-muted)', css: 'background: var(--danger-soft); box-shadow: inset 0 0 0 1px var(--danger); cursor: no-drop; ', badge: 'Already its parent', badgeIcon: ic.xcircle, badgeColor: 'var(--danger-text)' }
+    ];
+    var treeRules = [
+      { k: '↑ ↓', d: 'Move focus. Focus ring is separate from selection.' },
+      { k: '→ / ←', d: 'Expand, then go to first child / collapse, then go to parent.' },
+      { k: 'Space', d: 'Toggle the checkbox; parents become mixed, a mixed parent selects all.' },
+      { k: '↵', d: 'Open the file or toggle the folder.' },
+      { k: '*', d: 'Expand all siblings at this level.' },
+      { k: 'F2', d: 'Rename inline with a TextField.' },
+      { k: 'A–Z', d: 'Type-ahead to the next matching name.' },
+      { k: 'Lazy', d: 'Children load on first expand; spinner in the chevron slot, aria-busy on the parent.' }
+    ];
+    return {
+      rootClass: (dark ? 'dark' : 'light') + ' d-' + density,
+      themeLabel: dark ? 'Dark theme' : 'Light theme',
+      densityLabel: density.charAt(0).toUpperCase() + density.slice(1),
+      ic: ic, gridCols: gridCols, scrollX: scrollX, errLeft: 172 + widths[0] + widths[1] - scrollX, headCols: headCols, gridRows: gridRows, lineItems: lineItems,
+      aggCells: aggCells, heroNotes: heroNotes, activeFilters: activeFilters, densityOpts: densityOpts, colVis: colVis, toolbarRules: toolbarRules,
+      densityDemo: densityDemo, colMenu: colMenu, resizeStates: resizeStates, cellStates: cellStates, filters: filters, histogram: histogram,
+      datePresets: datePresets, statusOpts: statusOpts, loadRows: loadRows, tree1: tree1, tree2: tree2, dropDemo: dropDemo, treeRules: treeRules
+    };
+  }
+}
+</script>
+</body>
+</html>

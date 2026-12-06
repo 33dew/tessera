@@ -1,0 +1,108 @@
+@layer tessera.components {
+  .ts-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ts-space-1-5);
+    min-inline-size: 0;
+  }
+
+  .ts-field-label,
+  .ts-group-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ts-space-1);
+    color: var(--ts-text);
+    font-size: var(--ts-label-font);
+    font-weight: var(--ts-font-weight-medium);
+    line-height: var(--ts-text-sm-line-height);
+  }
+
+  .ts-field-label[data-disabled] {
+    color: var(--ts-text-faint);
+  }
+
+  .ts-field-required {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-field-hint {
+    margin-inline-start: var(--ts-space-1);
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    font-weight: var(--ts-font-weight-regular);
+    line-height: var(--ts-text-xs-line-height);
+  }
+
+  .ts-field-description,
+  .ts-group-description {
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    font-weight: var(--ts-font-weight-regular);
+    line-height: var(--ts-text-xs-line-height);
+  }
+
+  .ts-field-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ts-space-2);
+  }
+
+  .ts-field-error {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ts-space-1-5);
+    color: var(--ts-danger-text);
+    font-size: var(--ts-text-xs);
+    font-weight: var(--ts-font-weight-regular);
+    line-height: var(--ts-text-xs-line-height);
+  }
+
+  .ts-field-error > .ts-icon,
+  .ts-field-counter > .ts-icon {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+    margin-block-start: 1px;
+  }
+
+  .ts-field-counter {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ts-space-1);
+    margin-inline-start: auto;
+    color: var(--ts-text-muted);
+    font-family: var(--ts-font-mono);
+    font-size: var(--ts-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ts-text-xs-line-height);
+    white-space: nowrap;
+  }
+
+  .ts-field-counter[data-over] {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ts-space-2);
+    min-inline-size: 0;
+  }
+
+  .ts-group-label {
+    margin-block-end: var(--ts-space-0-5);
+  }
+
+  .ts-group-items {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ts-space-2) + var(--ts-space-0-5));
+  }
+
+  .ts-group[data-orientation="horizontal"] > .ts-group-items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ts-space-2) var(--ts-space-5);
+  }
+}

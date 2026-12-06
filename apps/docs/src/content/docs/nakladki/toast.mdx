@@ -1,0 +1,72 @@
+---
+title: Toast
+description: "Krótkie powiadomienia: toast(), toast.promise(), cofnięcie, kolejka i region na żywo."
+sidebar:
+  order: 9
+---
+
+import { ToastExample } from "../../../components/Examples.tsx";
+
+Toasty to krótka informacja zwrotna, która nie blokuje pracy. `ToastProvider` renderuje region raz, w korzeniu aplikacji, a `toast()` można wywołać z dowolnego miejsca, także spoza Reacta.
+
+<ToastExample client:visible />
+
+```tsx
+<ToastProvider>
+  <App />
+</ToastProvider>
+
+toast.success("Faktura wysłana", { description: "INV-2026-0412 poszła do klienta." });
+toast.error("Nie udało się zsynchronizować", { action: { label: "Ponów", onClick: retry } });
+toast("Zamówienie #10488 usunięte", { undo: { onUndo: restore }, onAutoClose: purge });
+toast.promise(exportOrders(), { loading: "Eksportuję…", success: "Eksport gotowy", error: "Eksport się nie udał" });
+```
+
+## API
+
+| Funkcja | Opis |
+| --- | --- |
+| `toast(title, options?)` | Pokazuje toast i zwraca jego `id`. |
+| `toast.success`, `.error`, `.warning`, `.info`, `.loading` | Warianty. |
+| `toast.promise(promise, { loading, success, error })` | Toast ładowania aktualizowany w miejscu na sukces albo błąd. Komunikat może być funkcją wyniku. |
+| `toast.update(id, options)` | Zmienia toast w miejscu. |
+| `toast.dismiss(id?)` | Zamyka jeden albo wszystkie. |
+| `createToaster()` | Osobny magazyn dla drugiego regionu (`<ToastProvider toaster={…}>`). |
+
+### Opcje toastu
+
+| Opcja | Typ | Opis |
+| --- | --- | --- |
+| `title`, `description`, `icon` | `ReactNode` | Treść. |
+| `variant` | `"default" \| "success" \| "error" \| "warning" \| "info" \| "loading"` | Ikona, kolor i sposób ogłaszania. |
+| `duration` | `number` | Czas w ms. Domyślnie 5 s, 8 s z akcją, `Infinity` dla błędów i ładowania. |
+| `action`, `secondaryAction` | `{ label, onClick }` | Przyciski; toast zamyka się po kliknięciu, chyba że `preventDefault()`. |
+| `undo` | `{ label?, onUndo }` | Przycisk „Undo” z odliczaniem. Akcję wykonaj w `onAutoClose`. |
+| `onAutoClose`, `onDismiss` | `(id) => void` | Koniec czasu; każde zamknięcie. |
+| `id` | `string` | Ten sam `id` aktualizuje istniejący toast. |
+
+### ToastProvider
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `limit` | `number` | `3` | Ile toastów widać naraz; reszta czeka w kolejce. |
+| `duration` | `number` | `5000` | Domyślny czas. |
+| `placement` | `"bottom-right" \| "bottom-left" \| "bottom-center"` | `"bottom-right"` | Na telefonie zawsze na całą szerokość. |
+| `hotkey` | `string[]` | `["F8"]` | Skrót do regionu. |
+| `label` | `string` | `"Notifications"` | Nazwa regionu (dopisywany jest skrót). |
+| `dismissLabel`, `undoLabel` | `string` | `"Dismiss notification"`, `"Undo"` | Teksty przycisków. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| F8 | Przenosi fokus do regionu powiadomień. |
+| Tab | Przechodzi po przyciskach toastów. |
+| Escape | Zamyka toast z fokusem. |
+
+## Dostępność
+
+- Region to `section` z nazwą „Notifications (F8)”. Treść jest ogłaszana przez osobne regiony na żywo: `role="status"` (grzecznie) i `role="alert"` (błędy, od razu).
+- Aktualizacja w miejscu (np. ładowanie → sukces) jest ogłaszana raz, nie jako nowy toast.
+- Czas zatrzymuje się, gdy kursor jest nad stosem, fokus jest w nim albo karta jest ukryta. Toasty z akcją trwają dłużej, błędy nie znikają same.
+- Toast można odsunąć w bok gestem, ale zawsze ma też przycisk ×.

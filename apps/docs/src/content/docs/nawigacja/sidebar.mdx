@@ -1,0 +1,62 @@
+---
+title: Sidebar i Topbar
+description: "Powłoka aplikacji: boczne menu z sekcjami, podmenu i trybem rail, szuflada na telefonie i górny pasek."
+sidebar:
+  order: 6
+---
+
+import { SidebarExample } from "../../../components/Examples.tsx";
+
+`Sidebar` to główna nawigacja aplikacji: sekcje z etykietami, pozycje z ikonami, licznikami i skrótami, rozwijane podmenu oraz stopka z menu użytkownika. Ma 248 px szerokości; poniżej breakpointu `lg` (albo na życzenie użytkownika) zwija się do 56 px paska ikon z podpowiedziami, a poniżej `md` staje się szufladą (`Drawer`). `Topbar` to górny pasek na okruszki, wyszukiwarkę i akcje.
+
+<SidebarExample client:visible />
+
+```tsx
+<Sidebar.Provider>
+  <Sidebar.Root>
+    <Sidebar.Header>…</Sidebar.Header>
+    <Sidebar.Content>
+      <Sidebar.Section>
+        <Sidebar.Item href="/" icon={<HomeIcon />}>Pulpit</Sidebar.Item>
+        <Sidebar.Submenu label="Zamówienia" icon={<BoxIcon />} defaultOpen>
+          <Sidebar.Item asChild active badge="12">
+            <RouterLink to="/returns">Zwroty</RouterLink>
+          </Sidebar.Item>
+        </Sidebar.Submenu>
+      </Sidebar.Section>
+      <Sidebar.Section label="Raporty">…</Sidebar.Section>
+    </Sidebar.Content>
+    <Sidebar.Footer><UserMenu /></Sidebar.Footer>
+  </Sidebar.Root>
+  <Sidebar.Inset>
+    <Topbar>
+      <Sidebar.Trigger />
+      <Breadcrumbs items={crumbs} />
+      <Topbar.Spacer />
+      <SearchField aria-label="Szukaj" shortcut="mod+k" />
+    </Topbar>
+    <main>…</main>
+  </Sidebar.Inset>
+</Sidebar.Provider>
+```
+
+## Części
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Provider` | `collapsed`, `defaultCollapsed`, `onCollapsedChange` | Tryb rail. Bez wartości zależy od szerokości okna (rail poniżej `lg`). |
+| `Provider` | `mobileOpen`, `defaultMobileOpen`, `onMobileOpenChange` | Szuflada na telefonie (poniżej `md`). |
+| `Root` | `aria-label` (`"Main"`), `drawerTitle` | `nav` z nazwą i tytuł szuflady dla czytnika. |
+| `Section` | `label` | Etykieta sekcji; nazywa grupę. |
+| `Item` | `icon`, `active`, `badge`, `badgeVariant`, `shortcut`, `asChild` | Pozycja; `asChild` dla linków routera. W trybie rail etykieta trafia do podpowiedzi. |
+| `Submenu` | `label`, `icon`, `badge`, `active`, `open`, `defaultOpen`, `onOpenChange` | Rozwijana grupa pozycji. |
+| `Trigger` | `labels` | Przycisk zwijania (rail) albo otwierania szuflady. |
+| `Inset`, `Topbar`, `Topbar.Spacer` | | Obszar treści, górny pasek i odstęp wypychający akcje w prawo. |
+
+Hook `useSidebarState()` zwraca `mode` (`"expanded" \| "rail" \| "drawer"`), `collapsed` i `mobileOpen`. `Root` i `Trigger` wystawiają `data-mode`, a powłoka `data-sidebar` z tym samym trybem.
+
+## Dostępność
+
+- Aktywna pozycja ma `aria-current="page"` oraz tło, pogrubienie i znacznik 2 px, więc jest czytelna bez koloru.
+- Podmenu to przycisk z `aria-expanded`; w trybie rail kliknięcie rozwija menu i otwiera podmenu.
+- Szuflada na telefonie to modal: blokuje fokus, zamyka się Escape i ustawia `inert` na reszcie strony.

@@ -1,0 +1,45 @@
+---
+title: Switch
+description: "Przełącznik dla ustawień stosowanych od razu."
+sidebar:
+  order: 11
+---
+
+import { SwitchExample } from "../../../components/Examples.tsx";
+
+`Switch` to `<input type="checkbox" role="switch">` z torem i suwakiem. Używaj go do ustawień, które działają od razu; w formularzu zapisywanym przyciskiem lepszy jest `Checkbox`.
+
+<SwitchExample client:visible />
+
+## Anatomia
+
+```tsx
+<Switch.Root>                        // div.ts-switch.ts-choice[data-state][data-loading]
+  <Switch.Label />
+  <Switch.Description />
+  <Switch.Control />                 // input[role=switch] + tor i suwak
+</Switch.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `checked`, `defaultChecked` | `boolean` | `false` | Stan. |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Zmiana stanu. |
+| `label`, `description` | `ReactNode` | — | Etykieta i opis. |
+| `loading` | `boolean` | `false` | Spinner w suwaku, `aria-busy`, zmiany ignorowane. |
+| `labelPosition` | `"start" \| "end"` | `"start"` | Etykieta przed przełącznikiem (jak w listach ustawień) albo po nim. |
+| `name`, `value` | `string` | `value="on"` | Wysyłane w formularzu, gdy włączony. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Spacja | Przełącza (natywnie). |
+
+## Dostępność
+
+- `role="switch"` z `aria-checked`, więc czytnik mówi „włączony/wyłączony”.
+- Podczas `loading` przełącznik zostaje w kolejności tabulacji, ale nie zmienia stanu.

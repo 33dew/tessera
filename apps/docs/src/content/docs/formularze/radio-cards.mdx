@@ -1,0 +1,43 @@
+---
+title: RadioCards
+description: "Wybór jednej opcji w formie kart, np. planu."
+sidebar:
+  order: 10
+---
+
+import { RadioCardsExample } from "../../../components/Examples.tsx";
+
+`RadioCards` działa jak `RadioGroup`, ale każda opcja jest kartą z tytułem, opisem i dowolną treścią (np. ceną). Cała karta jest klikalna.
+
+<RadioCardsExample client:visible />
+
+## Anatomia
+
+```tsx
+<RadioCards columns={3}>             // RadioGroup w siatce
+  <RadioCards.Item value="…" label="Team" description="…">
+    cena                             // children: dodatkowy opis
+  </RadioCards.Item>
+</RadioCards>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `columns` | `number` | auto | Liczba kolumn siatki. |
+| `RadioCards.Item` `label` | `ReactNode` | — | Tytuł karty, nazwa dostępna opcji. |
+| `RadioCards.Item` `description`, `children` | `ReactNode` | — | Czytane jako opis opcji. |
+| … |  |  | Pozostałe propsy jak w `RadioGroup`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Jeden przystanek dla całej grupy. |
+| Strzałki | Następna i poprzednia karta. |
+
+## Dostępność
+
+- Nazwą opcji jest tylko tytuł; reszta karty trafia do `aria-describedby`, żeby nazwa była krótka.
+- Fokus obrysowuje całą kartę.

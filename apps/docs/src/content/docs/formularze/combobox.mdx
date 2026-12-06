@@ -1,0 +1,67 @@
+---
+title: Combobox
+description: "Pole z podpowiedziami: filtrowanie, tagi, tworzenie nowych wartości, ładowanie asynchroniczne i wirtualizacja."
+sidebar:
+  order: 11
+---
+
+import { ComboboxExample } from "../../../components/Examples.tsx";
+
+`Combobox` to pole tekstowe z listą podpowiedzi (APG combobox z listą). Filtruje opcje z wyróżnieniem dopasowania, w trybie `multiple` pokazuje wybrane wartości jako tagi z licznikiem „+N”, może tworzyć nowe wartości („Utwórz „bug””), ładować opcje z serwera z debounce i anulowaniem przez `AbortSignal`, a listę zawsze wirtualizuje, więc 10 000 opcji przewija się płynnie.
+
+<ComboboxExample client:visible />
+
+```tsx
+<Field label="Klient">
+  <Combobox
+    name="customer"
+    loadOptions={async (query, { signal }) => {
+      const response = await fetch(`/api/customers?q=${query}`, { signal });
+      return response.json();
+    }}
+  />
+</Field>
+
+<Combobox
+  multiple
+  creatable
+  options={tags}
+  onCreate={(query) => ({ value: query, label: query })}
+/>
+```
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `value`, `defaultValue`, `onValueChange` | Jedna wartość (`string \| null`) albo tablica przy `multiple`. |
+| `options` | Opcje `{ value, label, meta, icon, group, disabled }`; `group` dodaje przyklejony nagłówek. |
+| `filter` | Własna funkcja filtrowania albo `false` (filtruje serwer). Domyślnie dopasowanie bez wielkości liter i znaków diakrytycznych. |
+| `loadOptions(query, { signal })`, `debounce` (`200`) | Ładowanie z serwera. Poprzednie zapytanie jest anulowane, spóźnione odpowiedzi odrzucane. |
+| `inputValue`, `defaultInputValue`, `onInputValueChange` | Tekst w polu. |
+| `open`, `defaultOpen`, `onOpenChange` | Stan listy. |
+| `creatable`, `onCreate(query)` | Opcja „Utwórz”; `onCreate` zwraca nową opcję, a bez zwróconej wartości wpisany tekst staje się wartością i etykietą. |
+| `maxVisibleTags` (`3`) | Liczba tagów przed „+N”. |
+| `emptyContent`, `status`, `renderOption` | Własny pusty stan, linia statusu i wygląd opcji. |
+| `name`, `form`, `disabled`, `readOnly`, `invalid`, `required` | Formularz i stany; ukryte pola `input` po jednym na wartość. |
+| `labels` | Teksty do tłumaczenia (wyniki, ładowanie, błąd, „Utwórz”, usuwanie tagu). |
+
+Opcje wystawiają `data-highlighted`, `data-disabled` i `data-state`, pole `data-state` (`open`/`closed`).
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Pisanie | Filtruje i otwiera listę; pierwsza pasująca opcja jest podświetlona. |
+| ↓ / ↑ | Otwiera listę albo przesuwa podświetlenie. |
+| Home / End, PageUp / PageDown | Pierwsza / ostatnia opcja, skok o stronę. |
+| Enter | Wybiera podświetloną opcję albo tworzy nową. |
+| Backspace | W pustym polu usuwa ostatni tag. |
+| Escape | Zamyka listę; przy zamkniętej czyści tekst. |
+| Tab | Zamyka listę i przywraca tekst wybranej wartości. |
+
+## Dostępność
+
+- Fokus zostaje w polu, a podświetlona opcja jest wskazana przez `aria-activedescendant`; przy wirtualizacji opcje mają `aria-setsize` i `aria-posinset`, więc czytnik zna pełną liczbę wyników.
+- Liczba wyników, ładowanie i brak wyników są ogłaszane przez ukryty region `role="status"`.
+- Tagi mają przyciski usuwania z nazwą („Usuń B2B”), a „+N” opisuje ukryte wartości.

@@ -1,0 +1,303 @@
+@layer tessera.components {
+  .ts-button {
+    --ts-button-height: var(--ts-control-height);
+    --ts-button-padding-x: var(--ts-control-padding-x);
+    --ts-button-font: var(--ts-control-font);
+    --ts-button-icon: var(--ts-icon-size);
+    --ts-button-radius: var(--ts-radius-md);
+    --ts-button-bg: transparent;
+    --ts-button-text: var(--ts-text);
+    --ts-button-border: transparent;
+    --ts-button-shadow: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ts-space-1-5);
+    block-size: var(--ts-button-height);
+    padding: 0 var(--ts-button-padding-x);
+    border: 1px solid var(--ts-button-border);
+    border-radius: var(--ts-button-radius);
+    background: var(--ts-button-bg);
+    box-shadow: var(--ts-button-shadow);
+    color: var(--ts-button-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-button-font);
+    font-weight: var(--ts-font-weight-medium);
+    line-height: var(--ts-text-base-line-height);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, border-color, color, box-shadow, text-decoration-color;
+    transition-duration: var(--ts-duration-fast);
+    transition-timing-function: var(--ts-ease);
+  }
+
+  .ts-button:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-offset);
+  }
+
+  .ts-button[data-size="sm"] {
+    --ts-button-height: calc(var(--ts-space-6) + var(--ts-space-1));
+    --ts-button-padding-x: calc(var(--ts-space-2) + var(--ts-space-0-5));
+    --ts-button-font: var(--ts-text-sm);
+    --ts-button-icon: var(--ts-icon-sm);
+  }
+
+  .ts-button[data-size="lg"] {
+    --ts-button-height: var(--ts-space-10);
+    --ts-button-padding-x: var(--ts-space-4);
+    --ts-button-font: var(--ts-text-base);
+    --ts-button-icon: var(--ts-icon-lg);
+  }
+
+  .ts-button[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .ts-button-icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .ts-button-icon > svg,
+  .ts-button .ts-icon,
+  .ts-button-spinner {
+    inline-size: var(--ts-button-icon);
+    block-size: var(--ts-button-icon);
+  }
+
+  .ts-button-label[data-hidden] {
+    visibility: hidden;
+  }
+
+  .ts-button-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ts-button[data-variant="primary"] {
+    --ts-button-bg: var(--ts-accent);
+    --ts-button-text: var(--ts-on-accent);
+  }
+
+  .ts-button[data-variant="secondary"] {
+    --ts-button-bg: var(--ts-fill);
+  }
+
+  .ts-button[data-variant="outline"] {
+    --ts-button-bg: var(--ts-surface);
+    --ts-button-border: var(--ts-border-strong);
+  }
+
+  .ts-button[data-variant="danger"] {
+    --ts-button-bg: var(--ts-danger);
+    --ts-button-text: var(--ts-on-accent);
+  }
+
+  .ts-button[data-variant="link"] {
+    --ts-button-padding-x: var(--ts-space-0-5);
+    --ts-button-radius: var(--ts-radius-sm);
+    --ts-button-text: var(--ts-accent-text);
+    gap: var(--ts-space-1);
+    border-width: 0;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .ts-button:not(:disabled, [aria-disabled="true"]):hover {
+      &[data-variant="primary"] {
+        --ts-button-bg: var(--ts-accent-hover);
+      }
+
+      &[data-variant="secondary"] {
+        --ts-button-bg: var(--ts-fill-hover);
+      }
+
+      &[data-variant="outline"] {
+        --ts-button-bg: var(--ts-hover);
+        --ts-button-border: var(--ts-border-hover);
+      }
+
+      &[data-variant="ghost"] {
+        --ts-button-bg: var(--ts-fill);
+      }
+
+      &[data-variant="danger"] {
+        --ts-button-bg: var(--ts-danger-hover);
+      }
+
+      &[data-variant="link"] {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .ts-button:not(:disabled, [aria-disabled="true"]):active {
+    &[data-variant="primary"] {
+      --ts-button-bg: var(--ts-accent-hover);
+      --ts-button-shadow: var(--ts-shadow-pressed);
+    }
+
+    &[data-variant="secondary"] {
+      --ts-button-bg: var(--ts-fill-hover);
+      --ts-button-shadow: var(--ts-shadow-pressed-soft);
+    }
+
+    &[data-variant="outline"] {
+      --ts-button-bg: var(--ts-fill-hover);
+      --ts-button-border: var(--ts-border-hover);
+    }
+
+    &[data-variant="ghost"] {
+      --ts-button-bg: var(--ts-fill-hover);
+    }
+
+    &[data-variant="danger"] {
+      --ts-button-bg: var(--ts-danger-hover);
+      --ts-button-shadow: var(--ts-shadow-pressed);
+    }
+
+    &[data-variant="link"] {
+      --ts-button-text: var(--ts-text);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .ts-button[data-loading] {
+    cursor: progress;
+  }
+
+  .ts-button:disabled,
+  .ts-button[data-disabled] {
+    --ts-button-bg: var(--ts-fill);
+    --ts-button-text: var(--ts-text-faint);
+    --ts-button-border: var(--ts-border);
+    --ts-button-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .ts-button:is(:disabled, [data-disabled]):is([data-variant="outline"]) {
+    --ts-button-bg: var(--ts-surface);
+  }
+
+  .ts-button:is(:disabled, [data-disabled]):is([data-variant="ghost"], [data-variant="link"]) {
+    --ts-button-bg: transparent;
+    --ts-button-border: transparent;
+  }
+
+  .ts-icon-button {
+    inline-size: var(--ts-button-height);
+    padding: 0;
+  }
+
+  .ts-icon-button[data-variant="ghost"] {
+    --ts-button-text: var(--ts-text-muted);
+  }
+
+  @media (hover: hover) {
+    .ts-icon-button[data-variant="ghost"]:not(:disabled):hover {
+      --ts-button-text: var(--ts-text);
+    }
+  }
+
+  .ts-button-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ts-space-2);
+  }
+
+  .ts-button-group[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ts-button-group[data-attached] {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .ts-button-group[data-attached] > .ts-button {
+    --ts-button-font: var(--ts-text-sm);
+  }
+
+  .ts-button-group[data-attached] > .ts-button:hover,
+  .ts-button-group[data-attached] > .ts-button:focus-visible {
+    z-index: 1;
+  }
+
+  .ts-button-group[data-attached][data-orientation="horizontal"] > .ts-button {
+    &:not(:first-child) {
+      margin-inline-start: -1px;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  .ts-button-group[data-attached][data-orientation="vertical"] > .ts-button {
+    &:not(:first-child) {
+      margin-block-start: -1px;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  .ts-button[aria-pressed="true"] {
+    --ts-button-bg: var(--ts-fill-hover);
+    --ts-button-text: var(--ts-text);
+    font-weight: var(--ts-font-weight-semibold);
+  }
+
+  .ts-button[aria-pressed="false"][data-icon-only] {
+    --ts-button-text: var(--ts-text-muted);
+  }
+
+  .ts-button[data-icon-only] {
+    inline-size: var(--ts-button-height);
+    padding: 0;
+  }
+
+  .ts-button[data-icon-only] .ts-button-label {
+    display: none;
+  }
+
+  .ts-button[aria-pressed] .ts-icon {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+}
+
+@layer tessera.components {
+  .ts-split-button
+    > .ts-split-button-trigger:is([data-variant="primary"], [data-variant="danger"]) {
+    border-inline-start-color: color-mix(in srgb, var(--ts-on-accent) 35%, transparent);
+  }
+
+  .ts-split-button > .ts-split-button-trigger[data-variant="primary"]:not(:disabled) {
+    --ts-button-bg: var(--ts-accent-hover);
+  }
+
+  .ts-split-button > .ts-split-button-trigger[data-state="open"]:not(:disabled) {
+    --ts-button-shadow: var(--ts-shadow-pressed-soft);
+  }
+}

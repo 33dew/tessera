@@ -1,0 +1,67 @@
+---
+title: Drawer
+description: "Panel wysuwany z krawędzi; na wąskim ekranie arkusz od dołu z uchwytem."
+sidebar:
+  order: 8
+---
+
+import { DrawerExample } from "../../../components/Examples.tsx";
+
+`Drawer` pokazuje szczegóły obok listy, z której je otwarto: zamówienie, klienta, filtry. Wysuwa się z dowolnej krawędzi, a poniżej breakpointu `md` (768 px) staje się arkuszem od dołu z uchwytem, który przeciąga się między punktami zaczepienia i w dół, żeby zamknąć.
+
+<DrawerExample client:visible />
+
+```tsx
+<Drawer
+  title="Zamówienie #10492"
+  description="Bergmann Logistik GmbH"
+  trigger={<Button>Otwórz zamówienie</Button>}
+  footer={<Button variant="primary">Oznacz jako dostarczone</Button>}
+>
+  …
+</Drawer>
+```
+
+## Anatomia
+
+```tsx
+<Drawer.Root>
+  <Drawer.Trigger />
+  <Drawer.Content side="right">     // div[role=dialog][aria-modal].ts-drawer, data-side, data-sheet
+    <button aria-label="Resize sheet" />  // uchwyt, tylko w trybie arkusza
+    <Drawer.Header>
+      <Drawer.Title />
+      <Drawer.Description />
+      <Drawer.CloseButton />
+    </Drawer.Header>
+    <Drawer.Body />
+    <Drawer.Footer />
+  </Drawer.Content>
+</Drawer.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` | Krawędź. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 360, 440, 560 px (wysokość dla góry i dołu). |
+| `sheet` | `"auto" \| "always" \| "never"` | `"auto"` | Arkusz od dołu: poniżej `md`, zawsze albo nigdy. |
+| `snapPoints` | `number[]` | `[0.5, 0.9]` | Wysokości arkusza jako ułamek ekranu. |
+| `handleLabel` | `string` | `"Resize sheet"` | Nazwa uchwytu. |
+| `title`, `description`, `trigger`, `footer`, `actions`, `closeLabel` | — | — | Kompozycja jak w `Modal`; `actions` trafiają obok ×. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab / Shift+Tab | Krąży po panelu. |
+| ↑ / ↓ na uchwycie | Następny / poprzedni punkt zaczepienia arkusza. |
+| Enter na uchwycie | Przełącza między najniższym i najwyższym punktem. |
+| Escape | Zamyka panel. |
+
+## Dostępność
+
+- Panel to dialog modalny: fokus uwięziony, przewijanie strony zablokowane, fokus wraca do wyzwalacza.
+- Uchwyt arkusza ma 44 px wysokości i działa z klawiatury, więc przeciąganie nie jest jedynym sposobem.
+- Przy `prefers-reduced-motion` panel pojawia się bez przesunięcia.

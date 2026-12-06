@@ -1,0 +1,147 @@
+import { ToastProvider, Tooltip } from "@tessera/react";
+import { type ReactElement, useEffect, useState } from "react";
+import { Segmented } from "./components/Segmented.tsx";
+import { ActionsForms } from "./pages/ActionsForms.tsx";
+import { AppShell } from "./pages/AppShell.tsx";
+import { Foundations } from "./pages/Foundations.tsx";
+import { Navigation } from "./pages/Navigation.tsx";
+import { Overlays } from "./pages/Overlays.tsx";
+import { Primitives } from "./pages/Primitives.tsx";
+import { SelectPage } from "./pages/SelectPage.tsx";
+import { type Settings, useApplySettings, useResolvedTheme } from "./settings.ts";
+
+type Route =
+  | "foundations"
+  | "primitives"
+  | "actions-forms"
+  | "overlays"
+  | "select"
+  | "navigation"
+  | "app";
+
+const routes: readonly { route: Route; label: string }[] = [
+  { route: "foundations", label: "Foundations" },
+  { route: "primitives", label: "Primitives" },
+  { route: "actions-forms", label: "Actions and forms" },
+  { route: "overlays", label: "Overlays" },
+  { route: "select", label: "Select" },
+  { route: "navigation", label: "Navigation" },
+];
+
+function routeFromHash(): Route {
+  const hash = window.location.hash.slice(2);
+  if (hash === "app") return "app";
+  return routes.find((item) => item.route === hash)?.route ?? "foundations";
+}
+
+function useRoute(): Route {
+  const [route, setRoute] = useState(routeFromHash);
+  useEffect(() => {
+    const onChange = () => setRoute(routeFromHash());
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return route;
+}
+
+export function App(): ReactElement {
+  const route = useRoute();
+  const [settings, setSettings] = useState<Settings>({
+    theme: "system",
+    density: "default",
+    motion: "system",
+  });
+  useApplySettings(settings);
+  const theme = useResolvedTheme(settings.theme);
+  const update =
+    <K extends keyof Settings>(key: K) =>
+    (value: Settings[K]) =>
+      setSettings((current) => ({ ...current, [key]: value }));
+
+  if (route === "app") {
+    return (
+      <Tooltip.Provider>
+        <ToastProvider>
+          <AppShell />
+        </ToastProvider>
+      </Tooltip.Provider>
+    );
+  }
+
+  return (
+    <Tooltip.Provider>
+      <ToastProvider>
+        <div className="pg-app">
+          <header className="pg-topbar">
+            <a className="pg-brand" href="#/">
+              <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+                <rect x="1" y="1" width="12" height="12" rx="3" fill="var(--ts-text)" />
+                <rect x="15" y="1" width="12" height="12" rx="3" fill="var(--ts-border-strong)" />
+                <rect x="1" y="15" width="12" height="12" rx="3" fill="var(--ts-border-strong)" />
+                <rect x="15" y="15" width="12" height="12" rx="3" fill="var(--ts-accent)" />
+              </svg>
+              Tessera
+            </a>
+            <nav aria-label="Pages" className="pg-nav">
+              {routes.map((item) => (
+                <a
+                  key={item.route}
+                  href={`#/${item.route}`}
+                  aria-current={route === item.route ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <div className="pg-settings">
+              <Segmented
+                label="Theme"
+                value={settings.theme}
+                onValueChange={update("theme")}
+                options={[
+                  { value: "system", label: "System" },
+                  { value: "light", label: "Light" },
+                  { value: "dark", label: "Dark" },
+                ]}
+              />
+              <Segmented
+                label="Density"
+                value={settings.density}
+                onValueChange={update("density")}
+                options={[
+                  { value: "compact", label: "Compact" },
+                  { value: "default", label: "Default" },
+                  { value: "comfortable", label: "Comfortable" },
+                ]}
+              />
+              <Segmented
+                label="Motion"
+                value={settings.motion}
+                onValueChange={update("motion")}
+                options={[
+                  { value: "system", label: "System" },
+                  { value: "reduce", label: "Reduced" },
+                ]}
+              />
+            </div>
+          </header>
+          <main className="pg-main">
+            {route === "foundations" ? (
+              <Foundations theme={theme} />
+            ) : route === "primitives" ? (
+              <Primitives />
+            ) : route === "actions-forms" ? (
+              <ActionsForms />
+            ) : route === "select" ? (
+              <SelectPage />
+            ) : route === "navigation" ? (
+              <Navigation />
+            ) : (
+              <Overlays />
+            )}
+          </main>
+        </div>
+      </ToastProvider>
+    </Tooltip.Provider>
+  );
+}

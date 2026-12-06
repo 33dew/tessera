@@ -1,0 +1,40 @@
+---
+title: Textarea
+description: "Wielowierszowe pole tekstowe, rosnące z treścią, z licznikiem."
+sidebar:
+  order: 5
+---
+
+import { TextareaExample } from "../../../components/Examples.tsx";
+
+`Textarea` rośnie razem z treścią od `minRows` do `maxRows`, a potem się przewija. W `Field` z `maxLength` zasila licznik.
+
+<TextareaExample client:visible />
+
+## Anatomia
+
+```tsx
+<Field maxLength={280}>
+  <Textarea />                       // textarea.ts-textarea
+  <Field.Counter />                  // dodawany automatycznie
+</Field>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string` | `""` | Wartość. |
+| `onValueChange` | `(value: string) => void` | — | Nowa wartość. |
+| `autoResize` | `boolean` | `true` | Dopasowanie wysokości do treści. |
+| `minRows`, `maxRows` | `number` | `2`, `8` | Granice wysokości. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+Komponent nie dodaje własnej obsługi klawiatury.
+
+## Dostępność
+
+- Licznik i błąd przekroczenia limitu są w `aria-describedby`.
+- Przekroczenie limitu nie ucina tekstu; pole jest oznaczone jako błędne.

@@ -1,0 +1,38 @@
+{
+  "name": "@tessera/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for Tessera: palette, roles, light and dark themes, densities and a theme generator.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./tokens.css": "./dist/tokens.css"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "generate": "node scripts/generate-css.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

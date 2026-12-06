@@ -1,0 +1,295 @@
+@layer tessera.components {
+  .ts-input,
+  .ts-textarea,
+  .ts-number-field-input {
+    --ts-input-border: var(--ts-border-control);
+    --ts-input-bg: var(--ts-surface);
+    --ts-input-text: var(--ts-text);
+    border: 1px solid var(--ts-input-border);
+    background: var(--ts-input-bg);
+    color: var(--ts-input-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-control-font);
+    line-height: var(--ts-text-base-line-height);
+    transition-property: border-color, background-color;
+    transition-duration: var(--ts-duration-fast);
+    transition-timing-function: var(--ts-ease);
+  }
+
+  .ts-input {
+    display: flex;
+    align-items: center;
+    gap: var(--ts-space-2);
+    min-inline-size: 0;
+    block-size: var(--ts-control-height);
+    padding: 0 var(--ts-control-padding-x);
+    border-radius: var(--ts-radius-md);
+    overflow: hidden;
+    cursor: text;
+  }
+
+  @media (hover: hover) {
+    .ts-input:not([data-disabled], [data-readonly], [data-invalid]):hover,
+    .ts-textarea:not(:disabled, :read-only, [data-invalid]):hover,
+    .ts-number-field:not([data-disabled], [data-readonly], [data-invalid])
+      .ts-number-field-input:hover {
+      --ts-input-border: var(--ts-border-hover);
+    }
+  }
+
+  .ts-input:focus-within,
+  .ts-textarea:focus-visible,
+  .ts-number-field-input:focus-visible {
+    --ts-input-border: var(--ts-accent);
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-offset);
+  }
+
+  .ts-input:has(.ts-input-button:focus-visible) {
+    outline: none;
+  }
+
+  .ts-input[data-invalid],
+  .ts-textarea[aria-invalid="true"],
+  .ts-number-field[data-invalid] .ts-number-field-input {
+    --ts-input-border: var(--ts-danger);
+  }
+
+  .ts-input[data-readonly],
+  .ts-textarea:read-only:not(:disabled),
+  .ts-number-field[data-readonly] .ts-number-field-input {
+    --ts-input-bg: var(--ts-surface-sunken);
+    --ts-input-border: var(--ts-border-strong);
+    border-style: dashed;
+  }
+
+  .ts-input[data-disabled],
+  .ts-textarea:disabled,
+  .ts-number-field[data-disabled] .ts-number-field-input {
+    --ts-input-bg: var(--ts-surface-sunken);
+    --ts-input-border: var(--ts-border);
+    --ts-input-text: var(--ts-text-faint);
+    cursor: not-allowed;
+  }
+
+  .ts-input-control {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .ts-input-control:disabled {
+    cursor: not-allowed;
+  }
+
+  .ts-input-control::placeholder,
+  .ts-textarea::placeholder,
+  .ts-number-field-input::placeholder {
+    color: var(--ts-text-faint);
+    opacity: 1;
+  }
+
+  .ts-input-control::-webkit-search-cancel-button,
+  .ts-input-control::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  .ts-input-mono {
+    font-family: var(--ts-font-mono);
+  }
+
+  .ts-input-slot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ts-space-1);
+    color: var(--ts-text-muted);
+    white-space: nowrap;
+  }
+
+  .ts-input-icon,
+  .ts-input-slot > svg {
+    inline-size: var(--ts-icon-size);
+    block-size: var(--ts-icon-size);
+    flex: none;
+    color: var(--ts-text-muted);
+  }
+
+  .ts-input-addon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 calc(var(--ts-space-2) + var(--ts-space-0-5));
+    background: var(--ts-surface-sunken);
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    white-space: nowrap;
+  }
+
+  .ts-input-addon:first-child {
+    margin-inline-start: calc(-1 * var(--ts-control-padding-x));
+    border-inline-end: 1px solid var(--ts-border);
+  }
+
+  .ts-input-addon:last-child {
+    margin-inline-end: calc(-1 * var(--ts-control-padding-x));
+    border-inline-start: 1px solid var(--ts-border);
+  }
+
+  .ts-input-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ts-space-6);
+    block-size: var(--ts-space-6);
+    margin-inline-end: calc(var(--ts-space-1) - var(--ts-control-padding-x));
+    padding: 0;
+    border: 0;
+    border-radius: var(--ts-radius-sm);
+    background: transparent;
+    color: var(--ts-text-muted);
+    cursor: pointer;
+    transition: background-color var(--ts-duration-fast) var(--ts-ease);
+  }
+
+  .ts-input-button .ts-icon {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+
+  .ts-input-button:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-inset-offset);
+  }
+
+  @media (hover: hover) {
+    .ts-input-button:not(:disabled):hover {
+      background: var(--ts-fill);
+      color: var(--ts-text);
+    }
+  }
+
+  .ts-input-button[aria-pressed="true"] {
+    background: var(--ts-fill);
+    color: var(--ts-text);
+  }
+
+  .ts-input-button:disabled {
+    color: var(--ts-text-faint);
+    cursor: not-allowed;
+  }
+
+  .ts-input-kbd {
+    margin-inline-end: calc(var(--ts-space-1-5) - var(--ts-control-padding-x));
+  }
+
+  .ts-textarea {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--ts-control-height);
+    padding: var(--ts-space-2) var(--ts-control-padding-x);
+    border-radius: var(--ts-radius-md);
+    resize: vertical;
+  }
+
+  .ts-textarea[data-auto-resize] {
+    resize: none;
+  }
+
+  .ts-number-field {
+    display: flex;
+    align-items: stretch;
+    block-size: var(--ts-control-height);
+    min-inline-size: 0;
+  }
+
+  .ts-number-field-input {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 calc(var(--ts-space-2) + var(--ts-space-0-5));
+    border-radius: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .ts-number-field[data-align="center"] .ts-number-field-input {
+    text-align: center;
+  }
+
+  .ts-number-field[data-align="start"] .ts-number-field-input {
+    text-align: start;
+  }
+
+  .ts-number-field-input:first-child {
+    border-start-start-radius: var(--ts-radius-md);
+    border-end-start-radius: var(--ts-radius-md);
+  }
+
+  .ts-number-field-input:nth-last-child(1 of :not([type="hidden"])) {
+    border-start-end-radius: var(--ts-radius-md);
+    border-end-end-radius: var(--ts-radius-md);
+  }
+
+  .ts-number-field-stepper {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ts-control-height);
+    padding: 0;
+    border: 1px solid var(--ts-border-control);
+    background: var(--ts-surface);
+    color: var(--ts-text);
+    cursor: pointer;
+    transition: background-color var(--ts-duration-fast) var(--ts-ease);
+  }
+
+  .ts-number-field-stepper .ts-icon {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+
+  .ts-number-field-stepper[data-direction="decrement"] {
+    border-inline-end: 0;
+    border-start-start-radius: var(--ts-radius-md);
+    border-end-start-radius: var(--ts-radius-md);
+  }
+
+  .ts-number-field-stepper[data-direction="increment"] {
+    border-inline-start: 0;
+    border-start-end-radius: var(--ts-radius-md);
+    border-end-end-radius: var(--ts-radius-md);
+  }
+
+  @media (hover: hover) {
+    .ts-number-field-stepper:not(:disabled):hover {
+      background: var(--ts-hover);
+    }
+  }
+
+  .ts-number-field-stepper:not(:disabled):active {
+    background: var(--ts-fill-hover);
+  }
+
+  .ts-number-field-stepper:disabled {
+    border-color: var(--ts-border);
+    background: var(--ts-surface-sunken);
+    color: var(--ts-text-faint);
+    cursor: not-allowed;
+  }
+
+  .ts-number-field[data-readonly] .ts-number-field-stepper {
+    border-style: dashed;
+    border-color: var(--ts-border-strong);
+  }
+}

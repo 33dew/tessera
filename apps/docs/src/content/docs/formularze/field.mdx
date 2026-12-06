@@ -1,0 +1,57 @@
+---
+title: Field
+description: "Etykieta, opis, błąd i licznik połączone z dowolną kontrolką."
+sidebar:
+  order: 1
+---
+
+import { FieldExample } from "../../../components/Examples.tsx";
+
+`Field` opakowuje dowolną kontrolkę i łączy ją z etykietą, opisem, błędem i licznikiem. Ustawia `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` i `aria-required` także na kontrolkach spoza Tessery, przez `Field.Control`.
+
+```tsx
+<Field label="E-mail" required description="Tu wysyłamy faktury." error={error}>
+  <TextField type="email" />
+</Field>
+```
+
+<FieldExample client:visible />
+
+## Anatomia
+
+```tsx
+<Field.Root>                         // div.ts-field[data-invalid][data-disabled]
+  <Field.Label hint="Opcjonalne" />  // label z gwiazdką przy required
+  <Field.Description />              // opis pod etykietą
+  <Field.Control>                    // Slot: dokleja id i atrybuty aria do dziecka
+    <input />
+  </Field.Control>
+  <Field.Error />                    // ikona + komunikat, tylko gdy pole jest błędne
+  <Field.Counter />                  // licznik znaków przy maxLength
+</Field.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Widoczna etykieta. Nie zastępuj jej placeholderem. |
+| `optional` | `ReactNode \| true` | — | Dopisek przy etykiecie; `true` daje „Optional”. |
+| `description` | `ReactNode` | — | Opis pod etykietą, w `aria-describedby`. |
+| `error` | `ReactNode` | — | Komunikat błędu. Ustawia `invalid` na polu i kontrolce. |
+| `counter` | `boolean` | `true` przy `maxLength` | Licznik znaków. |
+| `maxLength` | `number` | — | Limit znaków. Po przekroczeniu pole jest błędne, ale wpisywanie nie jest blokowane. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+| `controlId` | `string` | generowany | Id kontrolki. |
+
+## Klawiatura
+
+Komponent nie dodaje własnej obsługi klawiatury.
+
+## Dostępność
+
+- Etykieta jest zawsze widoczna i połączona przez `for`/`id` albo `aria-labelledby`.
+- Gwiazdka przy wymaganym polu jest ukryta przed czytnikami; o wymagalności mówi `aria-required` (albo `required`).
+- Błąd ma ikonę, więc nie opiera się tylko na kolorze, i trafia do `aria-describedby`.
+- Licznik po przekroczeniu limitu zmienia kolor i dostaje ikonę.
+- `useFieldControl()` daje te same atrybuty własnym kontrolkom.

@@ -1,0 +1,58 @@
+@layer tessera.components {
+  .ts-tooltip {
+    --ts-tooltip-bg: var(--ts-text);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ts-space-2);
+    max-inline-size: min(240px, var(--ts-available-width, 240px));
+    padding: var(--ts-space-1) var(--ts-space-2);
+    background: var(--ts-tooltip-bg);
+    border-radius: var(--ts-radius-sm);
+    color: var(--ts-surface);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-text-xs);
+    font-weight: var(--ts-font-weight-medium);
+    line-height: var(--ts-text-xs-line-height);
+    overflow-wrap: break-word;
+  }
+
+  .ts-tooltip:has(.ts-tooltip-kbd) {
+    padding-inline-end: var(--ts-space-1);
+  }
+
+  .ts-tooltip-kbd {
+    padding: 0 var(--ts-space-1);
+    border-radius: var(--ts-radius-sm);
+    background: color-mix(in srgb, var(--ts-surface) 22%, transparent);
+    font-family: var(--ts-font-mono);
+    font-size: var(--ts-text-2xs);
+    font-weight: var(--ts-font-weight-medium);
+    line-height: var(--ts-text-2xs-line-height);
+    white-space: nowrap;
+  }
+
+  .ts-tooltip-arrow {
+    --ts-arrow-size: 8px;
+    position: absolute;
+    inline-size: var(--ts-arrow-size);
+    block-size: var(--ts-arrow-size);
+    background: var(--ts-tooltip-bg);
+    transform: rotate(45deg);
+  }
+
+  .ts-tooltip[data-side="top"] > .ts-tooltip-arrow {
+    bottom: calc(var(--ts-arrow-size) / -2);
+  }
+
+  .ts-tooltip[data-side="bottom"] > .ts-tooltip-arrow {
+    top: calc(var(--ts-arrow-size) / -2);
+  }
+
+  .ts-tooltip[data-side="left"] > .ts-tooltip-arrow {
+    right: calc(var(--ts-arrow-size) / -2);
+  }
+
+  .ts-tooltip[data-side="right"] > .ts-tooltip-arrow {
+    left: calc(var(--ts-arrow-size) / -2);
+  }
+}

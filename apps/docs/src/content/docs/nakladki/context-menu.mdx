@@ -1,0 +1,52 @@
+---
+title: ContextMenu
+description: "Menu kontekstowe na prawy przycisk, Shift+F10, klawisz Menu albo długie przytrzymanie."
+sidebar:
+  order: 5
+---
+
+import { ContextMenuExample } from "../../../components/Examples.tsx";
+
+`ContextMenu` otwiera to samo menu co `Menu`, ale na obszarze: wierszu tabeli, pliku, karcie. Pojawia się przy kursorze, a z klawiatury pod elementem z fokusem.
+
+<ContextMenuExample client:visible />
+
+```tsx
+<ContextMenu.Root>
+  <ContextMenu.Trigger asChild>
+    <tr tabIndex={0}>…</tr>
+  </ContextMenu.Trigger>
+  <ContextMenu.Content aria-label="invoice.pdf">
+    <ContextMenu.Item shortcut="↵">Otwórz</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
+
+## Anatomia
+
+Jak w `Menu`, tylko z `ContextMenu.Trigger` zamiast przycisku. Wyzwalacz ma `data-state="open"`, gdy jego menu jest otwarte, więc wiersz może zachować zaznaczenie.
+
+## Propsy
+
+| Część | Prop | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `Trigger` | `disabled` | `false` | Zostawia menu przeglądarki. |
+| `Trigger` | `longPressDelay` | `600` | Czas przytrzymania na dotyku (ms). |
+| `Trigger` | `asChild` | `false` | Wyzwalaczem jest dziecko, np. `tr`. |
+| `Content` | `aria-label` | — | Nazwa menu, np. nazwa pliku. |
+
+Pozostałe części i ich propsy są takie jak w `Menu`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Shift+F10, klawisz Menu | Otwiera menu pod elementem z fokusem, na pierwszej pozycji. |
+| Escape | Zamyka menu; fokus wraca do wiersza. |
+
+Pozostałe klawisze jak w `Menu`.
+
+## Dostępność
+
+- Wyzwalacz musi być fokusowalny (`tabIndex={0}`), żeby menu było dostępne z klawiatury.
+- Każda akcja z menu kontekstowego powinna być dostępna też w inny sposób, np. przez przycisk w wierszu.

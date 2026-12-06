@@ -1,0 +1,54 @@
+---
+title: ButtonGroup
+description: "Grupa przycisków ze wspólnymi krawędziami albo jednokrotny wybór segmentów."
+sidebar:
+  order: 3
+---
+
+import { ButtonGroupExample } from "../../../components/Examples.tsx";
+
+`ButtonGroup` łączy powiązane przyciski. Z dziećmi `ButtonGroup.Item` i wartością staje się przełącznikiem segmentowym z pojedynczym wyborem.
+
+```tsx
+<ButtonGroup aria-label="Zakres dat" defaultValue="week">
+  <ButtonGroup.Item value="day">Dzień</ButtonGroup.Item>
+  <ButtonGroup.Item value="week">Tydzień</ButtonGroup.Item>
+</ButtonGroup>
+```
+
+<ButtonGroupExample client:visible />
+
+## Anatomia
+
+```tsx
+<ButtonGroup>                        // div[role=group].ts-button-group[data-attached][data-orientation]
+  <ButtonGroup.Item value="…" />     // Button z aria-pressed i data-state="on|off"
+  <Button />                         // zwykłe przyciski też działają
+</ButtonGroup>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string \| null` | `null` | Wciśnięty element (kontrolowany i niekontrolowany). |
+| `onValueChange` | `(value: string) => void` | — | Wywoływane po wybraniu elementu. |
+| `attached` | `boolean` | `true` | Wspólne krawędzie. Bez tego przyciski stoją obok siebie z odstępem. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Kierunek grupy. |
+| `size`, `variant` | jak w `Button` | `outline` dla `attached` | Domyślne wartości dla przycisków w grupie. |
+| `disabled` | `boolean` | `false` | Wyłącza wszystkie przyciski. |
+| `ButtonGroup.Item` `value` | `string` | — | Wartość zgłaszana do `onValueChange`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi między przyciskami (każdy jest osobnym przystankiem). |
+| Enter, Spacja | Wybiera element. |
+
+## Dostępność
+
+- Grupa ma `role="group"`; nadaj jej nazwę przez `aria-label`.
+- Wybrany element ma `aria-pressed="true"`, pogrubienie i znacznik, więc stan nie zależy od samego koloru.
+- Element bez tekstu (`data-icon-only`) potrzebuje `aria-label`.
+- SplitButton wymaga menu i dojdzie w etapie 2.

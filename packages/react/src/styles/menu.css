@@ -1,0 +1,143 @@
+@layer tessera.components {
+  .ts-menu {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: min(200px, var(--ts-available-width, 200px));
+    max-inline-size: var(--ts-available-width);
+    max-block-size: var(--ts-available-height);
+    overflow-y: auto;
+    padding: var(--ts-space-1);
+    background: var(--ts-surface-raised);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: var(--ts-shadow-e2);
+    color: var(--ts-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-text-sm);
+    line-height: var(--ts-text-sm-line-height);
+    outline: none;
+  }
+
+  .ts-menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ts-space-2);
+    min-block-size: var(--ts-item-height);
+    padding: 0 var(--ts-space-2);
+    border-radius: var(--ts-radius-sm);
+    color: var(--ts-text);
+    cursor: default;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ts-menu-item-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ts-icon-md);
+    block-size: var(--ts-icon-md);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-menu-item-icon > svg {
+    inline-size: var(--ts-icon-md);
+    block-size: var(--ts-icon-md);
+  }
+
+  .ts-menu-item-icon > .ts-menu-indicator {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+    color: var(--ts-text);
+  }
+
+  .ts-menu-item-icon > .ts-menu-radio-dot {
+    display: block;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--ts-radius-full);
+    background: currentColor;
+  }
+
+  .ts-menu-item-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--ts-space-2);
+    min-inline-size: 0;
+  }
+
+  .ts-menu-shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--ts-space-4);
+    color: var(--ts-text-muted);
+    font-family: var(--ts-font-mono);
+    font-size: var(--ts-text-2xs);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .ts-menu-sub-chevron {
+    flex: none;
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-menu-item[data-highlighted],
+  .ts-menu-sub-trigger[data-state="open"] {
+    background: var(--ts-fill);
+  }
+
+  .ts-menu-item[data-highlighted] .ts-menu-item-icon {
+    color: var(--ts-text);
+  }
+
+  .ts-menu-item:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-inset-offset);
+  }
+
+  .ts-menu-item[data-variant="danger"],
+  .ts-menu-item[data-variant="danger"] .ts-menu-item-icon {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-menu-item[data-variant="danger"][data-highlighted] {
+    background: var(--ts-danger-soft);
+  }
+
+  .ts-menu-item[data-variant="danger"][data-highlighted] .ts-menu-shortcut {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-menu-item[data-disabled],
+  .ts-menu-item[data-disabled] :is(.ts-menu-item-icon, .ts-menu-shortcut, .ts-menu-sub-chevron) {
+    color: var(--ts-text-faint);
+    cursor: not-allowed;
+  }
+
+  .ts-menu-label {
+    padding: var(--ts-space-2) var(--ts-space-2) var(--ts-space-1);
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-2xs);
+    font-weight: var(--ts-text-2xs-weight);
+    line-height: var(--ts-text-2xs-line-height);
+    letter-spacing: var(--ts-text-2xs-tracking);
+    text-transform: var(--ts-text-2xs-transform);
+  }
+
+  .ts-menu-separator {
+    block-size: 1px;
+    margin: var(--ts-space-1) 0;
+    background: var(--ts-border);
+  }
+
+  .ts-menu-group {
+    display: flex;
+    flex-direction: column;
+  }
+}

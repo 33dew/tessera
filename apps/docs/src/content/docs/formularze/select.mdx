@@ -1,0 +1,85 @@
+---
+title: Select
+description: "Lista wyboru (APG select-only combobox) z grupami, opisami, wyborem wielu wartości i natywnym formularzem."
+sidebar:
+  order: 10
+---
+
+import { SelectExample } from "../../../components/Examples.tsx";
+
+`Select` wybiera jedną albo kilka wartości z zamkniętej listy. To przycisk z rolą `combobox` i lista `listbox` w portalu: obsługuje grupy z etykietami, opisy, ikony i kody opcji, opcje wyłączone, wyszukiwanie przez pisanie, placeholder oraz stany `invalid`, `readOnly`, `disabled` i `loading`. Wartości trafiają do formularza przez ukryty natywny `<select>`, więc działa `submit` i `reset`.
+
+<SelectExample client:visible />
+
+```tsx
+<Field label="Magazyn">
+  <Select
+    name="warehouse"
+    placeholder="Wybierz magazyn"
+    options={[
+      { label: "Polska", options: [{ value: "waw", label: "Warszawa", code: "WAW-1" }] },
+      { label: "Niemcy", options: [{ value: "ber", label: "Berlin", code: "BER-3" }] },
+    ]}
+  />
+</Field>
+
+<Select multiple name="channels" defaultValue={["email"]} options={channels} />
+```
+
+## Anatomia
+
+```tsx
+<Select.Root>                      // stan, ukryty <select> dla formularza
+  <Select.Trigger>                 // button[role=combobox], aria-expanded, aria-activedescendant
+    <Select.Value placeholder="…" />
+    <Select.Icon />                // strzałka, spinner przy loading, kłódka przy readOnly
+  </Select.Trigger>
+  <Select.Content>                 // div[role=listbox] w portalu, aria-multiselectable
+    <Select.Group>                 // role=group, nazwa z Select.Label
+      <Select.Label />
+      <Select.Item value="waw">    // role=option, aria-selected
+        <Select.ItemIcon />
+        <Select.ItemText />
+        <Select.ItemDescription />
+        <Select.ItemIndicator />
+      </Select.Item>
+    </Select.Group>
+    <Select.Separator />
+  </Select.Content>
+</Select.Root>
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root` | `value`, `defaultValue`, `onValueChange` | Jedna wartość (`string \| null`) albo tablica przy `multiple`. |
+| `Root` | `multiple` | Wybór wielu wartości; lista zostaje otwarta po wyborze. |
+| `Root` | `open`, `defaultOpen`, `onOpenChange` | Stan listy. |
+| `Root` | `name`, `form`, `required` | Formularz: wartości trafiają do ukrytego `<select>`. |
+| `Root` | `disabled`, `readOnly`, `invalid`, `loading` | Stany. Bez propsów dziedziczone z `Field`. |
+| `Value` | `placeholder`, `formatValues(labels)` | Tekst bez wyboru i format wielu wartości. |
+| `Item` | `value`, `disabled`, `textValue` | Opcja i tekst do wyszukiwania przez pisanie. |
+| `Select` | `options`, `placeholder`, `icon`, `formatValues` | Gotowa kompozycja z tablicy opcji i grup (`{ label, options }`). |
+
+Opcje wystawiają `data-highlighted`, `data-disabled` i `data-state` (`checked`/`unchecked`), wyzwalacz `data-state` (`open`/`closed`), `data-placeholder`, `data-invalid` i `data-readonly`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja, ↓ | Otwiera listę na wybranej (albo pierwszej) opcji. |
+| ↑ | Otwiera listę na wybranej (albo ostatniej) opcji. |
+| ↓ / ↑ | Następna / poprzednia opcja; pomija wyłączone. |
+| Home / End | Pierwsza / ostatnia opcja. |
+| PageUp / PageDown | Skok o 10 opcji. |
+| Litery | Przechodzi do opcji zaczynającej się od wpisanego tekstu (także przy zamkniętej liście). |
+| Enter, Spacja | Wybiera opcję; przy `multiple` przełącza ją. |
+| Tab | Wybiera podświetloną opcję i przechodzi dalej. |
+| Escape | Zamyka listę bez zmiany wartości. |
+
+## Dostępność
+
+- Wzorzec Select-Only Combobox z WAI-ARIA APG: fokus zostaje na wyzwalaczu, a podświetlona opcja jest wskazana przez `aria-activedescendant`.
+- Etykieta, opis i błąd z `Field` są podpięte do wyzwalacza; lista ma tę samą nazwę co pole.
+- Wybrana opcja ma znacznik, nie tylko kolor; opcje wyłączone są pomijane klawiaturą, ale czytnik je ogłasza.

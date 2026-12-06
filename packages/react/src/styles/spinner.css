@@ -1,0 +1,44 @@
+@layer tessera.components {
+  .ts-spinner {
+    --ts-spinner-duration: 800ms;
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--ts-spinner-size, var(--ts-icon-size));
+    block-size: var(--ts-spinner-size, var(--ts-icon-size));
+    color: inherit;
+  }
+
+  .ts-spinner[data-size="sm"] {
+    --ts-spinner-size: var(--ts-icon-sm);
+  }
+
+  .ts-spinner[data-size="md"] {
+    --ts-spinner-size: var(--ts-icon-md);
+  }
+
+  .ts-spinner[data-size="lg"] {
+    --ts-spinner-size: var(--ts-icon-lg);
+  }
+
+  .ts-spinner svg {
+    inline-size: 100%;
+    block-size: 100%;
+    animation: ts-spin var(--ts-spinner-duration) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion="full"]) .ts-spinner {
+      --ts-spinner-duration: 1600ms;
+    }
+  }
+
+  [data-motion="reduce"] .ts-spinner {
+    --ts-spinner-duration: 1600ms;
+  }
+
+  @keyframes ts-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

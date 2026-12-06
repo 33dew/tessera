@@ -1,0 +1,46 @@
+---
+title: Checkbox
+description: "Pole wyboru z trzema stanami, opisem i stanami tylko do odczytu i błędu."
+sidebar:
+  order: 7
+---
+
+import { CheckboxExample } from "../../../components/Examples.tsx";
+
+`Checkbox` to natywny `<input type="checkbox">`, wizualnie ukryty nad własnym polem. Obsługuje stan pośredni (`"indeterminate"`).
+
+<CheckboxExample client:visible />
+
+## Anatomia
+
+```tsx
+<Checkbox.Root>                      // div.ts-checkbox.ts-choice[data-state=checked|unchecked|indeterminate]
+  <Checkbox.Control />               // input (ukryty) + span.ts-checkbox-box ze znacznikiem
+  <Checkbox.Label />
+  <Checkbox.Description />
+</Checkbox.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `checked`, `defaultChecked` | `boolean \| "indeterminate"` | `false` | Stan. |
+| `onCheckedChange` | `(checked: CheckedState) => void` | — | Zmiana stanu. |
+| `label`, `description` | `ReactNode` | — | Etykieta i opis (opis w `aria-describedby`). |
+| `name`, `value` | `string` | `value="on"` | Wysyłane w formularzu, gdy zaznaczone. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+| `inputProps` | `CheckboxControlProps` | — | Propsy natywnego inputu, np. `aria-label` bez widocznej etykiety. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Spacja | Przełącza stan (natywnie). |
+
+## Dostępność
+
+- Natywny input daje rolę, stan `mixed` i obsługę formularza bez dodatkowego kodu.
+- Tylko do odczytu: przerywana ramka, kłódka i `aria-readonly`; kliknięcie nie zmienia stanu.
+- Błąd: ikona obok i `aria-invalid`.
+- Przy wciśnięciu pole skaluje się do 0,92; przy ograniczonym ruchu skalowanie znika.

@@ -1,0 +1,53 @@
+---
+title: TextField
+description: "Pole tekstowe z prefiksem, sufiksem, dodatkami i przyciskiem czyszczenia."
+sidebar:
+  order: 2
+---
+
+import { TextFieldExample } from "../../../components/Examples.tsx";
+
+`TextField` to `<input>` w ramce z miejscem na ikony, jednostki i dodatki (np. `https://`). Opcjonalnie ma przycisk czyszczenia i stan ładowania.
+
+<TextFieldExample client:visible />
+
+## Anatomia
+
+```tsx
+<TextField.Root>                     // div.ts-input[data-invalid][data-readonly][data-disabled]
+  <TextField.Addon />                // dodatek z tłem, np. "https://"
+  <TextField.Slot />                 // prefiks w ramce, np. ikona
+  <TextField.Input />                // input.ts-input-control
+  <TextField.ClearButton />          // przycisk czyszczenia
+  <TextField.Slot />                 // sufiks, np. "kg", spinner, kłódka
+  <TextField.Addon />
+</TextField.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string` | `""` | Wartość (kontrolowana i niekontrolowana). |
+| `onValueChange` | `(value: string) => void` | — | Nowa wartość po każdej zmianie. |
+| `prefix`, `suffix` | `ReactNode` | — | Treść wewnątrz ramki przed i po polu. |
+| `startAddon`, `endAddon` | `ReactNode` | — | Dodatki z tłem na krawędziach. |
+| `clearable` | `boolean` | `false` | Przycisk czyszczenia, gdy jest wartość. Escape też czyści. |
+| `clearLabel` | `string` | `"Clear"` | Nazwa przycisku czyszczenia. |
+| `loading` | `boolean` | `false` | Spinner w sufiksie i `aria-busy`. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+| `name` | `string` | — | Nazwa w formularzu (natywny input). |
+| `className`, `inputClassName` | `string` | — | Klasy ramki i samego inputu. `ref` trafia do inputu. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Escape | Czyści pole, gdy `clearable` i jest wartość. |
+
+## Dostępność
+
+- Tylko do odczytu: przerywana ramka, kłódka i natywne `readOnly`, więc pole zostaje w kolejności tabulacji i da się skopiować wartość.
+- Przycisk czyszczenia ma własną nazwę i po kliknięciu przywraca fokus do pola.
+- Wewnątrz `Field` id, opis i błąd są podłączone automatycznie.
+- Reset formularza przywraca `defaultValue`.

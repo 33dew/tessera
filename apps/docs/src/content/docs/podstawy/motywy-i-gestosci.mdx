@@ -1,0 +1,71 @@
+---
+title: Motywy i gęstości
+description: Jasny i ciemny motyw, trzy gęstości, ograniczony ruch i generator motywu.
+sidebar:
+  order: 2
+---
+
+import { ThemeGenerator } from "../../../components/ThemeGenerator.tsx";
+
+Motyw, gęstość i ruch przełącza się atrybutem na dowolnym elemencie. Zmienia się tylko wartość zmiennych CSS, więc nic się nie przebudowuje i nic nie renderuje ponownie.
+
+## Motyw
+
+```html
+<html data-theme="dark">
+```
+
+- Bez atrybutu motyw idzie za `prefers-color-scheme` systemu.
+- `data-theme="light"` albo `data-theme="dark"` wymusza motyw. Działa też na fragmencie strony, np. na ciemnym panelu w jasnej aplikacji.
+
+## Gęstość
+
+```html
+<section data-density="compact">
+```
+
+| Token | compact | default | comfortable |
+| --- | --- | --- | --- |
+| `--ts-control-height` | 28px | 32px | 40px |
+| `--ts-control-padding-x` | 8px | 12px | 14px |
+| `--ts-control-font` | 13px | 14px | 14px |
+| `--ts-icon-size` | 14px | 16px | 20px |
+| `--ts-field-gap` | 12px | 16px | 20px |
+| `--ts-row-height` | 32px | 40px | 48px |
+| `--ts-cell-padding-x` | 8px | 12px | 16px |
+| `--ts-item-height` | 28px | 32px | 36px |
+| `--ts-check-size` | 14px | 16px | 18px |
+| `--ts-card-padding` | 16px | 20px | 24px |
+| `--ts-label-font` | 12px | 13px | 13px |
+
+Bez atrybutu obowiązuje `default`. Komponenty czytają te tokeny zamiast stałych wysokości.
+
+## Ograniczony ruch
+
+Przy `prefers-reduced-motion: reduce` wszystkie czasy spadają do 120ms, a `--ts-motion-factor` do `0`. Mnóż przez niego przesunięcia i skalowanie, a zostanie samo przenikanie:
+
+```css
+transform: translateY(calc(8px * var(--ts-motion-factor)));
+```
+
+`data-motion="reduce"` wymusza ograniczony ruch, `data-motion="full"` ignoruje ustawienie systemu.
+
+## Generator motywu
+
+`generateTheme` liczy skale 1–12 z jednego koloru akcentu (i opcjonalnie szarości) i sprawdza kontrast WCAG AA kluczowych par ról.
+
+```ts
+import { generateTheme, themeToCss } from "@tessera/tokens";
+
+const theme = generateTheme({ accent: "#0E7C66", appearance: "light" });
+theme.passesAA; // true
+theme.contrast; // wyniki dla par: text na bg, on-accent na accent...
+
+const css = themeToCss(theme, '[data-theme="light"]');
+```
+
+Wypróbuj:
+
+<ThemeGenerator client:visible />
+
+Jeśli biały tekst na akcencie nie ma kontrastu, generator przełącza `on-accent` na ciemny. Gdy żadna para nie przechodzi, `passesAA` jest `false`, a `contrast` pokazuje, która para zawiodła.

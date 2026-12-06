@@ -1,0 +1,79 @@
+---
+title: Popover
+description: "Pływający panel z interaktywną treścią, otwierany kliknięciem."
+sidebar:
+  order: 1
+---
+
+import { PopoverExample } from "../../../components/Examples.tsx";
+
+`Popover` trzyma interaktywną treść przy elemencie, który go otworzył: link do udostępnienia, krótki formularz, szczegóły pola. Otwiera się kliknięciem, jest pozycjonowany przez Floating UI (12 położeń, odwracanie i przesuwanie przy krawędzi ekranu) i może być modalny.
+
+<PopoverExample client:visible />
+
+```tsx
+<Popover.Root>
+  <Popover.Trigger asChild><Button>Udostępnij</Button></Popover.Trigger>
+  <Popover.Content side="bottom" align="center">
+    <Popover.Title>Udostępnij fakturę</Popover.Title>
+    <Popover.Description>Każdy z linkiem może ją zobaczyć.</Popover.Description>
+    <Popover.Close asChild><Button size="sm">Gotowe</Button></Popover.Close>
+    <Popover.Arrow />
+  </Popover.Content>
+</Popover.Root>
+```
+
+## Anatomia
+
+```tsx
+<Popover.Root>                      // stan open, modal
+  <Popover.Trigger />               // button, aria-haspopup="dialog", aria-expanded, aria-controls
+  <Popover.Anchor />                // opcjonalnie: inny element jako punkt odniesienia
+  <Popover.Content>                 // div[role=dialog].ts-popover w portalu
+    <Popover.Title />               // h2, nazwa dialogu (aria-labelledby)
+    <Popover.Description />         // p, aria-describedby
+    <Popover.Close />
+    <Popover.Arrow />               // svg, aria-hidden
+  </Popover.Content>
+</Popover.Root>
+```
+
+## Propsy
+
+### Popover.Root
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `open`, `defaultOpen` | `boolean` | `false` | Stan kontrolowany albo początkowy. |
+| `onOpenChange` | `(open: boolean) => void` | — | Zmiana stanu. |
+| `modal` | `boolean` | `false` | Pułapka fokusu, blokada przewijania strony i `aria-modal`. |
+
+### Popover.Content
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Preferowana strona. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Wyrównanie wzdłuż strony. |
+| `sideOffset`, `alignOffset` | `number` | `8`, `0` | Odstępy w px. |
+| `avoidCollisions` | `boolean` | `true` | Odwraca i przesuwa panel, żeby został w widoku. |
+| `collisionPadding` | `number` | `8` | Margines od krawędzi ekranu. |
+| `onOpenAutoFocus`, `onCloseAutoFocus` | `(event: Event) => void` | — | `preventDefault()` wyłącza przeniesienie fokusu. |
+| `onEscapeKeyDown`, `onPointerDownOutside`, `onInteractOutside` | handler | — | `preventDefault()` zostawia panel otwarty. |
+| `container` | `Element \| null` | `document.body` | Cel portalu. |
+| `forceMount` | `boolean` | `false` | Zostawia treść w DOM, np. dla własnej animacji. |
+
+Treść wystawia `data-state`, `data-side` i `data-align` oraz zmienne `--ts-available-width`, `--ts-available-height` i `--ts-anchor-width`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Enter, Spacja | Na wyzwalaczu: otwiera i zamyka. |
+| Tab | Przechodzi po treści; w trybie `modal` krąży w panelu. |
+| Escape | Zamyka i oddaje fokus wyzwalaczowi. |
+
+## Dostępność
+
+- Treść ma `role="dialog"`, nazwę z `Popover.Title` (albo `aria-label`) i opis z `Popover.Description`.
+- Po otwarciu fokus idzie do pierwszego elementu, po zamknięciu wraca do wyzwalacza. Kliknięcie poza panelem zamyka go bez zabierania fokusu klikniętemu elementowi.
+- Zagnieżdżone nakładki zamykają się po jednej, od najwyższej.

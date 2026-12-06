@@ -1,0 +1,65 @@
+@layer tessera.components {
+  .ts-pin-input {
+    display: flex;
+    align-items: center;
+    gap: var(--ts-space-2);
+  }
+
+  .ts-pin-input-cell {
+    --ts-pin-border: var(--ts-border-control);
+    --ts-pin-bg: var(--ts-surface);
+    --ts-pin-text: var(--ts-text);
+    inline-size: calc(var(--ts-space-8) + var(--ts-space-1));
+    block-size: var(--ts-space-10);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--ts-pin-border);
+    border-radius: var(--ts-radius-md);
+    background: var(--ts-pin-bg);
+    color: var(--ts-pin-text);
+    font-family: var(--ts-font-mono);
+    font-size: var(--ts-text-lg);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--ts-font-weight-medium);
+    text-align: center;
+    caret-color: var(--ts-accent);
+    transition: border-color var(--ts-duration-fast) var(--ts-ease);
+  }
+
+  @media (hover: hover) {
+    .ts-pin-input:not([data-disabled], [data-readonly], [data-invalid]) .ts-pin-input-cell:hover {
+      --ts-pin-border: var(--ts-border-hover);
+    }
+  }
+
+  .ts-pin-input-cell:focus-visible {
+    --ts-pin-border: var(--ts-accent);
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-offset);
+  }
+
+  .ts-pin-input[data-invalid] .ts-pin-input-cell {
+    --ts-pin-border: var(--ts-danger);
+    --ts-pin-text: var(--ts-danger-text);
+  }
+
+  .ts-pin-input[data-readonly] .ts-pin-input-cell {
+    --ts-pin-bg: var(--ts-surface-sunken);
+    --ts-pin-border: var(--ts-border-strong);
+    border-style: dashed;
+  }
+
+  .ts-pin-input[data-disabled] .ts-pin-input-cell {
+    --ts-pin-bg: var(--ts-surface-sunken);
+    --ts-pin-border: var(--ts-border);
+    --ts-pin-text: var(--ts-text-faint);
+    cursor: not-allowed;
+  }
+
+  .ts-pin-input-separator {
+    inline-size: var(--ts-space-2);
+    block-size: 2px;
+    border-radius: 1px;
+    background: var(--ts-border-strong);
+  }
+}

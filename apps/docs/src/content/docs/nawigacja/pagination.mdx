@@ -1,0 +1,41 @@
+---
+title: Pagination
+description: "Stronicowanie: wielokropki, poprzednia/następna, liczba wierszy na stronę, zakres z Intl i wariant kompaktowy."
+sidebar:
+  order: 4
+---
+
+import { PaginationExample } from "../../../components/Examples.tsx";
+
+`Pagination` przełącza strony długich list i tabel. Pokazuje zakres („121–140 z 1 284”, liczby formatowane przez `Intl.NumberFormat`), numery stron z wielokropkami, przyciski poprzedniej i następnej strony oraz `Select` z liczbą wierszy. Wariant `compact` („Strona 7 z 65”) pasuje do szuflad i kart; `auto` przełącza się na niego poniżej breakpointu `sm`.
+
+<PaginationExample client:visible />
+
+```tsx
+<Pagination
+  total={1284}
+  page={page}
+  onPageChange={setPage}
+  pageSize={pageSize}
+  onPageSizeChange={setPageSize}
+  locale="pl-PL"
+/>
+```
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `page`, `defaultPage` (`1`), `onPageChange` | Bieżąca strona, od 1. |
+| `total` | Liczba wszystkich wierszy. |
+| `pageSize`, `defaultPageSize` (`20`), `onPageSizeChange` | Wierszy na stronę. Po zmianie zostaje strona z pierwszym widocznym wierszem. |
+| `pageSizeOptions` (`[10, 20, 50, 100]`) | Opcje listy; pusta tablica ukrywa listę. |
+| `siblings` (`1`) | Ile numerów pokazać po obu stronach bieżącej. |
+| `variant` (`"auto"`) | `"full"`, `"compact"` albo `"auto"`. |
+| `locale` | Locale do formatowania liczb. |
+| `labels` | Teksty do tłumaczenia: nazwa nawigacji, przyciski, zakres, liczba na stronę. |
+
+## Dostępność
+
+- Całość to `nav` z nazwą (`labels.nav`); przy kilku stronicowaniach na stronie nadaj każdemu inną.
+- Bieżąca strona ma `aria-current="page"`, a numery mają pełne nazwy („Strona 7”).

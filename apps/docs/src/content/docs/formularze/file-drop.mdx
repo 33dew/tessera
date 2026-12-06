@@ -1,0 +1,64 @@
+---
+title: FileDrop
+description: "Strefa upuszczania plików z listą postępu. Nie wysyła plików sama."
+sidebar:
+  order: 14
+---
+
+import { FileDropExample } from "../../../components/Examples.tsx";
+
+`FileDrop` przyjmuje pliki przez upuszczenie albo wybór z dysku, sprawdza typ, rozmiar i liczbę, a potem oddaje je w `onFilesAdded`. Wysyłanie i postęp należą do aplikacji: przekazujesz je do `FileDrop.Item` przez propsy.
+
+```tsx
+<FileDrop accept=".pdf,.png" maxSize={25_000_000} onFilesAdded={(ok, rejected) => upload(ok)} />
+<FileDrop.List title="Wysyłanie 2 plików">
+  <FileDrop.Item name="faktura.pdf" size={1_200_000} status="uploading" progress={64} />
+</FileDrop.List>
+```
+
+<FileDropExample client:visible />
+
+## Anatomia
+
+```tsx
+<FileDrop.Root>                      // div.ts-file-drop[data-dragging][data-disabled]
+  <FileDrop.Zone>                    // label ze schowanym input[type=file]
+    {({ dragging, count }) => …}
+  </FileDrop.Zone>
+  <FileDrop.List title summary>
+    <FileDrop.Item status progress onRemove onCancel onRetry />
+  </FileDrop.List>
+</FileDrop.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `accept` | `string` | — | Jak w natywnym inpucie (`.pdf,image/*`). |
+| `multiple` | `boolean` | `false` | Wiele plików naraz. |
+| `maxSize` | `number` | — | Maksymalny rozmiar w bajtach. |
+| `maxFiles` | `number` | — | Maksymalna liczba plików w jednym dodaniu. |
+| `onFilesAdded` | `(accepted: File[], rejected: FileRejection[]) => void` | — | Przyjęte i odrzucone pliki z kodami (`file-invalid-type`, `file-too-large`, `too-many-files`). |
+| `name` | `string` | — | Pliki trafiają do natywnego inputu, więc wysyła je zwykły `<form>`. |
+| `label`, `browseLabel`, `hint`, `draggingLabel` | `ReactNode` | — | Teksty strefy (kompozycja `FileDrop`). |
+| `FileDrop.Item` `status` | `"queued" \| "uploading" \| "done" \| "error"` | `"queued"` | Stan pliku. |
+| `FileDrop.Item` `progress` | `number` | — | Postęp 0–100, pasek z `role="progressbar"`. |
+| `FileDrop.Item` `onRemove`, `onCancel`, `onRetry` | `() => void` | — | Przyciski akcji (pojawiają się, gdy podasz funkcję). |
+| `FileDrop.Item` `labels`, `locale` |  |  | Teksty statusów i przycisków, format rozmiarów. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Fokus na strefie (na schowanym inpucie). |
+| Enter, Spacja | Otwiera systemowy wybór plików. |
+| Tab w liście | Przyciski usuń, anuluj, ponów. |
+
+## Dostępność
+
+- Strefa to `<label>` z prawdziwym `input[type=file]`, więc działa z klawiatury, czytnika i bez przeciągania.
+- Przyciski w liście mają nazwy z nazwą pliku, np. „Remove faktura.pdf”.
+- Postęp ma `role="progressbar"` z wartością, a błąd jest tekstem z ikoną.
+- Stan przeciągania (`data-dragging`) to tylko wskazówka wizualna.

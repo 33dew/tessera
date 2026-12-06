@@ -1,0 +1,71 @@
+---
+title: Tooltip
+description: "Krótka etykieta na najechanie i fokus, ze skrótem klawiszowym."
+sidebar:
+  order: 2
+---
+
+import { TooltipExample } from "../../../components/Examples.tsx";
+
+`Tooltip` pokazuje krótki tekst przy elemencie: nazwę ikony, skrót klawiszowy, pełną wersję uciętego tekstu albo powód, dla którego akcja jest niedostępna. Nie jest interaktywny i nigdy nie może być jedynym miejscem z ważną informacją.
+
+<TooltipExample client:visible />
+
+```tsx
+<Tooltip.Provider>
+  <Tooltip content="Duplikuj zamówienie" shortcut="⌘D">
+    <Button>Duplikuj</Button>
+  </Tooltip>
+</Tooltip.Provider>
+```
+
+`IconButton` ma wbudowaną podpowiedź: `tooltip` powtarza `aria-label`, `tooltip="…"` pokazuje własny tekst.
+
+## Anatomia
+
+```tsx
+<Tooltip.Provider>                  // wspólne opóźnienie dla sąsiednich podpowiedzi
+  <Tooltip.Root>
+    <Tooltip.Trigger asChild />     // aria-describedby → treść, gdy otwarta
+    <Tooltip.Content>               // div[role=tooltip].ts-tooltip w portalu
+      <Tooltip.Arrow />
+    </Tooltip.Content>
+  </Tooltip.Root>
+</Tooltip.Provider>
+```
+
+## Propsy
+
+### Tooltip
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `content` | `ReactNode` | — | Tekst podpowiedzi. |
+| `shortcut` | `ReactNode` | — | Skrót pokazany jak `Kbd`. |
+| `side`, `align`, `sideOffset` | jak w `Popover` | `"top"`, `"center"`, `6` | Położenie. |
+| `open`, `defaultOpen`, `onOpenChange` | — | — | Stan. |
+| `delayDuration` | `number` | z `Provider` (500) | Opóźnienie przy najechaniu. |
+| `describe` | `boolean` | `true` | Wiąże treść z wyzwalaczem przez `aria-describedby`. Wyłącz, gdy tekst powtarza nazwę. |
+| `disabled` | `boolean` | `false` | Nie pokazuje podpowiedzi. |
+| `children` | `ReactElement` | — | Wyzwalacz; dostaje propsy przez `asChild`. |
+
+### Tooltip.Provider
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `delayDuration` | `number` | `500` | Opóźnienie pierwszej podpowiedzi. |
+| `skipDelayDuration` | `number` | `300` | Czas, w którym kolejna podpowiedź otwiera się od razu. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Fokus z klawiatury otwiera podpowiedź od razu. |
+| Escape | Zamyka podpowiedź; fokus zostaje na wyzwalaczu. |
+
+## Dostępność
+
+- Treść ma `role="tooltip"` i opisuje wyzwalacz przez `aria-describedby`.
+- Podpowiedź nie przejmuje fokusu i znika po wciśnięciu wyzwalacza.
+- Na dotyku się nie otwiera, więc informacja musi być dostępna także inaczej.
+- Przy `aria-disabled` (zamiast `disabled`) przycisk zostaje w kolejności Tab, więc podpowiedź może wyjaśnić, dlaczego akcja jest niedostępna.

@@ -1,0 +1,50 @@
+---
+title: RadioGroup
+description: "Grupa przycisków opcji w pionie albo w poziomie."
+sidebar:
+  order: 9
+---
+
+import { RadioGroupExample } from "../../../components/Examples.tsx";
+
+`RadioGroup` to natywne `<input type="radio">` z jedną nazwą, więc nawigacja strzałkami i jeden przystanek tabulacji działają jak w APG.
+
+<RadioGroupExample client:visible />
+
+## Anatomia
+
+```tsx
+<RadioGroup label="…">               // div[role=radiogroup][aria-orientation]
+  <RadioGroup.Item value="…">        // div.ts-radio.ts-choice[data-state]
+    <RadioGroup.Label />
+    <RadioGroup.Description />
+  </RadioGroup.Item>
+</RadioGroup>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string \| null` | `null` | Wybrana wartość. |
+| `onValueChange` | `(value: string) => void` | — | Nowy wybór. |
+| `name` | `string` | generowana | Nazwa w formularzu. |
+| `label`, `description`, `error` | `ReactNode` | — | Nazwa grupy, opis i błąd. |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Układ; ustawia `aria-orientation`. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stan kontrolki. Wewnątrz `Field` dziedziczony z pola. |
+| `RadioGroup.Item` `value`, `label`, `description`, `disabled` |  |  | Opcja. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Wchodzi do grupy na wybraną opcję (albo pierwszą), kolejny Tab wychodzi z grupy. |
+| ↓ / → | Następna opcja i wybór. |
+| ↑ / ← | Poprzednia opcja i wybór. |
+| Spacja | Wybiera opcję z fokusem. |
+
+## Dostępność
+
+- Natywne radio z jedną nazwą realizuje wzorzec APG Radio Group bez własnego roving tabindex.
+- Tylko do odczytu: opcje są w kolejności tabulacji i czytane jako `aria-readonly`, ale strzałki i kliknięcia nie zmieniają wyboru.
+- Wyłączone opcje są pomijane przy nawigacji.
