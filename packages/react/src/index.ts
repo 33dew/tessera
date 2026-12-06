@@ -1,5 +1,33 @@
-export type { PortalProps, SlotProps, VisuallyHiddenProps } from "@tessera/core";
-export { Portal, Slot, VisuallyHidden } from "@tessera/core";
+export type {
+  CalendarDate,
+  DateRange,
+  DateTimeValue,
+  DayOfWeek,
+  PortalProps,
+  SlotProps,
+  TimeValue,
+  VisuallyHiddenProps,
+} from "@tessera/core";
+export {
+  addDays,
+  addMonths,
+  addYears,
+  fromDate,
+  fromDateTime,
+  getDayOfWeek,
+  isSameDay,
+  Portal,
+  parseISODate,
+  parseISODateTime,
+  parseISOTime,
+  Slot,
+  toDate,
+  today,
+  toISODate,
+  toISODateTime,
+  toISOTime,
+  VisuallyHidden,
+} from "@tessera/core";
 export type {
   AccordionContentProps,
   AccordionHeaderProps,
@@ -42,6 +70,20 @@ export type {
 } from "./button.tsx";
 export { Button, ButtonGroup, IconButton } from "./button.tsx";
 export type {
+  CalendarGridProps,
+  CalendarHeaderProps,
+  CalendarHeadingProps,
+  CalendarLabels,
+  CalendarNavButtonProps,
+  CalendarProps,
+  CalendarRootProps,
+  CalendarTodayButtonProps,
+  CalendarView,
+  RangeCalendarProps,
+  RangeCalendarRootProps,
+} from "./calendar.tsx";
+export { Calendar, RangeCalendar, resolveCalendarLabels } from "./calendar.tsx";
+export type {
   CheckboxControlProps,
   CheckboxGroupProps,
   CheckboxGroupSelectAllProps,
@@ -81,6 +123,33 @@ export type {
 } from "./combobox.tsx";
 export { Combobox } from "./combobox.tsx";
 export type {
+  DateFieldInputProps,
+  DateFieldLabels,
+  DateFieldProps,
+  DateFieldRootProps,
+  DateValidationDetails,
+  DateValidationError,
+  HourCycleProp,
+  TimeFieldProps,
+  TimeFieldRootProps,
+  ValidationMessage,
+} from "./date-field.tsx";
+export { DateField, defaultValidationMessage, TimeField } from "./date-field.tsx";
+export type {
+  DatePickerLabels,
+  DatePickerProps,
+  DateTimePickerLabels,
+  DateTimePickerProps,
+  PickerCalendarProps,
+} from "./date-picker.tsx";
+export { DatePicker, DateTimePicker } from "./date-picker.tsx";
+export type {
+  DateRangePickerLabels,
+  DateRangePickerProps,
+  DateRangePreset,
+} from "./date-range-picker.tsx";
+export { DateRangePicker, defaultDateRangePresets } from "./date-range-picker.tsx";
+export type {
   DrawerCloseProps,
   DrawerContentProps,
   DrawerDescriptionProps,
@@ -103,7 +172,7 @@ export type {
   FieldTextProps,
   FormControlProps,
 } from "./field.tsx";
-export { Field, useField, useFieldControl } from "./field.tsx";
+export { Field, useField, useFieldControl, useFieldError } from "./field.tsx";
 export type {
   FileDropItemLabels,
   FileDropItemProps,

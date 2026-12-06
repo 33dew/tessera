@@ -13,6 +13,7 @@ export {
   useCollectionStore,
 } from "./collection.tsx";
 export { composeRefs, useComposedRefs } from "./compose-refs.ts";
+export * from "./date/index.ts";
 export type { DismissableLayerProps, OutsideEvent } from "./dismissable-layer.tsx";
 export { DismissableLayer } from "./dismissable-layer.tsx";
 export type { FocusScopeProps } from "./focus-scope.tsx";
@@ -24,7 +25,7 @@ export { getPageItems } from "./pagination.ts";
 export type { PortalProps } from "./portal.tsx";
 export { Portal } from "./portal.tsx";
 export type { PresenceProps, UsePresenceResult } from "./presence.tsx";
-export { Presence, usePresence } from "./presence.tsx";
+export { Presence, useIsPresent, usePresence } from "./presence.tsx";
 export type {
   Direction,
   Orientation,

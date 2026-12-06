@@ -31,6 +31,8 @@ interface FieldContextValue {
   maxLength: number | undefined;
   length: number;
   setLength: (length: number) => void;
+  controlError: string | null;
+  setControlError: (source: string, error: string | null) => void;
 }
 
 const FieldContext = createContext<FieldContextValue | null>(null);
@@ -94,6 +96,28 @@ export function useFieldControl(
   };
 }
 
+const isPresent = (node: ReactNode) =>
+  node !== undefined && node !== null && node !== false && node !== "";
+
+/**
+ * Reports an error found by the control itself, such as a date that does not exist, to the
+ * surrounding `Field`: the field turns invalid and shows the message unless it has its own
+ * `error`. Pass `null` when the value is fine.
+ */
+export function useFieldError(error: string | null): void {
+  const field = useField();
+  const source = useId(undefined, "ts-field-error-source");
+  const setControlError = field?.setControlError;
+  useIsomorphicLayoutEffect(() => {
+    if (!setControlError) return;
+    setControlError(source, error);
+  }, [setControlError, source, error]);
+  useIsomorphicLayoutEffect(() => {
+    if (!setControlError) return;
+    return () => setControlError(source, null);
+  }, [setControlError, source]);
+}
+
 /** Reports the length of a text control's value to the field counter. */
 export function useFieldLength(length: number): void {
   const field = useField();
@@ -139,6 +163,20 @@ function FieldRoot({
     counter: false,
   });
   const [length, setLength] = useState(0);
+  const [controlErrors, setControlErrors] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const setControlError = useCallback(
+    (source: string, error: string | null) =>
+      setControlErrors((current) => {
+        if (!error && !current.has(source)) return current;
+        if (current.get(source) === error) return current;
+        const next = new Map(current);
+        if (error) next.set(source, error);
+        else next.delete(source);
+        return next;
+      }),
+    [],
+  );
+  const controlError = controlErrors.values().next().value ?? null;
   const setPart = useCallback(
     (part: FieldPart, present: boolean) =>
       setParts((current) =>
@@ -147,7 +185,7 @@ function FieldRoot({
     [],
   );
   const over = maxLength !== undefined && length > maxLength;
-  const isInvalid = invalid || over;
+  const isInvalid = invalid || over || isPresent(controlError);
   const context = useMemo<FieldContextValue>(
     () => ({
       controlId: id,
@@ -164,8 +202,22 @@ function FieldRoot({
       maxLength,
       length,
       setLength,
+      controlError,
+      setControlError,
     }),
-    [id, parts, setPart, isInvalid, required, disabled, readOnly, maxLength, length],
+    [
+      id,
+      parts,
+      setPart,
+      isInvalid,
+      required,
+      disabled,
+      readOnly,
+      maxLength,
+      length,
+      controlError,
+      setControlError,
+    ],
   );
   return (
     <FieldContext.Provider value={context}>
@@ -188,14 +240,31 @@ export interface FieldLabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 }
 
 /** The visible label, linked to the control. Required fields get an asterisk hidden from screen readers, which announce `required` instead. */
-function FieldLabel({ hint, className, children, ...props }: FieldLabelProps): ReactElement {
+const focusableInside =
+  'input:not([type="hidden"]), select, textarea, button, [tabindex]:not([tabindex="-1"])';
+
+function FieldLabel({
+  hint,
+  className,
+  children,
+  onClick,
+  ...props
+}: FieldLabelProps): ReactElement {
   const field = useField();
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: labels are not focusable; the click only forwards focus to a grouped control the way a native label does for inputs
     <label
       id={field?.labelId}
       htmlFor={field?.controlId}
       className={cx("ts-field-label", className)}
       data-disabled={flag(field?.disabled)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented || field === null) return;
+        const control = event.currentTarget.ownerDocument.getElementById(field.controlId);
+        if (control === null || "labels" in control) return;
+        control.querySelector<HTMLElement>(focusableInside)?.focus();
+      }}
       {...props}
     >
       {children}
@@ -226,14 +295,16 @@ function FieldDescription({ className, ...props }: FieldTextProps): ReactElement
   );
 }
 
-/** Error message with an icon. Rendered only while the field is invalid. */
+/**
+ * Error message with an icon. Rendered only while the field is invalid. Without children it shows
+ * the error reported by the control, such as “February 2027 has 28 days.” from a date field.
+ */
 function FieldError({ children, ...props }: FieldTextProps): ReactElement | null {
   const field = useField();
   if (field && !field.invalid) return null;
-  if (children === undefined || children === null || children === false || children === "") {
-    return null;
-  }
-  return <FieldErrorMessage {...props}>{children}</FieldErrorMessage>;
+  const content = isPresent(children) ? children : field?.controlError;
+  if (!isPresent(content)) return null;
+  return <FieldErrorMessage {...props}>{content}</FieldErrorMessage>;
 }
 
 function FieldErrorMessage({ className, children, ...props }: FieldTextProps): ReactElement {
@@ -325,7 +396,7 @@ function FieldComposed({
   children,
   ...props
 }: FieldProps): ReactElement {
-  const hasError = error !== undefined && error !== null && error !== false && error !== "";
+  const hasError = isPresent(error);
   const showCounter = counter ?? maxLength !== undefined;
   return (
     <FieldRoot invalid={invalid ?? hasError} maxLength={maxLength} {...props}>
@@ -334,13 +405,26 @@ function FieldComposed({
       ) : null}
       {description !== undefined ? <FieldDescription>{description}</FieldDescription> : null}
       {children}
-      {hasError || showCounter ? (
-        <div className="ts-field-footer">
-          {hasError ? <FieldError>{error}</FieldError> : null}
-          {showCounter ? <FieldCounter /> : null}
-        </div>
-      ) : null}
+      <FieldFooter error={hasError ? error : undefined} showCounter={showCounter} />
     </FieldRoot>
+  );
+}
+
+function FieldFooter({
+  error,
+  showCounter,
+}: {
+  error: ReactNode;
+  showCounter: boolean;
+}): ReactElement | null {
+  const field = useField();
+  const hasError = isPresent(error) || (Boolean(field?.invalid) && isPresent(field?.controlError));
+  if (!hasError && !showCounter) return null;
+  return (
+    <div className="ts-field-footer">
+      {hasError ? <FieldError>{error}</FieldError> : null}
+      {showCounter ? <FieldCounter /> : null}
+    </div>
   );
 }
 

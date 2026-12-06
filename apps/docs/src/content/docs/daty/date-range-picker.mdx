@@ -1,0 +1,55 @@
+---
+title: DateRangePicker
+description: "Zakres dat: dwa pola, dwa miesiące, gotowe zakresy i podgląd."
+sidebar:
+  order: 4
+---
+
+import { DateRangePickerExample } from "../../../components/DateExamples.tsx";
+
+`DateRangePicker` ma dwa pola z segmentami (początek i koniec), a w popoverze kolumnę gotowych zakresów, dwa miesiące (jeden poniżej `--ts-bp-md`) i stopkę z podsumowaniem. Pierwsze kliknięcie ustawia początek, najechanie pokazuje podgląd, drugie ustawia koniec; „Zastosuj” zatwierdza, „Anuluj” i Escape przywracają poprzedni zakres.
+
+<DateRangePickerExample client:visible />
+
+```tsx
+import { DateRangePicker, defaultDateRangePresets } from "@tessera/react";
+
+<Field label="Okres raportu">
+  <DateRangePicker name="period" maxDays={366} presets={defaultDateRangePresets} />
+</Field>
+```
+
+Formularz dostaje `period[start]` i `period[end]` w formacie `YYYY-MM-DD`.
+
+## Gotowe zakresy
+
+`defaultDateRangePresets` to: dziś, ostatnie 7 dni, ostatnie 30 dni, ten miesiąc i ostatni kwartał. Własny zakres to `{ id, label, range(today) }`; `presets={false}` ukrywa kolumnę. „Niestandardowy” zaznacza się sam, gdy wybrany zakres nie pasuje do żadnego.
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | `DateRange \| null` | `null` | Zakres `{ start, end }`. |
+| `open`, `defaultOpen`, `onOpenChange` | `boolean` | `false` | Stan popovera. |
+| `min`, `max`, `isDateUnavailable` | | — | Granice i dni niedostępne. |
+| `minDays`, `maxDays` | `number` | — | Długość zakresu w dniach z oboma końcami. |
+| `presets` | `DateRangePreset[] \| false` | `defaultDateRangePresets` | Kolumna gotowych zakresów. |
+| `months` | `number` | `2`, na wąskim ekranie `1` | Liczba miesięcy. |
+| `closeOnSelect` | `boolean` | `false` | Zatwierdza od razu po wyborze końca (bez „Zastosuj”). |
+| `name`, `form` | `string` | — | Dwa ukryte inputy. |
+| `validationMessage`, `labels` | | angielskie | Komunikaty i teksty. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stany; wewnątrz `Field` dziedziczone z pola. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ↑ / ↓, Home / End w kolumnie zakresów | Podświetlenie zakresu; Enter go wybiera. |
+| Klawisze kalendarza | Jak w [Calendar](/daty/calendar/); Enter ustawia początek, potem koniec. |
+| Escape | Zamyka i przywraca poprzedni zakres. |
+
+## Dostępność
+
+- Oba pola są w grupie nazwanej etykietą `Field`; każde ma własną nazwę („Data początkowa”, „Data końcowa”).
+- Kolumna zakresów to `listbox` z `aria-activedescendant`, z jednym przystankiem Tab.
+- Błędy (koniec przed początkiem, za krótki lub za długi zakres) trafiają do `Field`.

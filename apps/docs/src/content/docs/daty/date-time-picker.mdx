@@ -1,0 +1,51 @@
+---
+title: DateTimePicker
+description: "Data i godzina w jednym polu, z kalendarzem i listą godzin."
+sidebar:
+  order: 5
+---
+
+import { DateTimePickerExample } from "../../../components/DateExamples.tsx";
+
+`DateTimePicker` przechowuje lokalną datę i godzinę (`{ year, month, day, hour, minute }`) bez strefy czasowej. Pole ma segmenty daty i godziny, a popover kalendarz, listę godzin co `timeStep` minut oraz stopkę ze strefą środowiska. „Zastosuj” zatwierdza wybór.
+
+<DateTimePickerExample client:visible />
+
+```tsx
+<Field label="Odbiór">
+  <DateTimePicker
+    name="pickup-at"
+    hourCycle={24}
+    timeStep={30}
+    isTimeUnavailable={(time) => time.hour >= 17 && time.minute > 0}
+  />
+</Field>
+```
+
+Formularz dostaje `YYYY-MM-DDTHH:mm`. Gdy potrzebujesz chwili w czasie, zamień wartość na `Date` przez `toDate(date, time)` w strefie użytkownika.
+
+## Propsy
+
+Propsy `DatePicker` oraz:
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | `DateTimeValue \| null` | `null` | Lokalna data i godzina. |
+| `hourCycle` | `12 \| 24` | z locale | Zegar. |
+| `granularity` | `"minute" \| "second"` | `"minute"` | Segment sekund w polu. |
+| `timeStep` | `number` | `30` | Odstęp godzin na liście. |
+| `isTimeUnavailable` | `(time, date) => boolean` | — | Godziny niedostępne danego dnia. |
+| `footer` | `ReactNode` | strefa czasowa | Treść stopki popovera. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Kalendarz, lista godzin, „Anuluj”, „Zastosuj”. |
+| ↑ / ↓ na liście godzin | Poprzednia / następna godzina; Enter wybiera. |
+| Escape | Zamyka bez zmian. |
+
+## Dostępność
+
+- Lista godzin to `listbox` nazwany „Godzina”, wybrana godzina ma `aria-selected`.
+- Godziny niedostępne są pomijane przez klawiaturę i przekreślone.

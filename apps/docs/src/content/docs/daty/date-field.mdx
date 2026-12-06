@@ -1,0 +1,71 @@
+---
+title: DateField i TimeField
+description: "Pola daty i godziny z segmentami (spinbutton) w kolejności i z separatorami locale."
+sidebar:
+  order: 2
+---
+
+import { DateFieldExample } from "../../../components/DateExamples.tsx";
+
+`DateField` i `TimeField` dzielą wartość na segmenty: dzień, miesiąc, rok albo godzinę, minutę, sekundę i porę dnia. Kolejność, separatory i cyfry pochodzą z `Intl` (`DD.MM.RRRR` dla `pl-PL`, `MM/DD/YYYY` dla `en-US`, 12 godzin z AM/PM dla `en-US`). Wartość trafia do formularza jako ISO 8601 (`YYYY-MM-DD`, `HH:mm` albo `HH:mm:ss`).
+
+<DateFieldExample client:visible />
+
+```tsx
+<Field label="Data urodzenia">
+  <DateField locale="pl-PL" name="born" max={today()} />
+</Field>
+
+<Field label="Godzina odbioru">
+  <TimeField name="pickup" hourCycle={24} minuteStep={15} min={{ hour: 7, minute: 0 }} />
+</Field>
+```
+
+## Anatomia
+
+```tsx
+<DateField.Root>     // stan, walidacja, ukryty input
+  <DateField.Input>  // div[role=group] z segmentami span[role=spinbutton]
+    {/* treść po segmentach, np. przycisk */}
+  </DateField.Input>
+</DateField.Root>
+```
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | `CalendarDate \| null` / `TimeValue \| null` | `null` | Wartość. Zmienia się dopiero, gdy wszystkie segmenty są wypełnione i data istnieje. |
+| `min`, `max` | jak wartość | — | Wartość spoza zakresu zostaje, ale pole jest nieprawidłowe. |
+| `isDateUnavailable` | `(date) => boolean` | — | `DateField`: dni, których nie można wybrać. |
+| `placeholderValue` | `CalendarDate` | dziś | `DateField`: od czego startują strzałki w pustym segmencie. |
+| `hourCycle` | `12 \| 24` | z locale | `TimeField`: zegar 12- albo 24-godzinny. |
+| `granularity` | `"minute" \| "second"` | `"minute"` | `TimeField`: segment sekund. |
+| `minuteStep` | `number` | `1` | `TimeField`: krok strzałek dla minut. |
+| `locale` | `string` | locale środowiska | Kolejność, separatory, cyfry i nazwy segmentów. |
+| `name`, `form` | `string` | — | Ukryty input z wartością ISO. |
+| `validationMessage` | `(error, details) => string` | angielskie | Komunikat dla `badInput`, `incomplete`, `rangeUnderflow`, `rangeOverflow` i `unavailable`. |
+| `onValidationChange` | `(error) => void` | — | Zmiana błędu walidacji. |
+| `disabled`, `readOnly`, `invalid`, `required` | `boolean` | `false` | Stany; wewnątrz `Field` dziedziczone z pola. |
+
+Błąd walidacji trafia do `Field` (np. „luty 2027 ma 28 dni”) i do natywnej walidacji formularza przez `setCustomValidity`. Grupa ma `data-invalid`, `data-readonly` i `data-disabled`, segment `data-type` i `data-placeholder`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Cyfry | Wpisują wartość segmentu; gdy kolejna cyfra nie zmieści się w zakresie, fokus przechodzi dalej. |
+| Separator (`.`, `/`, `:`) | Następny segment. |
+| ↑ / ↓ | Zwiększa / zmniejsza segment z zawijaniem. |
+| PageUp / PageDown | Większy krok (rok o 10, miesiąc o 3, dzień o 7, godzina o 6). |
+| Home / End | Minimum / maksimum segmentu. |
+| ← / → | Poprzedni / następny segment (odwrotnie przy RTL). |
+| Backspace, Delete | Czyści segment. |
+| A / P | Ustawia porę dnia w zegarze 12-godzinnym. |
+
+## Dostępność
+
+- Każdy segment to `spinbutton` z `aria-valuenow`, `aria-valuemin`, `aria-valuemax` i czytelnym `aria-valuetext`.
+- Nazwa segmentu łączy etykietę pola z nazwą części z `Intl.DisplayNames` („Data urodzenia dzień”).
+- Pusty segment jest czytany jako „pusty” (`labels.empty`), a nie jako myślniki.
+- Na urządzeniach dotykowych segmenty otwierają klawiaturę numeryczną (`inputMode="numeric"`).

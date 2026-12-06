@@ -1,0 +1,51 @@
+---
+title: DatePicker
+description: "Pole daty z segmentami i kalendarzem w popoverze."
+sidebar:
+  order: 3
+---
+
+import { DatePickerExample } from "../../../components/DateExamples.tsx";
+
+`DatePicker` łączy `DateField` z `Calendar` w popoverze. Datę można wpisać albo wybrać; wpisywanie od razu przesuwa kalendarz. Popover przenosi fokus na wybrany dzień (albo dziś), wybór zamyka go i oddaje fokus przyciskowi.
+
+<DatePickerExample client:visible />
+
+```tsx
+<Field label="Data dostawy" description="Bez dostaw w niedziele">
+  <DatePicker
+    locale="pl-PL"
+    name="delivery"
+    min={today()}
+    isDateUnavailable={(date) => getDayOfWeek(date) === 0}
+    showTodayButton
+  />
+</Field>
+```
+
+## Propsy
+
+Wszystkie propsy `DateField.Root` (wartość, `min`, `max`, `isDateUnavailable`, `name`, `validationMessage`, stany) oraz:
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `open`, `defaultOpen`, `onOpenChange` | `boolean` | `false` | Stan popovera. |
+| `firstDayOfWeek`, `showWeekNumbers`, `timeZone` | | | Przekazywane do kalendarza. |
+| `showTodayButton` | `boolean` | `false` | Przycisk „Dzisiaj” pod kalendarzem. |
+| `calendarFooter` | `ReactNode` | — | Tekst w stopce kalendarza. |
+| `labels` | `Partial<DatePickerLabels>` | angielskie | Teksty kalendarza, segmentów i przycisku. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Segmenty, potem przycisk kalendarza. |
+| Enter, Spacja na przycisku | Otwiera kalendarz na wybranym dniu. |
+| Klawisze kalendarza | Jak w [Calendar](/daty/calendar/). |
+| Escape | Zamyka kalendarz bez zmiany wartości. |
+
+## Dostępność
+
+- Przycisk ma `aria-haspopup="dialog"`, `aria-expanded` i nazwę „Otwórz kalendarz” / „Zamknij kalendarz”.
+- Popover to niemodalny `dialog` z nazwą „Wybierz datę”; po wyborze albo Escape fokus wraca na przycisk.
+- Błąd wpisanej daty jest w `Field` i w natywnej walidacji formularza.

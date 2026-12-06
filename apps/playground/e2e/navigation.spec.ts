@@ -295,7 +295,6 @@ test("Modal makes the page inert and the role field is a Select", async ({ page 
   await page.getByRole("option", { name: /Admin/ }).click();
   await expect(role).toHaveText(/Admin/);
   await expect(dialog).toBeVisible();
-  await settle(page);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page.locator("#root")).not.toHaveAttribute("inert");

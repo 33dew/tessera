@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useComposedRefs } from "./compose-refs.ts";
+import { useIsPresent } from "./presence.tsx";
 import { Slot } from "./slot.tsx";
 import { useCallbackRef } from "./use-callback-ref.ts";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
@@ -76,7 +77,11 @@ const FOCUS_OUTSIDE = "tessera.dismissableLayer.focusOutside";
 export interface DismissableLayerProps extends HTMLAttributes<HTMLDivElement> {
   /** Block pointer interaction with everything below this layer, as modal content does. */
   disableOutsidePointerEvents?: boolean;
-  /** Called on Escape while this is the top layer. `preventDefault()` keeps it open. */
+  /**
+   * Called on Escape while this is the top layer and nothing has handled the key yet (an Escape
+   * whose default was prevented, for example by a field clearing its value, is ignored).
+   * `preventDefault()` keeps it open.
+   */
   onEscapeKeyDown?: (event: KeyboardEvent) => void;
   /** Called on pointer down outside this layer and the layers above it. */
   onPointerDownOutside?: (event: OutsideEvent<PointerEvent>) => void;
@@ -108,7 +113,8 @@ function dispatchOutside<E extends Event>(
 /**
  * A layer that can be dismissed with Escape, a pointer down outside or focus moving outside.
  * Layers stack: Escape closes only the top one, and interacting inside a nested layer (even one
- * rendered in a portal) does not dismiss the layers below it.
+ * rendered in a portal) does not dismiss the layers below it. Inside a `Presence` that is running
+ * its exit animation the layer leaves the stack right away, so Escape reaches the layer below.
  */
 export function DismissableLayer({
   disableOutsidePointerEvents = false,
@@ -125,6 +131,7 @@ export function DismissableLayer({
   const [node, setNode] = useState<HTMLElement | null>(null);
   const composedRef = useComposedRefs<HTMLDivElement>(ref, setNode);
   const layerRef = useRef<Layer | null>(null);
+  const present = useIsPresent();
   useSyncExternalStore(subscribe, getVersion, getVersion);
   const handleEscape = useCallbackRef(onEscapeKeyDown);
   const handlePointerDownOutside = useCallbackRef(onPointerDownOutside);
@@ -133,7 +140,7 @@ export function DismissableLayer({
   const handleDismiss = useCallbackRef(onDismiss);
 
   useIsomorphicLayoutEffect(() => {
-    if (node === null) return;
+    if (node === null || !present) return;
     const layer: Layer = { node, disableOutsidePointerEvents };
     layerRef.current = layer;
     addLayer(layer);
@@ -141,7 +148,7 @@ export function DismissableLayer({
       removeLayer(layer);
       layerRef.current = null;
     };
-  }, [node, disableOutsidePointerEvents]);
+  }, [node, disableOutsidePointerEvents, present]);
 
   useIsomorphicLayoutEffect(() => {
     if (node === null) return;
@@ -150,7 +157,8 @@ export function DismissableLayer({
     let resetTimer: ReturnType<typeof setTimeout> | undefined;
     const onKeyDown = (event: KeyboardEvent) => {
       const layer = layerRef.current;
-      if (event.key !== "Escape" || layer === null || layers.at(-1) !== layer) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (layer === null || layers.at(-1) !== layer) return;
       handleEscape(event);
       if (event.defaultPrevented) return;
       event.preventDefault();

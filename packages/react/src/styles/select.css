@@ -446,9 +446,12 @@
 
   .ts-listbox-error {
     display: flex;
+    margin: var(--ts-space-1);
+    border-radius: var(--ts-radius-sm);
+    cursor: pointer;
     align-items: center;
     gap: var(--ts-space-2);
-    padding: var(--ts-space-2) var(--ts-space-3);
+    padding: var(--ts-space-1-5) var(--ts-space-2);
     color: var(--ts-danger-text);
     font-size: var(--ts-text-xs);
     line-height: var(--ts-text-xs-line-height);
@@ -460,7 +463,16 @@
     block-size: var(--ts-icon-sm);
   }
 
+  .ts-listbox-error[data-highlighted] {
+    background: var(--ts-fill);
+  }
+
+  .ts-listbox-error[data-highlighted] .ts-listbox-retry {
+    border-color: var(--ts-accent);
+  }
+
   .ts-listbox-retry {
+    flex: none;
     margin-inline-start: auto;
     padding: var(--ts-space-0-5) var(--ts-space-2);
     border: 1px solid var(--ts-border-strong);

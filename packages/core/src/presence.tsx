@@ -1,10 +1,12 @@
 import {
   cloneElement,
+  createContext,
   isValidElement,
   type ReactElement,
   type Ref,
   type RefCallback,
   useCallback,
+  useContext,
   useRef,
   useState,
 } from "react";
@@ -13,6 +15,17 @@ import { useComposedRefs } from "./compose-refs.ts";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
 
 type PresenceState = "mounted" | "exiting" | "unmounted";
+
+const PresenceContext = createContext(true);
+
+/**
+ * Whether the nearest `Presence` is present. `false` while its content runs the exit animation,
+ * so parts inside can stop acting as open (a closing layer stops taking Escape). `true` outside
+ * of any `Presence`.
+ */
+export function useIsPresent(): boolean {
+  return useContext(PresenceContext);
+}
 
 function animationName(node: HTMLElement | null): string {
   if (node === null) return "none";
@@ -105,5 +118,9 @@ export function Presence({
   const ref = useComposedRefs(presence.ref, childRef);
   if (!presence.isPresent && !forceMount && typeof children !== "function") return null;
   if (!isValidElement(child)) return null;
-  return cloneElement(child as ReactElement<{ ref?: Ref<HTMLElement> }>, { ref });
+  return (
+    <PresenceContext.Provider value={present}>
+      {cloneElement(child as ReactElement<{ ref?: Ref<HTMLElement> }>, { ref })}
+    </PresenceContext.Provider>
+  );
 }

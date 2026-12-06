@@ -19,6 +19,11 @@ const paths = {
   refresh: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",
   pipette: "M14 6l4 4M17.5 3.5a2.1 2.1 0 0 1 3 3L9 18l-4 1 1-4Z",
   chevronDown: "m6 9 6 6 6-6",
+  calendar:
+    "M7 3v4M17 3v4M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z",
+  clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2",
+  globe:
+    "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20",
   chevronRight: "m9 18 6-6-6-6",
   chevronLeft: "m15 18-6-6 6-6",
   chevronUp: "m18 15-6-6-6 6",

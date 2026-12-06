@@ -26,6 +26,7 @@ export default defineConfig({
         { label: "Formularze", items: [{ autogenerate: { directory: "formularze" } }] },
         { label: "Nakładki", items: [{ autogenerate: { directory: "nakladki" } }] },
         { label: "Nawigacja", items: [{ autogenerate: { directory: "nawigacja" } }] },
+        { label: "Daty", items: [{ autogenerate: { directory: "daty" } }] },
       ],
     }),
     react(),

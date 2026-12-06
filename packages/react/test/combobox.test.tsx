@@ -192,9 +192,30 @@ describe("Combobox", () => {
       .mockResolvedValue([{ value: "a", label: "Alpha" }]);
     render(<Customer options={undefined} loadOptions={loadOptions} debounce={0} />);
     await user.click(screen.getByRole("combobox"));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn’t load options.");
-    await user.click(screen.getByRole("button", { name: "Retry" }));
+    const retry = await screen.findByRole("option", { name: "Retry" });
+    expect(retry).toHaveAccessibleDescription("Couldn’t load options.");
+    expect(screen.getByRole("status")).toHaveTextContent("Couldn’t load options.");
+    await user.click(retry);
     expect(await screen.findByRole("option", { name: "Alpha" })).toBeInTheDocument();
+  });
+
+  it("reaches and runs Retry from the keyboard after a failed load", async () => {
+    const user = userEvent.setup();
+    const loadOptions = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue([{ value: "a", label: "Alpha" }]);
+    render(<Customer options={undefined} loadOptions={loadOptions} debounce={0} />);
+    const input = screen.getByRole("combobox");
+    await user.click(input);
+    const retry = await screen.findByRole("option", { name: "Retry" });
+    await user.keyboard("{ArrowDown}");
+    expect(input).toHaveAttribute("aria-activedescendant", retry.id);
+    expect(retry).toHaveAttribute("data-highlighted");
+    await user.keyboard("{Enter}");
+    expect(await screen.findByRole("option", { name: "Alpha" })).toBeInTheDocument();
+    expect(loadOptions).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("option", { name: "Retry" })).not.toBeInTheDocument();
   });
 
   it("virtualises long lists and keeps the true position", async () => {

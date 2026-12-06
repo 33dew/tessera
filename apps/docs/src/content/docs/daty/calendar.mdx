@@ -1,0 +1,97 @@
+---
+title: Calendar
+description: "Kalendarz według wzorca APG Date Picker Grid: widok dni, miesięcy i lat, zakresy, numery tygodni i locale z Intl."
+sidebar:
+  order: 1
+---
+
+import { CalendarExample, RangeCalendarExample } from "../../../components/DateExamples.tsx";
+
+`Calendar` wybiera jeden dzień, `RangeCalendar` zakres. Nazwy miesięcy i dni tygodnia, cyfry i kierunek pisma pochodzą z `Intl` dla podanego `locale`; tydzień zaczyna się domyślnie w poniedziałek. Daty to zwykłe obiekty `{ year, month, day }` bez strefy czasowej, więc zmiana czasu (DST) nie przesuwa dni.
+
+<CalendarExample client:visible />
+
+```tsx
+import { Calendar, getDayOfWeek } from "@tessera/react";
+
+<Calendar
+  locale="pl-PL"
+  defaultValue={{ year: 2026, month: 12, day: 18 }}
+  min={{ year: 2026, month: 12, day: 7 }}
+  isDateUnavailable={(date) => getDayOfWeek(date) === 0}
+  showWeekNumbers
+  showTodayButton
+/>
+```
+
+## Zakres
+
+Pierwszy wybór ustawia początek, najechanie albo ruch fokusu pokazuje podgląd, drugi wybór ustawia koniec. `minDays` i `maxDays` liczą dni razem z oboma końcami; dni poza limitem są wyłączone, dopóki początek jest wybrany.
+
+<RangeCalendarExample client:visible />
+
+```tsx
+<RangeCalendar months={2} maxDays={31} value={range} onValueChange={setRange} />
+```
+
+## Anatomia
+
+```tsx
+<Calendar.Root>                 // stan, ukryty input z YYYY-MM-DD, status dla czytnika
+  <Calendar.Header>
+    <Calendar.PrevButton />     // poprzedni miesiąc / rok / 12 lat zależnie od widoku
+    <Calendar.Heading />        // przycisk przełączający widok miesięcy i lat
+    <Calendar.NextButton />
+  </Calendar.Header>
+  <Calendar.Grid />             // table[role=grid], td[role=gridcell] z przyciskiem dnia
+  <Calendar.TodayButton />
+</Calendar.Root>
+```
+
+`RangeCalendar` ma te same części i własny `RangeCalendar.Root`. `Calendar.Grid` i `Calendar.Heading` przyjmują `offset`, gdy pokazujesz kilka miesięcy obok siebie.
+
+## Propsy
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `value`, `defaultValue`, `onValueChange` | `CalendarDate \| null` (`DateRange` w zakresie) | `null` | Wybrany dzień albo zakres. |
+| `onSelect` | `(date) => void` | — | Tylko `Calendar`: każdy wybór, także dnia, który już jest wybrany. |
+| `locale` | `string` | locale środowiska | Nazwy, cyfry i kierunek. |
+| `firstDayOfWeek` | `0`–`6` | `1` (poniedziałek) | Jak w `Date#getDay`. |
+| `min`, `max` | `CalendarDate` | — | Granice wyboru. Dni poza nimi są przekreślone i nie dostają fokusu. |
+| `isDateUnavailable` | `(date) => boolean` | — | Dni niedostępne (weekendy, święta); strzałki je pomijają. |
+| `showWeekNumbers` | `boolean` | `false` | Numery tygodni ISO. |
+| `showOutsideDays`, `fixedWeeks` | `boolean` | `true`, `false` | Dni sąsiednich miesięcy i stałe sześć tygodni. |
+| `months` | `number` | `1` | Liczba miesięcy obok siebie. |
+| `view`, `defaultView`, `onViewChange` | `"day" \| "month" \| "year"` | `"day"` | Widok. |
+| `focusedDate`, `defaultFocusedDate`, `onFocusedDateChange` | `CalendarDate` | wybór albo dziś | Dzień z fokusem; decyduje o widocznym miesiącu. |
+| `timeZone` | `string` | strefa środowiska | Strefa, w której liczone jest „dziś”. |
+| `minDays`, `maxDays`, `onAnchorChange` | | — | Tylko `RangeCalendar`. |
+| `name` | `string` | — | Ukryty input; w zakresie `name[start]` i `name[end]`. |
+| `disabled`, `readOnly` | `boolean` | `false` | `readOnly` pozwala przeglądać bez zmiany wyboru. |
+| `labels` | `Partial<CalendarLabels>` | angielskie, „dziś” z `Intl` | Teksty przycisków i nazw. |
+
+Komórka i przycisk dnia mają `data-selected`, `data-range-start`, `data-range-end`, `data-in-range`, `data-preview`, `data-preview-end`, `data-today`, `data-unavailable` i `data-outside-month`; korzeń ma `data-view`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ← / → | Poprzedni / następny dzień (odwrotnie przy RTL). |
+| ↑ / ↓ | Ten sam dzień tydzień wcześniej / później. |
+| Home / End | Początek / koniec tygodnia. |
+| PageUp / PageDown | Poprzedni / następny miesiąc. |
+| Shift + PageUp / PageDown | Poprzedni / następny rok. |
+| Enter, Spacja | Wybiera dzień; w zakresie najpierw początek, potem koniec. |
+| Escape | W widoku miesięcy i lat wraca do dni. |
+
+## Dostępność
+
+- Siatka to `table[role=grid]` nazwana nagłówkiem miesiąca; jeden przycisk dnia ma `tabIndex=0` (roving tabindex).
+- Wybrany dzień ma `aria-selected`, dzisiejszy `aria-current="date"`, niedostępny `aria-disabled` i dopisek „niedostępny” w nazwie.
+- Nazwa dnia to pełna data z dniem tygodnia, np. „piątek, 18 grudnia 2026”.
+- Po wyborze początku zakresu komunikat „Wybierz datę końcową” trafia do regionu `status`.
+
+## Narzędzia dat
+
+`@tessera/react` eksportuje funkcje do pracy na `CalendarDate`: `addDays`, `addMonths`, `addYears`, `getDayOfWeek`, `isSameDay`, `today(timeZone)`, `toISODate` / `parseISODate`, `toISOTime` / `parseISOTime`, `toISODateTime` / `parseISODateTime`, `fromDate`, `fromDateTime` i `toDate`. Pełny zestaw (porównania, tygodnie ISO, formatowanie przez `Intl`) jest w `@tessera/core`. Gdy środowisko ma `Temporal`, `today` z niego korzysta; biblioteka nie dołącza polyfilla.

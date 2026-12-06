@@ -175,6 +175,7 @@ export interface ComboboxMultipleProps extends ComboboxBaseProps {
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 
 const CREATE_KEY = "\u0000create";
+const RETRY_KEY = "\u0000retry";
 const PAGE_SIZE = 10;
 const noOptions: ComboboxOption[] = [];
 
@@ -366,6 +367,7 @@ export function Combobox(props: ComboboxProps): ReactElement {
     trimmed !== "" &&
     !loading &&
     !source.some((option) => foldText(option.label) === foldText(trimmed));
+  const showRetry = error !== null && !loading;
 
   const navigation = useMemo(() => {
     const keys: string[] = [];
@@ -373,8 +375,9 @@ export function Combobox(props: ComboboxProps): ReactElement {
       if (row.type === "option" && !row.option.disabled) keys.push(row.option.value);
     }
     if (showCreate) keys.push(CREATE_KEY);
+    if (showRetry) keys.push(RETRY_KEY);
     return keys;
-  }, [rows, showCreate]);
+  }, [rows, showCreate, showRetry]);
 
   const rowIndexByValue = useMemo(() => {
     const map = new Map<string, number>();
@@ -448,6 +451,7 @@ export function Combobox(props: ComboboxProps): ReactElement {
 
   const activate = (key: string) => {
     if (key === CREATE_KEY) create();
+    else if (key === RETRY_KEY) setAttempt((count) => count + 1);
     else choose(key);
   };
 
@@ -555,14 +559,16 @@ export function Combobox(props: ComboboxProps): ReactElement {
   };
 
   const optionCount = filtered.length;
-  const listVisible = rows.length > 0 || showCreate;
+  const listVisible = rows.length > 0 || showCreate || showRetry;
   const activeId =
     open && highlighted !== null
       ? highlighted === CREATE_KEY
         ? `${listboxId}-create`
-        : rowIndexByValue.has(highlighted)
-          ? `${listboxId}-${rowIndexByValue.get(highlighted)}`
-          : undefined
+        : highlighted === RETRY_KEY
+          ? `${listboxId}-retry`
+          : rowIndexByValue.has(highlighted)
+            ? `${listboxId}-${rowIndexByValue.get(highlighted)}`
+            : undefined
       : undefined;
 
   const visibleTags = tagsExpanded ? values : values.slice(0, maxVisibleTags);
@@ -757,26 +763,38 @@ export function Combobox(props: ComboboxProps): ReactElement {
                     </div>
                   ) : null
                 }
+                retry={
+                  showRetry ? (
+                    // biome-ignore lint/a11y/useFocusableInteractive: options stay unfocused; focus remains in the combobox, which points at them through aria-activedescendant
+                    // biome-ignore lint/a11y/useKeyWithClickEvents: the combobox handles the keyboard for its options
+                    <div
+                      role="option"
+                      id={`${listboxId}-retry`}
+                      aria-selected={false}
+                      aria-label={labels.retry}
+                      aria-describedby={`${listboxId}-error`}
+                      className="ts-listbox-error"
+                      data-highlighted={flag(highlighted === RETRY_KEY)}
+                      onPointerMove={() => {
+                        if (highlighted !== RETRY_KEY) highlight(RETRY_KEY, false);
+                      }}
+                      onPointerDown={(event) => event.preventDefault()}
+                      onClick={() => activate(RETRY_KEY)}
+                    >
+                      <Icon name="alert" />
+                      <span id={`${listboxId}-error`}>{labels.error}</span>
+                      <span aria-hidden="true" className="ts-listbox-retry">
+                        {labels.retry}
+                      </span>
+                    </div>
+                  ) : null
+                }
               />
             ) : null}
             {loading && rows.length === 0 ? (
               <div className="ts-listbox-skeleton" aria-hidden="true">
                 <span />
                 <span />
-              </div>
-            ) : null}
-            {error !== null && !loading ? (
-              <div className="ts-listbox-error" role="alert">
-                <Icon name="alert" />
-                <span>{labels.error}</span>
-                <button
-                  type="button"
-                  className="ts-listbox-retry"
-                  onPointerDown={(event) => event.preventDefault()}
-                  onClick={() => setAttempt((count) => count + 1)}
-                >
-                  {labels.retry}
-                </button>
               </div>
             ) : null}
             {!listVisible && !loading && error === null ? (
@@ -796,8 +814,8 @@ export function Combobox(props: ComboboxProps): ReactElement {
             <VisuallyHidden role="status">
               {loading
                 ? labels.loading
-                : error !== null
-                  ? ""
+                : showRetry
+                  ? labels.error
                   : listVisible
                     ? labels.results(optionCount)
                     : labels.noResults(trimmed)}
@@ -873,6 +891,7 @@ interface ComboboxListProps {
   onHighlight: (key: string) => void;
   onActivate: (key: string) => void;
   create: ReactNode;
+  retry: ReactNode;
 }
 
 function ComboboxList({
@@ -892,6 +911,7 @@ function ComboboxList({
   onHighlight,
   onActivate,
   create,
+  retry,
 }: ComboboxListProps): ReactElement {
   const [metrics, setMetrics] = useState({ itemSize: 32, padding: 4 });
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -899,7 +919,7 @@ function ComboboxList({
     count: rows.length,
     itemSize: metrics.itemSize,
     paddingStart: metrics.padding,
-    paddingEnd: create === null ? metrics.padding : 0,
+    paddingEnd: create === null && retry === null ? metrics.padding : 0,
   });
   const composedRef = useComposedRefs<HTMLDivElement>(viewportRef, list.scrollRef);
 
@@ -1036,6 +1056,14 @@ function ComboboxList({
         <>
           {rows.length > 0 ? <div aria-hidden="true" className="ts-listbox-separator" /> : null}
           <div className="ts-listbox-create">{create}</div>
+        </>
+      )}
+      {retry === null ? null : (
+        <>
+          {rows.length > 0 || create !== null ? (
+            <div aria-hidden="true" className="ts-listbox-separator" />
+          ) : null}
+          {retry}
         </>
       )}
     </div>

@@ -146,7 +146,7 @@ Card (4 poziomy elevation), Badge, Chip (usuwalny, filtr), Avatar i AvatarGroup,
 - [x] Topbar, `useVirtualList` w `core` (Combobox z 10 000 opcji), `inert` na tle Modal, AlertDialog i Drawer.
 
 ### Etap 4 — daty
-- [ ] Calendar, DatePicker, DateRangePicker, TimeField, DateTimePicker.
+- [x] Calendar, DatePicker, DateRangePicker, TimeField, DateTimePicker.
 
 ### Etap 5 — dane
 - [ ] Card, Badge, Chip, Avatar, Meter, Progress, Stat, EmptyState, Table.

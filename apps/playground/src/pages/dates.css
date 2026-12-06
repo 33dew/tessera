@@ -1,0 +1,17 @@
+.dt-calendars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--ts-space-4);
+  align-items: start;
+}
+
+.dt-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ts-space-2) var(--ts-space-4);
+}
+
+.dt-locale {
+  display: flex;
+  margin-top: var(--ts-space-2);
+}
