@@ -14,7 +14,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-:focus-visible {
+:focus-visible:not([class*="ts-"]) {
   outline: var(--ts-focus-ring-width) solid var(--ts-focus);
   outline-offset: var(--ts-focus-ring-offset);
 }

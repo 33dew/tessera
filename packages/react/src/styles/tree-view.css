@@ -1,0 +1,258 @@
+@layer tessera.components {
+  .ts-tree {
+    --ts-tree-padding: var(--ts-space-1);
+    --ts-tree-indent: var(--ts-space-4);
+    position: relative;
+    overflow: auto;
+    padding-inline: var(--ts-space-1-5);
+    color: var(--ts-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-text-sm);
+    line-height: var(--ts-text-sm-line-height);
+    outline: none;
+    overscroll-behavior: contain;
+  }
+
+  .ts-tree-rows {
+    position: relative;
+  }
+
+  .ts-tree-probe {
+    position: absolute;
+    inset-inline: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ts-tree-item,
+  .ts-tree-status {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--ts-space-1-5);
+    block-size: var(--ts-item-height);
+    padding-inline: calc(
+        var(--ts-space-1-5) +
+        (var(--ts-tree-level, 1) - 1) *
+        var(--ts-tree-indent)
+      )
+      var(--ts-space-2);
+    border-radius: var(--ts-radius-sm);
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 13px,
+      var(--ts-border) 13px 14px,
+      transparent 14px var(--ts-tree-indent)
+    );
+    background-repeat: no-repeat;
+    background-size: calc(
+        (var(--ts-tree-level, 1) - 1) *
+        var(--ts-tree-indent) +
+        var(--ts-space-1-5)
+      )
+      100%;
+    cursor: default;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [dir="rtl"] .ts-tree-item,
+  [dir="rtl"] .ts-tree-status,
+  .ts-tree[dir="rtl"] :is(.ts-tree-item, .ts-tree-status) {
+    background-image: repeating-linear-gradient(
+      to left,
+      transparent 0 13px,
+      var(--ts-border) 13px 14px,
+      transparent 14px var(--ts-tree-indent)
+    );
+    background-position: right 0 top 0;
+  }
+
+  .ts-tree-item[aria-level="1"],
+  .ts-tree-status[aria-level="1"] {
+    background-image: none;
+  }
+
+  @media (hover: hover) {
+    .ts-tree-item:not([data-disabled]):hover {
+      background-color: var(--ts-hover);
+    }
+  }
+
+  .ts-tree-item[data-selected] {
+    background-color: var(--ts-accent-soft);
+  }
+
+  .ts-tree-item[data-selected] .ts-tree-label {
+    font-weight: var(--ts-font-weight-semibold);
+  }
+
+  .ts-tree-item[aria-level="1"] .ts-tree-label {
+    font-weight: var(--ts-font-weight-semibold);
+  }
+
+  .ts-tree-item:focus-visible {
+    outline: var(--ts-focus-ring-width) solid var(--ts-focus);
+    outline-offset: var(--ts-focus-ring-inset-offset);
+  }
+
+  .ts-tree-item[data-disabled] {
+    color: var(--ts-text-faint);
+  }
+
+  .ts-tree-toggle-slot,
+  .ts-tree-icon,
+  .ts-tree-check {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ts-icon-md);
+    block-size: var(--ts-icon-md);
+  }
+
+  .ts-tree-toggle-slot {
+    color: var(--ts-text-muted);
+  }
+
+  .ts-tree-toggle-slot .ts-spinner {
+    color: var(--ts-accent);
+  }
+
+  .ts-tree-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--ts-radius-sm);
+    transition: transform var(--ts-duration-fast) var(--ts-ease);
+  }
+
+  .ts-tree-toggle > svg {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+
+  .ts-tree-item[data-state="open"] .ts-tree-toggle {
+    transform: rotate(90deg);
+  }
+
+  [dir="rtl"] .ts-tree-toggle,
+  .ts-tree[dir="rtl"] .ts-tree-toggle {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .ts-tree-item[data-state="open"] .ts-tree-toggle,
+  .ts-tree[dir="rtl"] .ts-tree-item[data-state="open"] .ts-tree-toggle {
+    transform: rotate(90deg);
+  }
+
+  .ts-tree-icon {
+    color: var(--ts-text-muted);
+  }
+
+  .ts-tree-icon > svg {
+    inline-size: var(--ts-icon-md);
+    block-size: var(--ts-icon-md);
+  }
+
+  .ts-tree-check {
+    border: 1px solid var(--ts-border-control);
+    border-radius: var(--ts-radius-sm);
+    background: var(--ts-surface);
+    color: var(--ts-on-accent);
+  }
+
+  .ts-tree-check:is([data-state="checked"], [data-state="indeterminate"]) {
+    border-color: var(--ts-accent);
+    background: var(--ts-accent);
+  }
+
+  .ts-tree-check > svg {
+    inline-size: var(--ts-icon-xs);
+    block-size: var(--ts-icon-xs);
+    stroke-width: 3.2;
+  }
+
+  .ts-tree-item[data-disabled] .ts-tree-check {
+    border-color: var(--ts-border);
+    background: var(--ts-surface-sunken);
+  }
+
+  .ts-tree-item[data-disabled]
+    .ts-tree-check:is([data-state="checked"], [data-state="indeterminate"]) {
+    background: var(--ts-border-strong);
+    border-color: var(--ts-border-strong);
+  }
+
+  .ts-tree-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ts-tree-meta {
+    flex: none;
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ts-tree-status {
+    color: var(--ts-text-muted);
+    font-style: italic;
+  }
+
+  .ts-tree-status[data-status="error"] {
+    color: var(--ts-danger-text);
+    font-style: normal;
+  }
+
+  .ts-tree-status[data-status="error"] .ts-tree-toggle-slot {
+    color: var(--ts-danger-text);
+  }
+
+  .ts-tree-status .ts-tree-toggle-slot > svg {
+    inline-size: var(--ts-icon-sm);
+    block-size: var(--ts-icon-sm);
+  }
+
+  .ts-tree-status .ts-tree-label {
+    flex: none;
+  }
+
+  .ts-tree-retry {
+    padding: 0 var(--ts-space-1);
+    border: 0;
+    border-radius: var(--ts-radius-sm);
+    background: none;
+    color: var(--ts-accent-text);
+    font: inherit;
+    font-weight: var(--ts-font-weight-medium);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ts-tree-retry:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .ts-tree-empty {
+    padding: var(--ts-space-4) var(--ts-space-2);
+    color: var(--ts-text-muted);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ts-tree-toggle {
+      transition: none;
+    }
+  }
+}

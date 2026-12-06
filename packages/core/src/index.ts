@@ -18,6 +18,8 @@ export type { DismissableLayerProps, OutsideEvent } from "./dismissable-layer.ts
 export { DismissableLayer } from "./dismissable-layer.tsx";
 export type { FocusScopeProps } from "./focus-scope.tsx";
 export { FocusScope } from "./focus-scope.tsx";
+export type { FuzzyMatch } from "./fuzzy.ts";
+export { fuzzyMatch } from "./fuzzy.ts";
 export { hideOthers, INERT_IGNORE_SELECTOR } from "./hide-others.ts";
 export { composeEventHandlers, mergeProps } from "./merge-props.ts";
 export type { GetPageItemsOptions, PageItem } from "./pagination.ts";
@@ -35,10 +37,27 @@ export type {
 export { RovingFocus } from "./roving-focus.tsx";
 export type { ScrollLockProps } from "./scroll-lock.ts";
 export { ScrollLock, useScrollLock } from "./scroll-lock.ts";
+export type { ShortcutChord, ShortcutKeyEvent } from "./shortcut.ts";
+export {
+  formatShortcut,
+  isApplePlatform,
+  matchesChord,
+  matchesShortcut,
+  parseShortcut,
+} from "./shortcut.ts";
 export type { SlotProps } from "./slot.tsx";
 export { Slot } from "./slot.tsx";
 export { focusElement, focusFirst, getTabbables, isFocusable, isTabbable } from "./tabbable.ts";
 export { findTextMatch, foldText } from "./text-match.ts";
+export type { FlatTreeNode, GetTreeChildren, TreeCheckState, TreeNodeLike } from "./tree.ts";
+export {
+  flattenTree,
+  getTreeCheckStates,
+  isTreeNodeExpandable,
+  normalizeTreeChecked,
+  toggleTreeChecked,
+  walkTree,
+} from "./tree.ts";
 export type { TypeaheadKeyEvent, UseTypeaheadOptions } from "./typeahead.ts";
 export { getTypeaheadMatch, useTypeahead } from "./typeahead.ts";
 export { useCallbackRef } from "./use-callback-ref.ts";

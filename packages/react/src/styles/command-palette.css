@@ -1,0 +1,274 @@
+@layer tessera.components {
+  .ts-dialog-overlay[data-kind="command"] {
+    place-items: start center;
+    padding-block-start: min(12vh, var(--ts-space-16));
+  }
+
+  .ts-command {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: min(640px, 100%);
+    max-block-size: calc(100dvh - 2 * var(--ts-space-8));
+    overflow: hidden;
+    background: var(--ts-surface-raised);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-xl);
+    box-shadow: var(--ts-shadow-e3);
+    color: var(--ts-text);
+    font-family: var(--ts-font-ui);
+    font-size: var(--ts-text-md);
+    line-height: var(--ts-text-md-line-height);
+    outline: none;
+  }
+
+  .ts-command[data-state="open"] {
+    animation: ts-command-in var(--ts-duration-base) var(--ts-ease);
+  }
+
+  .ts-command[data-state="closed"] {
+    animation: ts-command-out var(--ts-duration-fast) var(--ts-ease) forwards;
+  }
+
+  .ts-command-search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ts-space-2);
+    block-size: 52px;
+    padding-inline: var(--ts-space-4);
+    border-block-end: 1px solid var(--ts-border);
+  }
+
+  .ts-command-search-icon {
+    flex: none;
+    inline-size: var(--ts-icon-lg);
+    block-size: var(--ts-icon-lg);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-command-input {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ts-text);
+    font: inherit;
+    font-size: var(--ts-text-lg);
+    line-height: var(--ts-text-lg-line-height);
+  }
+
+  .ts-command-input:focus-visible {
+    outline: none;
+  }
+
+  .ts-command-input::placeholder {
+    color: var(--ts-text-faint);
+  }
+
+  .ts-command-scope {
+    flex: none;
+    padding: 0 var(--ts-space-2);
+    border-radius: var(--ts-radius-sm);
+    background: var(--ts-accent-soft);
+    color: var(--ts-accent-text);
+    font-size: var(--ts-text-xs);
+    font-weight: var(--ts-font-weight-semibold);
+    line-height: var(--ts-text-md-line-height);
+    white-space: nowrap;
+  }
+
+  .ts-command-spinner {
+    flex: none;
+    color: var(--ts-accent);
+  }
+
+  .ts-command-esc {
+    flex: none;
+  }
+
+  .ts-command-list {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-block-size: 420px;
+    overflow-y: auto;
+    padding: var(--ts-space-1-5);
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--ts-space-8) var(--ts-space-1-5);
+  }
+
+  .ts-command-list[data-empty] {
+    display: none;
+  }
+
+  .ts-command-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ts-command-group-label {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--ts-space-1-5));
+    z-index: 1;
+    padding: var(--ts-space-2) var(--ts-space-2) var(--ts-space-1);
+    background: var(--ts-surface-raised);
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-2xs);
+    font-weight: var(--ts-font-weight-semibold);
+    letter-spacing: var(--ts-text-2xs-tracking);
+    line-height: var(--ts-text-2xs-line-height);
+    text-transform: uppercase;
+  }
+
+  .ts-command-item {
+    display: flex;
+    align-items: center;
+    gap: var(--ts-space-2);
+    min-block-size: 40px;
+    padding-inline: var(--ts-space-2);
+    border-radius: var(--ts-radius-md);
+    cursor: default;
+    user-select: none;
+  }
+
+  .ts-command-item[data-highlighted] {
+    background: var(--ts-fill);
+  }
+
+  .ts-command-item[data-disabled] {
+    color: var(--ts-text-faint);
+  }
+
+  .ts-command-item-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: var(--ts-radius-md);
+    background: var(--ts-surface-sunken);
+    color: var(--ts-text-muted);
+  }
+
+  .ts-command-item-icon > svg {
+    inline-size: var(--ts-icon-md);
+    block-size: var(--ts-icon-md);
+  }
+
+  .ts-command-item[data-highlighted] .ts-command-item-icon {
+    background: var(--ts-accent);
+    color: var(--ts-on-accent);
+  }
+
+  .ts-command-item-text {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--ts-space-2);
+    min-inline-size: 0;
+  }
+
+  .ts-command-item-label {
+    flex: none;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ts-command-match {
+    background: none;
+    color: inherit;
+    font-weight: var(--ts-font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ts-accent);
+    text-underline-offset: 3px;
+  }
+
+  .ts-command-item-description {
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ts-command-keys {
+    display: inline-flex;
+    flex: none;
+    gap: var(--ts-space-1);
+  }
+
+  .ts-command-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ts-space-1-5);
+    padding: var(--ts-space-6) var(--ts-space-5);
+    text-align: center;
+  }
+
+  .ts-command-empty:empty {
+    display: none;
+  }
+
+  .ts-command-empty-title {
+    font-weight: var(--ts-font-weight-semibold);
+  }
+
+  .ts-command-empty-hint {
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-sm);
+    line-height: var(--ts-text-sm-line-height);
+  }
+
+  .ts-command-footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ts-space-2) var(--ts-space-4);
+    padding: var(--ts-space-2) var(--ts-space-4);
+    border-block-start: 1px solid var(--ts-border);
+    background: var(--ts-surface-sunken);
+    color: var(--ts-text-muted);
+    font-size: var(--ts-text-xs);
+    line-height: var(--ts-text-xs-line-height);
+  }
+
+  .ts-command-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ts-space-1-5);
+  }
+
+  .ts-command-count {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 480px) {
+    .ts-command-hint {
+      display: none;
+    }
+  }
+
+  @keyframes ts-command-in {
+    from {
+      opacity: 0;
+      transform: scale(calc(1 - 0.02 * var(--ts-motion-factor)));
+    }
+  }
+
+  @keyframes ts-command-out {
+    to {
+      opacity: 0;
+      transform: scale(calc(1 - 0.02 * var(--ts-motion-factor)));
+    }
+  }
+}

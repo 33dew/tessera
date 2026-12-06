@@ -4,11 +4,18 @@ import { Chip } from "../badge.tsx";
 import { Button } from "../button.tsx";
 import { cx } from "../internal/cx.ts";
 import { Icon } from "../internal/icons.tsx";
+import { Menu } from "../menu.tsx";
 import { Pagination } from "../pagination.tsx";
 import { SearchField } from "../text-field.tsx";
+import { getDefaultPinning, getDefaultVisibility } from "./columns.ts";
 import { DataGridView, type DataGridViewProps, defaultDataGridLabels } from "./data-grid-view.tsx";
-import { type ColumnFilterValue, getColumnTitle, type RowId } from "./model.ts";
-import { type UseDataGridOptions, useDataGrid } from "./use-data-grid.ts";
+import {
+  type ColumnFilterValue,
+  type DataGridOption,
+  getColumnTitle,
+  type RowId,
+} from "./model.ts";
+import { type DataGridExportScope, type UseDataGridOptions, useDataGrid } from "./use-data-grid.ts";
 
 /** Texts of the `DataGrid` toolbar and footer, for translation. */
 export interface DataGridChromeLabels {
@@ -22,19 +29,49 @@ export interface DataGridChromeLabels {
   clearAll: string;
   rowCount: (shown: string, total: string, filtered: boolean) => ReactNode;
   visibleRange: (first: string, last: string) => string;
-  filterValue: (filter: ColumnFilterValue) => string;
+  /** Text of a filter chip. `options` are the column's known values, so set filters can show their labels. */
+  filterValue: (filter: ColumnFilterValue, options?: readonly DataGridOption[]) => string;
+  groupedBy: string;
+  removeGrouping: (column: string) => string;
+  exportCsv: string;
+  exportScopes: Record<DataGridExportScope, (count: string) => string>;
+  columns: string;
+  shownColumns: (shown: string, total: string) => string;
+  showAllColumns: string;
+  resetColumns: string;
 }
 
-const formatFilterValue = (filter: ColumnFilterValue): string => {
+const shortDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+const formatBound = (value: unknown): string => {
+  if (value instanceof Date) return shortDate.format(value);
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return shortDate.format(new Date(`${value.slice(0, 10)}T00:00:00`));
+  }
+  return String(value);
+};
+
+const formatFilterValue = (
+  filter: ColumnFilterValue,
+  options?: readonly DataGridOption[],
+): string => {
   switch (filter.type) {
     case "text":
       return `${filter.operator === "notContains" ? "not " : ""}“${filter.value}”`;
     case "range":
       if (filter.min !== undefined && filter.max !== undefined)
-        return `${String(filter.min)} – ${String(filter.max)}`;
-      return filter.min !== undefined ? `≥ ${String(filter.min)}` : `≤ ${String(filter.max)}`;
+        return `${formatBound(filter.min)} – ${formatBound(filter.max)}`;
+      return filter.min !== undefined
+        ? `≥ ${formatBound(filter.min)}`
+        : `≤ ${formatBound(filter.max)}`;
     case "set": {
-      const shown = filter.values.slice(0, 2).map(String).join(", ");
+      const label = (value: unknown) =>
+        options?.find((option) => Object.is(option.value, value))?.label ?? String(value);
+      const shown = filter.values.slice(0, 2).map(label).join(", ");
       const more = filter.values.length > 2 ? ` +${filter.values.length - 2}` : "";
       return `${filter.exclude ? "not " : ""}${shown}${more}`;
     }
@@ -64,6 +101,19 @@ export const defaultDataGridChromeLabels: DataGridChromeLabels = {
     ),
   visibleRange: (first, last) => `rows ${first}–${last}`,
   filterValue: formatFilterValue,
+  groupedBy: "Grouped by",
+  removeGrouping: (column) => `Stop grouping by ${column}`,
+  exportCsv: "Export",
+  exportScopes: {
+    view: (count) => `Current view (${count} rows)`,
+    all: (count) => `All rows (${count})`,
+    selected: (count) => `Selected rows (${count})`,
+    page: (count) => `This page (${count} rows)`,
+  },
+  columns: "Columns",
+  shownColumns: (shown, total) => `${shown}/${total}`,
+  showAllColumns: "Show all",
+  resetColumns: "Reset columns",
 };
 
 export interface DataGridBulkContext {
@@ -96,8 +146,15 @@ export interface DataGridProps<Row>
   hideFooter?: boolean;
   /** Content above the footer, such as aggregates. */
   summary?: ReactNode;
-  /** Locale for numbers in the chrome. */
+  /** Locale for numbers in the chrome, aggregates and editors. */
   locale?: string;
+  /**
+   * An Export menu in the toolbar that downloads CSV of the current view, all rows or the
+   * selection. Pass an object to name the file.
+   */
+  exportable?: boolean | { filename?: string; scopes?: DataGridExportScope[] };
+  /** A Columns menu in the toolbar to show and hide columns. */
+  columnsMenu?: boolean;
   labels?: Partial<typeof defaultDataGridLabels & DataGridChromeLabels>;
 }
 
@@ -164,6 +221,27 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
     manualFiltering,
     manualPagination,
     rowCount,
+    columnOrder,
+    defaultColumnOrder,
+    onColumnOrderChange,
+    columnWidths,
+    defaultColumnWidths,
+    onColumnWidthsChange,
+    columnPinning,
+    defaultColumnPinning,
+    onColumnPinningChange,
+    columnVisibility,
+    defaultColumnVisibility,
+    onColumnVisibilityChange,
+    grouping,
+    defaultGrouping,
+    onGroupingChange,
+    expanded,
+    defaultExpanded,
+    onExpandedChange,
+    onCellEditCommit,
+    exportable = false,
+    columnsMenu = false,
     searchable = true,
     searchDelay = 250,
     toolbar,
@@ -203,6 +281,25 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
     manualFiltering,
     manualPagination,
     rowCount,
+    columnOrder,
+    defaultColumnOrder,
+    onColumnOrderChange,
+    columnWidths,
+    defaultColumnWidths,
+    onColumnWidthsChange,
+    columnPinning,
+    defaultColumnPinning,
+    onColumnPinningChange,
+    columnVisibility,
+    defaultColumnVisibility,
+    onColumnVisibilityChange,
+    grouping,
+    defaultGrouping,
+    onGroupingChange,
+    expanded,
+    defaultExpanded,
+    onExpandedChange,
+    onCellEditCommit,
   });
   const labels = { ...defaultDataGridLabels, ...defaultDataGridChromeLabels, ...labelsProp };
   const format = new Intl.NumberFormat(locale);
@@ -223,6 +320,31 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
     clearSelection: grid.clearSelection,
   };
   const selecting = Boolean(selectable) && grid.selectedCount > 0;
+  const exportOptions = typeof exportable === "object" ? exportable : {};
+  const scopes = (exportOptions.scopes ?? ["view", "all", "selected"]).filter(
+    (scope) => scope !== "selected" || (selectable && grid.selectedCount > 0),
+  );
+  const exportMenu = exportable ? (
+    <Menu.Root>
+      <Menu.Trigger asChild>
+        <Button size="sm" variant="outline" startIcon={<Icon name="download" />}>
+          {labels.exportCsv}
+        </Button>
+      </Menu.Trigger>
+      <Menu.Content align="end">
+        {scopes.map((scope) => (
+          <Menu.Item
+            key={scope}
+            onSelect={() =>
+              grid.exportCsv(scope, { filename: exportOptions.filename ?? "export.csv" })
+            }
+          >
+            {labels.exportScopes[scope](format.format(grid.getExportRowCount(scope)))}
+          </Menu.Item>
+        ))}
+      </Menu.Content>
+    </Menu.Root>
+  ) : null;
   const canSelectAll = selecting && !grid.allSelected && grid.rowCount > grid.selectedCount;
 
   return (
@@ -247,6 +369,7 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
           ) : null}
           <span className="ts-dg-toolbar-spacer" />
           {bulkActions ? <span className="ts-dg-bulk-actions">{bulkActions(bulk)}</span> : null}
+          {exportMenu}
           <span className="ts-dg-divider" aria-hidden="true" />
           <button
             type="button"
@@ -257,7 +380,7 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
             <Icon name="x" />
           </button>
         </div>
-      ) : searchable || toolbar ? (
+      ) : searchable || toolbar || columnsMenu || exportable ? (
         <div className="ts-dg-toolbar">
           {searchable ? (
             <SearchField
@@ -275,15 +398,19 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
           ) : null}
           <span className="ts-dg-toolbar-spacer" />
           {toolbar}
+          {columnsMenu ? <ColumnsMenu grid={grid} labels={labels} locale={locale} /> : null}
+          {exportMenu}
         </div>
       ) : null}
-      {grid.columnFilters.length > 0 ? (
+      {grid.columnFilters.length > 0 || grid.grouped ? (
         <div className="ts-dg-filters">
-          <span className="ts-dg-filters-label">{labels.filteredBy}</span>
+          {grid.columnFilters.length > 0 ? (
+            <span className="ts-dg-filters-label">{labels.filteredBy}</span>
+          ) : null}
           {grid.columnFilters.map((filter) => {
             const column = columns.find((item) => item.id === filter.id);
             const title = column ? getColumnTitle(column) : filter.id;
-            const value = labels.filterValue(filter.value);
+            const value = labels.filterValue(filter.value, column?.options);
             return (
               <Chip
                 key={filter.id}
@@ -296,9 +423,31 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
               </Chip>
             );
           })}
-          <Button variant="link" size="sm" onClick={() => grid.setColumnFilters([])}>
-            {labels.clearAll}
-          </Button>
+          {grid.columnFilters.length > 0 ? (
+            <Button variant="link" size="sm" onClick={() => grid.setColumnFilters([])}>
+              {labels.clearAll}
+            </Button>
+          ) : null}
+          {grid.grouped ? (
+            <>
+              <span className="ts-dg-filters-label">{labels.groupedBy}</span>
+              {grid.grouping.map((id) => {
+                const column = columns.find((item) => item.id === id);
+                if (column === undefined) return null;
+                const title = getColumnTitle(column);
+                return (
+                  <Chip
+                    key={id}
+                    avatar={<Icon name="group" />}
+                    removeLabel={labels.removeGrouping(title)}
+                    onRemove={() => grid.setGrouping(grid.grouping.filter((item) => item !== id))}
+                  >
+                    {title}
+                  </Chip>
+                );
+              })}
+            </>
+          ) : null}
         </div>
       ) : null}
       <DataGridView
@@ -306,6 +455,7 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
         grid={grid}
         selectable={selectable}
         labels={labels}
+        locale={locale}
         onKeyDown={(event) => {
           viewProps.onKeyDown?.(event);
           if (event.defaultPrevented || event.key !== "/" || !searchable) return;
@@ -326,7 +476,7 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
         <div className="ts-dg-footer">
           {grid.paginated ? (
             <Pagination
-              total={grid.rowCount}
+              total={grid.pageItemCount}
               page={grid.pagination.pageIndex + 1}
               onPageChange={(page) =>
                 grid.setPagination({ ...grid.pagination, pageIndex: page - 1 })
@@ -358,5 +508,61 @@ export function DataGrid<Row>(props: DataGridProps<Row>): ReactElement {
         </div>
       )}
     </div>
+  );
+}
+
+function ColumnsMenu<Row>({
+  grid,
+  labels,
+  locale,
+}: {
+  grid: ReturnType<typeof useDataGrid<Row>>;
+  labels: DataGridChromeLabels;
+  locale: string | undefined;
+}): ReactElement {
+  const format = new Intl.NumberFormat(locale);
+  const hideable = grid.allColumns.filter((column) => column.hideable ?? !column.rowHeader);
+  return (
+    <Menu.Root>
+      <Menu.Trigger asChild>
+        <Button size="sm" variant="outline" startIcon={<Icon name="columns" />}>
+          {labels.columns}
+          <span className="ts-dg-count-badge">
+            {labels.shownColumns(
+              format.format(grid.columns.length),
+              format.format(grid.allColumns.length),
+            )}
+          </span>
+        </Button>
+      </Menu.Trigger>
+      <Menu.Content align="end">
+        {grid.allColumns.map((column) => {
+          const locked = !hideable.includes(column);
+          return (
+            <Menu.CheckboxItem
+              key={column.id}
+              checked={grid.columnVisibility[column.id] !== false}
+              disabled={locked}
+              onCheckedChange={(checked) => grid.setColumnVisible(column.id, checked)}
+              onSelect={(event) => event.preventDefault()}
+            >
+              {getColumnTitle(column)}
+            </Menu.CheckboxItem>
+          );
+        })}
+        <Menu.Separator />
+        <Menu.Item onSelect={() => grid.setColumnVisibility({})}>{labels.showAllColumns}</Menu.Item>
+        <Menu.Item
+          onSelect={() => {
+            grid.setColumnVisibility(getDefaultVisibility(grid.allColumns));
+            grid.setColumnOrder([]);
+            grid.setColumnWidths({});
+            grid.setColumnPinning(getDefaultPinning(grid.allColumns));
+          }}
+        >
+          {labels.resetColumns}
+        </Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
   );
 }

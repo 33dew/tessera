@@ -1,0 +1,67 @@
+---
+title: CommandPalette
+description: "Paleta poleceń: ⌘K z dowolnego miejsca, wyszukiwanie rozmyte, grupy, ostatnie elementy, prefiksy grup i globalne skróty klawiszowe."
+sidebar:
+  order: 10
+---
+
+import { CommandPaletteExample } from "../../../components/ProExamples.tsx";
+
+`CommandPalette` to modalne okno z polem combobox nad listboxem pogrupowanych wyników. Otwiera się skrótem `hotkey` (domyślnie ⌘K na macOS i Ctrl+K gdzie indziej), a elementy z `shortcut` działają globalnie także przy zamkniętej palecie, łącznie z sekwencjami w stylu „g i”. Skróty są ignorowane, gdy fokus jest w polu tekstowym. Ranking `fuzzyMatch` stawia dokładny prefiks nad początkiem słowa, nad podciągiem i nad rozproszonymi literami; dopasowane litery są wyróżnione.
+
+<CommandPaletteExample client:visible />
+
+```tsx
+<CommandPalette
+  items={[
+    { id: "invoices", group: "Nawigacja", label: "Faktury", shortcut: "g f", onSelect: () => navigate("/faktury") },
+    { id: "new-invoice", group: "Akcje", label: "Nowa faktura", shortcut: "mod+shift+i", onSelect: createInvoice },
+  ]}
+  recent={recentIds}
+  scopes={{ ">": "Akcje", "@": "Osoby" }}
+/>
+```
+
+W tej dokumentacji Ctrl+K otwiera wyszukiwarkę Starlight, więc przykład ma `hotkey={null}` i otwiera się przyciskiem.
+
+## Elementy
+
+| Pole | Opis |
+| --- | --- |
+| `id`, `label`, `group` | Identyfikator, tekst i grupa (kolejność grup według pierwszego wystąpienia albo `groups`). |
+| `keywords`, `description` | Dodatkowe słowa do szukania; opis obok etykiety. |
+| `icon`, `shortcut` | Ikona i skrót (`mod+shift+i`, `g i`) pokazany jako klawisze właściwe dla systemu. |
+| `disabled`, `onSelect` | Element pomijany strzałkami; akcja z `{ newTab }` (⌘↵ / Ctrl+↵). |
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `open` / `defaultOpen` / `onOpenChange` | Otwarcie. |
+| `search` / `defaultSearch` / `onSearchChange` | Tekst wyszukiwania. |
+| `hotkey`, `globalShortcuts` | Skrót otwierający (`null` wyłącza) i globalne skróty elementów. |
+| `filter`, `loading` | `filter={false}` oddaje wyszukiwanie aplikacji (wyniki z serwera); `loading` pokazuje spinner i `aria-busy`. |
+| `recent` | ID ostatnio użytych: przed pisaniem w grupie „Recent”, przy pisaniu z premią w rankingu. |
+| `groups`, `maxPerGroup` | Kolejność grup; najwyżej 5 wyników na grupę przy pisaniu (domyślnie). |
+| `scopes` | Prefiksy ograniczające wyniki do grupy, np. `{ ">": "Akcje" }`. |
+| `onSelect`, `closeOnSelect` | Wspólny handler wyboru; zamykanie po wyborze (domyślnie tak). |
+| `renderEmpty`, `labels` | Własna treść pustego stanu (np. link do szukania w dokumentacji); teksty do tłumaczenia. |
+
+Pomocnicze `fuzzyMatch`, `parseShortcut`, `matchesShortcut` i `formatShortcut` są w `@tessera/core`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ⌘K / Ctrl+K | Otwiera i zamyka paletę. |
+| ↑ ↓, Ctrl+Home / Ctrl+End, Page Up / Page Down | Aktywny wynik (pomija wyłączone). |
+| Enter, ⌘↵ / Ctrl+↵ | Uruchamia wynik; z modyfikatorem jako nową kartę. |
+| Tab / Shift+Tab | Ogranicza wyniki do następnej / poprzedniej grupy. |
+| Backspace w pustym polu | Usuwa ograniczenie do grupy. |
+| Escape | Zamyka i oddaje fokus elementowi, który go miał. |
+
+## Dostępność
+
+- Okno jest dialogiem z nazwą, pole ma `role="combobox"`, `aria-controls` i `aria-activedescendant`, więc fokus zostaje w polu, a czytnik ogłasza aktywną opcję.
+- Grupy to `role="group"` z nazwą; ograniczenie do grupy jest opisem pola (`labels.scopedTo`), a liczba wyników jest ogłaszana z opóźnieniem w regionie `status`.
+- Fokus jest uwięziony w oknie i wraca po zamknięciu, a animacja znika przy `prefers-reduced-motion`.

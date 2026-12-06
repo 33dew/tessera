@@ -304,3 +304,76 @@ export function DataGridExample(): ReactElement {
     </Demo>
   );
 }
+
+const statusLabel = { Paid: "Opłacona", Overdue: "Zaległa", Draft: "Szkic" } as const;
+
+const proColumns: DataGridColumn<Invoice>[] = [
+  {
+    id: "id",
+    header: "Faktura",
+    accessor: (row) => row.id,
+    rowHeader: true,
+    width: 120,
+    pinned: "start",
+  },
+  {
+    id: "customer",
+    header: "Klient",
+    accessor: (row) => row.customer,
+    width: 200,
+    editable: true,
+    validate: (value) => (String(value).trim() === "" ? "Podaj klienta." : null),
+    aggregate: "distinct",
+  },
+  {
+    id: "status",
+    header: "Status",
+    accessor: (row) => row.status,
+    type: "enum",
+    width: 130,
+    options: Object.entries(statusLabel).map(([value, label]) => ({ value, label })),
+    editable: true,
+    groupLabel: ({ value }) => {
+      const status = value as Invoice["status"];
+      return <Badge tone={statusTone[status]}>{statusLabel[status]}</Badge>;
+    },
+    cell: ({ row }) => <Badge tone={statusTone[row.status]}>{statusLabel[row.status]}</Badge>,
+  },
+  {
+    id: "amount",
+    header: "Kwota",
+    accessor: (row) => row.amount,
+    type: "number",
+    width: 140,
+    editable: true,
+    validate: (value) =>
+      typeof value === "number" && value < 0 ? "Kwota nie może być ujemna." : null,
+    aggregate: "sum",
+    format: (value) => euro.format(value as number),
+  },
+];
+
+export function DataGridProExample(): ReactElement {
+  const [rows, setRows] = useState(invoices);
+  return (
+    <Demo column>
+      <DataGrid
+        aria-label="Faktury według statusu"
+        columns={proColumns}
+        rows={rows}
+        getRowId={(row) => row.id}
+        height={360}
+        locale="pl-PL"
+        defaultGrouping={["status"]}
+        columnsMenu
+        exportable={{ filename: "faktury.csv" }}
+        labels={{ groupCount: (count) => `faktury: ${count}`, summary: "Wszystkie" }}
+        onCellEditCommit={({ rowId, columnId, value }) =>
+          setRows((current) =>
+            current.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)),
+          )
+        }
+      />
+    </Demo>
+  );
+}

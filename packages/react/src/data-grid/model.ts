@@ -46,6 +46,89 @@ export interface DataGridColumn<Row> {
   /** Render cells as `rowheader`: the column that names the row, such as the order number. */
   rowHeader?: boolean;
   className?: string;
+
+  /** Smallest width in px when resizing. Defaults to 56. */
+  minWidth?: number;
+  /** Largest width in px when resizing. Defaults to 800. */
+  maxWidth?: number;
+  /** Show a resize handle on the header. Defaults to `true`. */
+  resizable?: boolean;
+  /** Let the column be dragged or moved with Ctrl+Shift+← →. Defaults to `true`. */
+  reorderable?: boolean;
+  /** Initial pin when the grid has no `defaultColumnPinning`. */
+  pinned?: ColumnPin;
+  /** Offer “Pin to start/end” in the column menu. Defaults to `true`. */
+  pinnable?: boolean;
+  /** Hidden until shown from the column menu or the Columns menu. */
+  hidden?: boolean;
+  /** Offer “Hide column”. Defaults to `true` unless the column is a `rowHeader`. */
+  hideable?: boolean;
+
+  /** Offer “Group by” in the column menu. Defaults to `true` for text, enum, date and boolean columns. */
+  groupable?: boolean;
+  /** Content of a group row for this column, such as a status badge. Defaults to the formatted value. */
+  groupLabel?: (context: DataGridGroupLabelContext<Row>) => ReactNode;
+  /** Summary of the column in group rows and the aggregate row. */
+  aggregate?: DataGridAggregation | ((values: unknown[], rows: readonly Row[]) => unknown);
+  /** Text of an aggregate. Defaults to `format` for sum, average, min and max, and a number otherwise. */
+  formatAggregate?: (value: unknown, aggregation: DataGridAggregation | "custom") => string;
+
+  /** Known values for the set filter and the select editor, such as every status. Cells, CSV and filter chips show their labels. */
+  options?: readonly DataGridOption[];
+  /** Show a filter popover in the column menu. Defaults to `true` when the column has an `accessor`. */
+  filterable?: boolean;
+
+  /** Let the cell be edited with Enter, F2 or typing. A function decides per row. */
+  editable?: boolean | ((row: Row) => boolean);
+  /** The editor. Defaults to the column type: text, number, date, or select for enum columns with `options`. */
+  editor?: DataGridEditorKind | ((context: DataGridEditorContext<Row>) => ReactNode);
+  /** Checks a new value before it is committed. Return the message to show, or nothing. */
+  validate?: (value: unknown, row: Row) => string | null | undefined;
+
+  /** Value written to CSV. Defaults to the raw number, an ISO date, or the formatted text. */
+  exportValue?: (row: Row) => unknown;
+}
+
+/** Where a column is pinned: the inline start (left in LTR) or end. */
+export type ColumnPin = "start" | "end";
+
+/**
+ * Built-in summaries for group rows and the summary row. `sum`, `avg`, `min` and `max` skip empty
+ * values; `count` counts rows and `distinct` counts different non-empty values.
+ */
+export type DataGridAggregation = "sum" | "avg" | "min" | "max" | "count" | "distinct";
+
+/** A known value of a column, for filters and the select editor. */
+export interface DataGridOption {
+  value: unknown;
+  label: string;
+}
+
+export type DataGridEditorKind = "text" | "number" | "date" | "select";
+
+export interface DataGridGroupLabelContext<Row> {
+  value: unknown;
+  count: number;
+  rows: readonly Row[];
+}
+
+/** What a custom editor gets. Call `commit` with the new value or `cancel` to keep the old one. */
+export interface DataGridEditorContext<Row> {
+  row: Row;
+  rowId: RowId;
+  column: DataGridColumn<Row>;
+  value: unknown;
+  /** Message from `validate` or a rejected save, shown under the cell. */
+  error: string | null;
+  commit: (value: unknown) => void;
+  cancel: () => void;
+  /** Spread on the editor's input: accessible name, `aria-invalid`, `aria-describedby` and focus. */
+  inputProps: {
+    "aria-label": string;
+    "aria-invalid": boolean | undefined;
+    "aria-describedby": string | undefined;
+    autoFocus: boolean;
+  };
 }
 
 /**
@@ -110,6 +193,8 @@ export function formatCellValue<Row>(column: DataGridColumn<Row>, row: Row): str
   const value = column.accessor?.(row);
   if (column.format) return column.format(value, row);
   if (value === null || value === undefined) return "";
+  const option = column.options?.find((candidate) => Object.is(candidate.value, value));
+  if (option !== undefined) return option.label;
   if (value instanceof Date) return value.toISOString();
   return String(value);
 }
@@ -139,7 +224,11 @@ type SortComparator<Row> =
   | ((a: Row, b: Row) => number)
   | { accessor: (row: Row) => unknown; sign: number; type: DataGridColumnType | undefined };
 
-function compareByType(type: DataGridColumnType | undefined, a: unknown, b: unknown): number {
+export function compareByType(
+  type: DataGridColumnType | undefined,
+  a: unknown,
+  b: unknown,
+): number {
   if (type === "number") {
     const left = typeof a === "number" ? a : Number.NaN;
     const right = typeof b === "number" ? b : Number.NaN;
@@ -404,4 +493,23 @@ export function describeSort<Row>(
   });
   if (parts.length === 0) return labels.unsorted;
   return labels.sortedBy(parts.join(`, ${labels.thenBy} `));
+}
+
+/** The editor a column uses, or `null` when it has none it can use. */
+export function getEditorKind<Row>(
+  column: DataGridColumn<Row>,
+): DataGridEditorKind | "custom" | null {
+  if (typeof column.editor === "function") return "custom";
+  if (column.editor !== undefined) return column.editor;
+  switch (column.type) {
+    case "number":
+      return "number";
+    case "date":
+      return "date";
+    case "enum":
+    case "boolean":
+      return column.options === undefined ? null : "select";
+    default:
+      return "text";
+  }
 }

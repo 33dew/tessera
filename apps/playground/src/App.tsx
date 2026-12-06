@@ -3,14 +3,17 @@ import { type ReactElement, useEffect, useState } from "react";
 import { Segmented } from "./components/Segmented.tsx";
 import { ActionsForms } from "./pages/ActionsForms.tsx";
 import { AppShell } from "./pages/AppShell.tsx";
+import { CommandPalettePage } from "./pages/CommandPalettePage.tsx";
 import { DataDisplay } from "./pages/DataDisplay.tsx";
 import { DataGridPage } from "./pages/DataGridPage.tsx";
+import { DataGridProPage } from "./pages/DataGridProPage.tsx";
 import { DatesPage } from "./pages/DatesPage.tsx";
 import { Foundations } from "./pages/Foundations.tsx";
 import { Navigation } from "./pages/Navigation.tsx";
 import { Overlays } from "./pages/Overlays.tsx";
 import { Primitives } from "./pages/Primitives.tsx";
 import { SelectPage } from "./pages/SelectPage.tsx";
+import { TreeViewPage } from "./pages/TreeViewPage.tsx";
 import { type Settings, useApplySettings, useResolvedTheme } from "./settings.ts";
 
 type Route =
@@ -23,6 +26,9 @@ type Route =
   | "dates"
   | "data-display"
   | "data-grid"
+  | "data-grid-pro"
+  | "tree-view"
+  | "command-palette"
   | "app";
 
 const routes: readonly { route: Route; label: string }[] = [
@@ -35,6 +41,9 @@ const routes: readonly { route: Route; label: string }[] = [
   { route: "dates", label: "Dates" },
   { route: "data-display", label: "Data display" },
   { route: "data-grid", label: "DataGrid" },
+  { route: "data-grid-pro", label: "DataGrid Pro" },
+  { route: "tree-view", label: "TreeView" },
+  { route: "command-palette", label: "CommandPalette" },
 ];
 
 function routeFromHash(): Route {
@@ -151,6 +160,12 @@ export function App(): ReactElement {
               <DataDisplay />
             ) : route === "data-grid" ? (
               <DataGridPage />
+            ) : route === "data-grid-pro" ? (
+              <DataGridProPage />
+            ) : route === "tree-view" ? (
+              <TreeViewPage />
+            ) : route === "command-palette" ? (
+              <CommandPalettePage />
             ) : (
               <Overlays />
             )}

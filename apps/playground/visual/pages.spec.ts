@@ -21,9 +21,12 @@ const pages = [
   { slug: "dates", heading: "Dates" },
   { slug: "data-display", heading: "Data display" },
   { slug: "data-grid", heading: "DataGrid" },
+  { slug: "data-grid-pro", heading: "DataGrid Pro" },
+  { slug: "tree-view", heading: "TreeView" },
+  { slug: "command-palette", heading: "CommandPalette" },
 ] as const;
 
-const densityPages = new Set(["actions-forms", "data-display", "data-grid"]);
+const densityPages = new Set(["actions-forms", "data-display", "data-grid", "tree-view"]);
 
 async function open(
   page: Page,
@@ -116,6 +119,66 @@ for (const theme of ["light", "dark"] as const) {
     });
     await expect(page.getByRole("dialog", { name: "Order #10492" })).toBeVisible();
     await expect(page).toHaveScreenshot(`overlays-drawer-${theme}.png`);
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`DataGrid Pro states · ${theme}`, async ({ page }) => {
+    await open(page, "data-grid-pro", "DataGrid Pro", theme);
+    const grid = page.getByRole("treegrid", { name: "Orders, grouped" });
+    await grid.locator('[data-cell="2:6"]').click();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("-12");
+    await act(page, async () => {
+      await page.keyboard.press("Enter");
+    });
+    await expect(grid.getByText("Total can’t be negative.")).toBeVisible();
+    await expect(grid).toHaveScreenshot(`data-grid-pro-invalid-${theme}.png`);
+    await page.keyboard.press("Escape");
+
+    await act(page, async () => {
+      await grid.getByRole("button", { name: "Customer column menu" }).click({ force: true });
+    });
+    await expect(page.getByRole("menu", { name: "Customer column menu" })).toBeVisible();
+    await expect(page).toHaveScreenshot(`data-grid-pro-menu-${theme}.png`);
+    await dismiss(page);
+
+    await act(page, async () => {
+      await grid.getByRole("button", { name: "Edit filter on Channel" }).click();
+    });
+    await expect(page.getByRole("dialog", { name: "Filter Channel" })).toBeVisible();
+    await expect(page).toHaveScreenshot(`data-grid-pro-filter-${theme}.png`);
+  });
+
+  test(`CommandPalette open · ${theme}`, async ({ page }) => {
+    await open(page, "command-palette", "CommandPalette", theme);
+    await act(page, async () => {
+      await page.keyboard.press("Control+k");
+    });
+    await page.keyboard.type("inv");
+    await page.clock.runFor(500);
+    await expect(page.getByRole("dialog", { name: "Command palette" })).toBeVisible();
+    await expect(page).toHaveScreenshot(`command-palette-open-${theme}.png`);
+    await page.keyboard.type("qwrt");
+    await page.clock.runFor(500);
+    await expect(page).toHaveScreenshot(`command-palette-empty-${theme}.png`);
+  });
+
+  test(`TreeView loading and error · ${theme}`, async ({ page }) => {
+    await open(page, "tree-view", "TreeView", theme);
+    const tree = page.getByRole("tree", { name: "Northwind Drive" });
+    await tree.getByRole("treeitem", { name: /^Archive/ }).focus();
+    await act(page, async () => {
+      await page.keyboard.press("ArrowRight");
+    });
+    await tree.getByRole("treeitem", { name: /^Exports/ }).focus();
+    await act(page, async () => {
+      await page.keyboard.press("ArrowRight");
+    });
+    await expect(tree.getByText("Couldn’t load")).toBeVisible();
+    await expect(tree.getByText("Loading…")).toBeVisible();
+    await expect(tree).toHaveScreenshot(`tree-view-lazy-${theme}.png`);
   });
 }
 

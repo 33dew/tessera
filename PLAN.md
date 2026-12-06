@@ -155,8 +155,9 @@ Card (4 poziomy elevation), Badge, Chip (usuwalny, filtr), Avatar i AvatarGroup,
 - Bez nowych zależności runtime: sparkline to własny SVG, wirtualizacja kolumn przez `getVirtualRangeForOffsets` w `@tessera/core`. UI filtrów kolumn (popovery) przechodzi do etapu 6; w etapie 5 jest model filtrów i chipy.
 
 ### Etap 6 — DataGrid Pro za darmo
-- [ ] Przypinanie, grupowanie, edycja w komórce, zmiana kolejności kolumn, tryb serwerowy, eksport.
-- [ ] TreeView, CommandPalette.
+- [x] Przypinanie, grupowanie, edycja w komórce, zmiana kolejności kolumn, tryb serwerowy, eksport.
+- [x] TreeView, CommandPalette.
+- Bez nowych zależności runtime: wyszukiwanie rozmyte, skróty i operacje na drzewie są w `@tessera/core`, eksport to własny CSV (RFC 4180), bez XLSX.
 
 ### Etap 7 — wydanie 1.0
 - [ ] Dokumentacja wszystkich komponentów, edytor motywu, przykładowe dashboardy.

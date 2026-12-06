@@ -149,6 +149,12 @@ export type {
   ComboboxStatusInfo,
 } from "./combobox.tsx";
 export { Combobox } from "./combobox.tsx";
+export type {
+  CommandPaletteItem,
+  CommandPaletteLabels,
+  CommandPaletteProps,
+} from "./command-palette.tsx";
+export { CommandPalette, defaultCommandPaletteLabels } from "./command-palette.tsx";
 export * from "./data-grid/index.ts";
 export type {
   DateFieldInputProps,
@@ -431,6 +437,14 @@ export type {
   TooltipTriggerProps,
 } from "./tooltip.tsx";
 export { Tooltip } from "./tooltip.tsx";
+export type {
+  TreeViewItem,
+  TreeViewItemState,
+  TreeViewLabels,
+  TreeViewProps,
+  TreeViewSelectionMode,
+} from "./tree-view.tsx";
+export { defaultTreeViewLabels, TreeView } from "./tree-view.tsx";
 export type {
   CodeProps,
   HeadingLevel,

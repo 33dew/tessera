@@ -24,3 +24,5 @@
 @import "./styles/data-display.css";
 @import "./styles/table.css";
 @import "./styles/data-grid.css";
+@import "./styles/tree-view.css";
+@import "./styles/command-palette.css";

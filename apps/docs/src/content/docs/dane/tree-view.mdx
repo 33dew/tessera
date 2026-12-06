@@ -1,0 +1,72 @@
+---
+title: TreeView
+description: "Drzewo APG: strzałki, type-ahead, zaznaczanie pojedyncze i wielokrotne, trójstanowe checkboxy, leniwe wczytywanie i wirtualizacja dużych drzew."
+sidebar:
+  order: 11
+---
+
+import { TreeViewExample } from "../../../components/ProExamples.tsx";
+
+`TreeView` to wzorzec tree z WAI-ARIA APG. Drzewo jest jednym przystankiem Tab, a widoczne węzły są spłaszczone do listy i wirtualizowane, więc 50 000 węzłów przewija się płynnie. Wiersz z fokusem jest zawsze zamontowany, także poza ekranem. Węzeł z `hasChildren` bez `children` wczytuje dzieci przez `loadChildren` przy pierwszym rozwinięciu, a błąd pokazuje wiersz „Ponów”.
+
+<TreeViewExample client:visible />
+
+```tsx
+const [checked, setChecked] = useState<string[]>([]);
+
+<TreeView
+  aria-label="Dysk firmowy"
+  items={files}
+  checkable
+  checked={checked}
+  onCheckedChange={setChecked}
+  defaultExpanded={["invoices"]}
+  loadChildren={(item) => api.children(item.id)}
+/>
+```
+
+## Elementy
+
+| Pole | Opis |
+| --- | --- |
+| `id`, `label` | Identyfikator i tekst (nazwa dostępna, type-ahead). |
+| `children`, `hasChildren` | Dzieci albo informacja, że dzieci wczyta `loadChildren`. |
+| `icon`, `meta` | Ikona (domyślnie folder albo plik) i tekst po prawej, np. rozmiar. |
+| `disabled`, `data` | Węzeł pomijany przez nawigację i zaznaczanie; dowolne dane aplikacji. |
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `selectionMode` | `single` (domyślnie), `multiple` albo `none` (domyślne przy `checkable`). |
+| `value` / `defaultValue` / `onValueChange` | Zaznaczone ID. |
+| `expanded` / `defaultExpanded` / `onExpandedChange` | Rozwinięte ID. |
+| `checkable`, `checked` / `defaultChecked` / `onCheckedChange` | Trójstanowe checkboxy. ID rodzica zaznacza też jego potomków, również wczytanych później; rodzic ma stan mieszany, gdy zaznaczona jest część dzieci. |
+| `loadChildren` | `(item) => Promise<TreeViewItem[]>`; w trakcie węzeł ma `aria-busy`. |
+| `onAction` | Enter albo klik, np. otwarcie pliku. |
+| `renderItem` | Własna etykieta i meta wiersza; chevron, checkbox i ikona zostają. |
+| `disabled`, `labels` | Wyłączenie całego drzewa; teksty do tłumaczenia. |
+
+Funkcje `flattenTree`, `getTreeCheckStates` i `toggleTreeChecked` z `@tessera/core` liczą to samo bez komponentu, na przykład na serwerze.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ↑ ↓ | Poprzedni / następny widoczny węzeł. |
+| → | Rozwija węzeł, a na rozwiniętym przechodzi do pierwszego dziecka; po błędzie ponawia wczytywanie. |
+| ← | Zwija węzeł, a na zwiniętym przechodzi do rodzica. W RTL strzałki są odwrócone. |
+| Home / End | Pierwszy / ostatni widoczny węzeł. |
+| Enter | Zaznacza (w trybie `single`), rozwija folder i wywołuje `onAction`. |
+| Spacja | Przełącza checkbox albo zaznaczenie. |
+| * | Rozwija wszystkie węzły na tym poziomie. |
+| Shift+↑ ↓, Ctrl+A | Rozszerza zaznaczenie / zaznacza wszystko (tryb `multiple`). |
+| Litery | Type-ahead: następny węzeł zaczynający się od wpisanego tekstu. |
+
+Myszą: klik zaznacza, Ctrl/⌘+klik przełącza, Shift+klik zaznacza zakres; chevron rozwija, a checkbox przełącza bez zmiany zaznaczenia.
+
+## Dostępność
+
+- `role="tree"` z `aria-multiselectable`; wiersze `treeitem` mają `aria-level`, `aria-posinset`, `aria-setsize`, `aria-expanded` i `aria-selected` albo `aria-checked` (`mixed` dla stanu mieszanego), więc czytnik zna strukturę mimo płaskiego DOM-u.
+- Fokus jest ruchomy (roving tabindex); wiersze statusu wczytywania są ukryte dla czytników, a błąd wczytywania jest ogłaszany w regionie `status` i opisuje węzeł przez `aria-describedby`.
+- Stan części jest w `data-state`, `data-selected`, `data-disabled`, więc da się go stylować z zewnątrz.

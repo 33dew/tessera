@@ -1,11 +1,11 @@
 ---
 title: DataGrid
-description: "Siatka danych ARIA: nawigacja po komórkach, sortowanie wielokolumnowe, filtry, zaznaczanie, wirtualizacja 100 000 wierszy."
+description: "Siatka danych ARIA: nawigacja po komórkach, sortowanie, filtry, zaznaczanie, przypinanie i zmiana kolejności kolumn, grupowanie, edycja w komórkach, eksport CSV i tryb serwerowy."
 sidebar:
   order: 10
 ---
 
-import { DataGridExample } from "../../../components/DataExamples.tsx";
+import { DataGridExample, DataGridProExample } from "../../../components/DataExamples.tsx";
 
 `DataGrid` to wzorzec grid z WAI-ARIA APG. Siatka jest jednym przystankiem Tab, a po komórkach chodzi się strzałkami. Wiersze i kolumny są wirtualizowane: 100 000 wierszy renderuje się w kilkadziesiąt milisekund (benchmark w playgroundzie pilnuje test e2e). Logika siedzi w headless `useDataGrid`, a `DataGridView` i gotowy `DataGrid` z paskiem narzędzi, paskiem zaznaczenia i stopką tylko ją rysują.
 
@@ -55,8 +55,62 @@ Każdy stan jest kontrolowany albo nie: `sort` / `defaultSort` / `onSortChange` 
 | / | Przenosi do pola szukania. |
 | Tab | Wychodzi z siatki. |
 
+## Funkcje Pro
+
+Wszystko poniżej jest darmowe i działa razem z wirtualizacją wierszy i kolumn. Przykład grupuje faktury według statusu, przypina kolumnę „Faktura” do lewej, pozwala edytować klienta, status i kwotę, a pasek narzędzi ma menu kolumn i eksport.
+
+<DataGridProExample client:visible />
+
+```tsx
+const [rows, setRows] = useState(invoices);
+
+<DataGrid
+  aria-label="Faktury według statusu"
+  columns={columns}
+  rows={rows}
+  getRowId={(row) => row.id}
+  defaultGrouping={["status"]}
+  columnsMenu
+  exportable={{ filename: "faktury.csv" }}
+  onCellEditCommit={({ rowId, columnId, value }) =>
+    setRows((current) => current.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))
+  }
+/>
+```
+
+### Kolumny: przypinanie, kolejność, szerokość, widoczność
+
+Kolumna przypięta (`pinned: "start" | "end"` albo stan `columnPinning` / `defaultColumnPinning` / `onColumnPinningChange`) zostaje przy krawędzi, a środek przewija się pod nią; w RTL `start` jest po prawej. Kolejność to `columnOrder`, szerokości z przeciągania uchwytu to `columnWidths` (z granicami `minWidth` i `maxWidth`), widoczność to `columnVisibility`. Każdy z tych stanów jest kontrolowany albo nie. Kolumnę przeciąga się za nagłówek albo przesuwa Ctrl+Shift+← →; uchwyt szerokości jest separatorem ARIA: F2 na nagłówku i Tab przenoszą na niego fokus, strzałki zmieniają szerokość o 8 px (z Shift o 32 px), Home i End ustawiają minimum i maksimum, a Enter albo dwuklik dopasowuje szerokość do treści. Menu nagłówka (przycisk albo Alt+↓) sortuje, filtruje, przypina, grupuje, dopasowuje szerokość i ukrywa kolumnę.
+
+### Grupowanie i agregaty
+
+`grouping` / `defaultGrouping` / `onGroupingChange` to lista kolumn od zewnętrznej. Siatka zmienia się wtedy w `role="treegrid"`: wiersze grup mają `aria-level` i `aria-expanded`, → i ← je rozwijają i zwijają, a stan otwarcia to `expanded` / `defaultExpanded` / `onExpandedChange`. Kolumna z `aggregate` (`sum`, `avg`, `min`, `max`, `count`, `distinct` albo własna funkcja) pokazuje podsumowanie w wierszach grup i w wierszu „Wszystkie” na dole; `groupLabel` rysuje własną treść grupy, na przykład plakietkę statusu.
+
+### Edycja w komórkach
+
+Kolumna z `editable` (albo funkcją decydującą per wiersz) wchodzi w edycję po Enter, F2, dwukliku albo po wpisaniu znaku. Edytor wynika z typu: tekst, liczba, data (z `DatePicker`) albo lista dla `enum` z `options`; można też podać własny przez `editor`. `validate` zwraca komunikat błędu albo nic; nieprawidłowa komórka ma `aria-invalid` i opis błędu. Zatwierdzona wartość trafia do `onCellEditCommit`; jeśli zwróci obietnicę, komórka pokazuje zapisywanie, a odrzucenie oznacza ją jako błędną. Headless API to `startEditing`, `commitEdit`, `cancelEdit` i `editing`.
+
+| Klawisz | Działanie w edytorze |
+| --- | --- |
+| Enter | Zatwierdza i przechodzi komórkę niżej (Shift+Enter wyżej). |
+| Tab / Shift+Tab | Zatwierdza i przechodzi do następnej / poprzedniej edytowalnej komórki. |
+| Escape | Anuluje zmianę i wraca do komórki. |
+
+### Filtry kolumn
+
+Menu kolumny otwiera popover filtra zależny od typu: tekst z operatorem, zakres liczb albo dat, zbiór wartości z licznikami (fasety z `options` albo z danych) i podglądem liczby pasujących wierszy przed „Zastosuj”. Filtry trafiają do istniejącego modelu `columnFilters`, więc chipy, `manualFiltering` i serwer działają bez zmian.
+
+### Eksport CSV
+
+`exportable` dodaje menu „Export” z zakresami `view` (bieżący widok: filtry i sort), `all`, `selected` i `page`. Headless: `grid.getCsv(scope, { delimiter, header, newline })` zwraca tekst, `grid.exportCsv(scope, { filename })` pobiera plik, a `toCsv` i `downloadCsv` są eksportowane osobno. Pola są escapowane według RFC 4180; liczby i daty trafiają w surowej postaci, a wartości z `options` jako etykiety. Kolumna może nadpisać wartość przez `exportValue`.
+
+### Tryb serwerowy
+
+Z `manualSorting`, `manualFiltering`, `manualPagination` i `rowCount` siatka tylko zgłasza zmiany stanu, a dane dostarcza aplikacja. `loading` pokazuje nakładkę (bez wierszy szkielet), `error` pokazuje stan błędu albo, gdy wiersze już są, pasek „nie udało się odświeżyć” nad ostatnimi danymi, a `onRetry` dodaje przycisk „Spróbuj ponownie”. Playground ma przykład z udawanym API, opóźnieniem i przełącznikiem błędów.
+
 ## Dostępność
 
 - `role="grid"` z `aria-rowcount`, `aria-colcount` i `aria-multiselectable`; każdy wiersz ma prawdziwy `aria-rowindex`, także po przewinięciu i między stronami.
 - `aria-sort` ma tylko główna kolumna sortowania; kolejne poziomy mają widoczny numer i tekst „sort level 2”, a zmiana sortowania jest ogłaszana słowami.
 - Kontrolki w komórkach mają `tabindex="-1"`, więc Tab nie wpada w setki przycisków.
+- Przy grupowaniu siatka ma `role="treegrid"`, a przesunięcie kolumny, zmiana szerokości i zapis komórki są ogłaszane w regionie `status`.

@@ -232,6 +232,13 @@ function SelectRootImpl(props: SelectRootProps): ReactElement {
     [interactive, items, values, highlight, setOpenState],
   );
 
+  const highlightOnMount = useRef(open);
+  useIsomorphicLayoutEffect(() => {
+    if (!highlightOnMount.current || items.length === 0) return;
+    highlightOnMount.current = false;
+    if (open && highlighted === null) openWith("selected");
+  }, [items, open, highlighted, openWith]);
+
   const selectValue = useCallback(
     (value: string) => {
       if (!interactive) return;
