@@ -79,6 +79,7 @@ function staticDeclarations(): Declarations {
       `duration-${key}`,
       value,
     ]),
+    ["duration-loop", motion.loopDuration],
     ["ease", motion.ease],
     ["motion-factor", 1],
     ["focus-ring-width", focusRing.width],

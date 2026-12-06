@@ -149,8 +149,10 @@ Card (4 poziomy elevation), Badge, Chip (usuwalny, filtr), Avatar i AvatarGroup,
 - [x] Calendar, DatePicker, DateRangePicker, TimeField, DateTimePicker.
 
 ### Etap 5 — dane
-- [ ] Card, Badge, Chip, Avatar, Meter, Progress, Stat, EmptyState, Table.
-- [ ] DataGrid: rdzeń (sort, filtr, zaznaczanie, wirtualizacja, klawiatura).
+- [x] Card, Badge, Chip, Avatar, Meter, Progress, Stat, EmptyState, Table.
+- [x] DataGrid: rdzeń (sort, filtr, zaznaczanie, wirtualizacja, klawiatura).
+- [x] Testy wizualne `toHaveScreenshot` w kontenerze Playwrighta (`pnpm test:visual`), pierwszy dzień tygodnia z locale.
+- Bez nowych zależności runtime: sparkline to własny SVG, wirtualizacja kolumn przez `getVirtualRangeForOffsets` w `@tessera/core`. UI filtrów kolumn (popovery) przechodzi do etapu 6; w etapie 5 jest model filtrów i chipy.
 
 ### Etap 6 — DataGrid Pro za darmo
 - [ ] Przypinanie, grupowanie, edycja w komórce, zmiana kolejności kolumn, tryb serwerowy, eksport.

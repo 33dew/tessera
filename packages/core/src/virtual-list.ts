@@ -61,6 +61,36 @@ export function getVirtualRange(
 }
 
 /**
+ * The range of items with different sizes (such as grid columns) to render for a scroll
+ * position, overscan included, as `[first, last]` indices, or `null` when there are none.
+ * `offsets[i]` is where item `i` starts and `total` where the last one ends.
+ */
+export function getVirtualRangeForOffsets(
+  offsets: readonly number[],
+  total: number,
+  scrollOffset: number,
+  viewportSize: number,
+  overscan: number,
+): [number, number] | null {
+  const count = offsets.length;
+  if (count === 0) return null;
+  const find = (position: number) => {
+    let low = 0;
+    let high = count - 1;
+    while (low < high) {
+      const middle = (low + high + 1) >> 1;
+      if ((offsets[middle] ?? 0) <= position) low = middle;
+      else high = middle - 1;
+    }
+    return low;
+  };
+  const start = Math.max(0, Math.min(scrollOffset, total));
+  const first = find(start);
+  const last = find(Math.max(start, Math.min(total, start + viewportSize) - 0.5));
+  return [Math.max(0, first - overscan), Math.min(count - 1, last + overscan)];
+}
+
+/**
  * Renders only the rows of a long list that are in view, plus a few around them. Rows have a
  * fixed height, so the scrollbar is exact and scrolling to any row is instant. Used by Combobox
  * for thousands of options and by DataGrid.

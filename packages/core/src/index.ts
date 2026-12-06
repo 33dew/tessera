@@ -55,6 +55,6 @@ export type {
   VirtualItem,
   VirtualList,
 } from "./virtual-list.ts";
-export { getVirtualRange, useVirtualList } from "./virtual-list.ts";
+export { getVirtualRange, getVirtualRangeForOffsets, useVirtualList } from "./virtual-list.ts";
 export type { VisuallyHiddenProps } from "./visually-hidden.tsx";
 export { VisuallyHidden, visuallyHiddenStyle } from "./visually-hidden.tsx";

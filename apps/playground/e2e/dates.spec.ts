@@ -226,3 +226,20 @@ test("segments follow the locale: pl-PL and en-US", async ({ page }) => {
   await expect(page.getByRole("grid", { name: "December 2026" }).first()).toBeVisible();
   await expect(us.getByRole("spinbutton").first()).toHaveAttribute("aria-valuenow", "12");
 });
+
+test("weeks start on the locale's first day unless overridden", async ({ page }) => {
+  await openDates(page);
+  const firstHeader = () =>
+    page.locator(".pg-card", { hasText: "day view" }).getByRole("columnheader").nth(1);
+  await expect(firstHeader()).toHaveAccessibleName("poniedziałek");
+
+  await page.getByRole("radio", { name: "en-US", exact: true }).check();
+  await expect(firstHeader()).toHaveAccessibleName("Sunday");
+
+  await page.getByRole("radio", { name: "Monday", exact: true }).check();
+  await expect(firstHeader()).toHaveAccessibleName("Monday");
+
+  await page.getByRole("radio", { name: "From locale", exact: true }).check();
+  await page.getByRole("radio", { name: "de-DE", exact: true }).check();
+  await expect(firstHeader()).toHaveAccessibleName("Montag");
+});

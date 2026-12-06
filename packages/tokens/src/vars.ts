@@ -40,6 +40,7 @@ export type TokenName =
   | `z-${keyof typeof zIndex}`
   | `bp-${keyof typeof breakpoint}`
   | `duration-${keyof typeof motion.duration}`
+  | "duration-loop"
   | "ease"
   | "motion-factor"
   | "focus-ring-width"

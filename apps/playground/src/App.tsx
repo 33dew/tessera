@@ -3,6 +3,8 @@ import { type ReactElement, useEffect, useState } from "react";
 import { Segmented } from "./components/Segmented.tsx";
 import { ActionsForms } from "./pages/ActionsForms.tsx";
 import { AppShell } from "./pages/AppShell.tsx";
+import { DataDisplay } from "./pages/DataDisplay.tsx";
+import { DataGridPage } from "./pages/DataGridPage.tsx";
 import { DatesPage } from "./pages/DatesPage.tsx";
 import { Foundations } from "./pages/Foundations.tsx";
 import { Navigation } from "./pages/Navigation.tsx";
@@ -19,6 +21,8 @@ type Route =
   | "select"
   | "navigation"
   | "dates"
+  | "data-display"
+  | "data-grid"
   | "app";
 
 const routes: readonly { route: Route; label: string }[] = [
@@ -29,6 +33,8 @@ const routes: readonly { route: Route; label: string }[] = [
   { route: "select", label: "Select" },
   { route: "navigation", label: "Navigation" },
   { route: "dates", label: "Dates" },
+  { route: "data-display", label: "Data display" },
+  { route: "data-grid", label: "DataGrid" },
 ];
 
 function routeFromHash(): Route {
@@ -141,6 +147,10 @@ export function App(): ReactElement {
               <Navigation />
             ) : route === "dates" ? (
               <DatesPage />
+            ) : route === "data-display" ? (
+              <DataDisplay />
+            ) : route === "data-grid" ? (
+              <DataGridPage />
             ) : (
               <Overlays />
             )}

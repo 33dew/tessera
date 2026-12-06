@@ -350,6 +350,8 @@ export const motion = {
   },
   /** Every duration is capped to this when reduced motion is requested. */
   reducedDuration: "120ms",
+  /** One cycle of looping indicators (indeterminate progress, skeleton shimmer), which stop under reduced motion instead. */
+  loopDuration: "1400ms",
   ease: "cubic-bezier(0.2, 0, 0, 1)",
 } as const;
 

@@ -1,0 +1,39 @@
+---
+title: Avatar
+description: "Awatar z inicjałami jako zastępstwem zepsutego obrazka, statusem obecności opisanym słowami i grupą z „+N”."
+sidebar:
+  order: 3
+---
+
+import { AvatarExample } from "../../../components/DataExamples.tsx";
+
+`Avatar` pokazuje zdjęcie, a gdy go brak lub się nie wczyta, inicjały na stałym kolorze danych (kolor wynika z `colorKey` albo imienia). Bez imienia pokazuje ikonę osoby. Status obecności to kropka o różnym kształcie i część dostępnej nazwy. `AvatarGroup` nakłada twarze i chowa resztę za przyciskiem „+N”, który otwiera listę.
+
+<AvatarExample client:visible />
+
+```tsx
+<Avatar name="Ola Nowak" src={user.photo} status="online" size="lg" />
+
+<AvatarGroup aria-label="Recenzenci: 9 osób" max={4} size="sm">
+  {people.map((person) => <Avatar key={person.id} name={person.name} colorKey={person.id} />)}
+</AvatarGroup>
+```
+
+## Propsy
+
+| Komponent | Prop | Opis |
+| --- | --- | --- |
+| `Avatar` | `src`, `name` | Zdjęcie i imię; imię daje inicjały i nazwę dostępną. |
+| `Avatar` | `size` | `2xs` 20, `xs` 24, `sm` 32, `md` 40 (domyślny), `lg` 48, `xl` 64 px. |
+| `Avatar` | `status` | `online`, `away`, `busy`, `offline`. |
+| `Avatar` | `colorKey` | Klucz stałego koloru, np. ID użytkownika. |
+| `Avatar` | `decorative` | Ukrywa awatar, gdy imię stoi obok. |
+| `Avatar` | `labels` | Teksty statusów i „Unknown user” do tłumaczenia. |
+| `AvatarGroup` | `max` (`4`), `size`, `aria-label` | Liczba twarzy przed „+N” i nazwa grupy. |
+
+Stan: `data-fallback` (`image`, `initials`, `icon`), `data-status`, `data-color`.
+
+## Dostępność
+
+- Awatar ma `role="img"` i nazwę „Ola Nowak, Online”; status nie zależy tylko od koloru, bo kropki różnią się kształtem i nazwa go wymienia.
+- Inicjały są ciemniejszym (lub w ciemnym motywie jaśniejszym) odcieniem koloru danych, żeby kontrast tekstu był co najmniej 4,5:1.

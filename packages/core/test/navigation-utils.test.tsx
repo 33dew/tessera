@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { hideOthers } from "../src/hide-others.ts";
 import { getPageItems } from "../src/pagination.ts";
 import { findTextMatch, foldText } from "../src/text-match.ts";
-import { getVirtualRange, useVirtualList } from "../src/virtual-list.ts";
+import { getVirtualRange, getVirtualRangeForOffsets, useVirtualList } from "../src/virtual-list.ts";
 
 const pages = (page: number, pageCount: number, siblings?: number) =>
   getPageItems({ page, pageCount, siblings })
@@ -114,5 +114,27 @@ describe("hideOthers", () => {
     expect(byId("second")).not.toHaveAttribute("inert");
     expect(byId("frozen")).toHaveAttribute("inert");
     document.body.innerHTML = "";
+  });
+});
+
+describe("getVirtualRangeForOffsets", () => {
+  const widths = [100, 200, 50, 150, 300];
+  const offsets = widths.map((_, index) => widths.slice(0, index).reduce((a, b) => a + b, 0));
+  const total = 800;
+
+  it("finds the items that overlap the viewport", () => {
+    expect(getVirtualRangeForOffsets(offsets, total, 0, 250, 0)).toEqual([0, 1]);
+    expect(getVirtualRangeForOffsets(offsets, total, 120, 200, 0)).toEqual([1, 2]);
+    expect(getVirtualRangeForOffsets(offsets, total, 500, 300, 0)).toEqual([4, 4]);
+  });
+
+  it("adds overscan within bounds", () => {
+    expect(getVirtualRangeForOffsets(offsets, total, 300, 50, 1)).toEqual([1, 3]);
+    expect(getVirtualRangeForOffsets(offsets, total, 0, 100, 2)).toEqual([0, 2]);
+  });
+
+  it("clamps scroll positions and handles no items", () => {
+    expect(getVirtualRangeForOffsets(offsets, total, 5000, 300, 0)).toEqual([4, 4]);
+    expect(getVirtualRangeForOffsets([], 0, 0, 300, 2)).toBeNull();
   });
 });

@@ -32,6 +32,17 @@ const paths = {
   panelLeft: "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM9 4v16",
   info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-4M12 8h.01",
   checkCircle: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12l3 3 5-6",
+  minusCircle: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM8 12h8",
+  arrowUp: "M12 19V5M6 11l6-6 6 6",
+  arrowDown: "M12 5v14M6 13l6 6 6-6",
+  sortable: "M8 9l4-4 4 4M8 15l4 4 4-4",
+  trendUp: "M7 17 17 7M8 7h9v9",
+  trendDown: "M7 7l10 10M17 8v9H8",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0",
+  copy: "M9 9h11v11H9ZM5 15H4V4h11v1",
+  filter: "M3 5h18M6 12h12M10 19h4",
+  sparkle: "M12 3v4M12 17v4M3 12h4M17 12h4",
+  inbox: "M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6Z",
 } as const;
 
 export type IconName = keyof typeof paths;

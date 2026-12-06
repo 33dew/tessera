@@ -5,6 +5,7 @@ import {
   type DateRange,
   DateRangePicker,
   DateTimePicker,
+  type DayOfWeek,
   Field,
   Kbd,
   RangeCalendar,
@@ -64,13 +65,28 @@ function Cap({ children }: { children: ReactNode }): ReactElement {
 interface DemoProps {
   locale: DemoLocale;
   text: DemoText;
+  firstDayOfWeek: DayOfWeek | undefined;
 }
+
+type WeekStart = "locale" | "monday" | "sunday";
+
+const weekStarts: readonly { value: WeekStart; label: string }[] = [
+  { value: "locale", label: "From locale" },
+  { value: "monday", label: "Monday" },
+  { value: "sunday", label: "Sunday" },
+];
+
+const weekStartDays: Record<WeekStart, DayOfWeek | undefined> = {
+  locale: undefined,
+  monday: 1,
+  sunday: 0,
+};
 
 const min: CalendarDate = { year: 2026, month: 12, day: 7 };
 const pickupMax: TimeValue = { hour: 17, minute: 0 };
 const pickupMin: TimeValue = { hour: 7, minute: 0 };
 
-function CalendarViews({ locale, text }: DemoProps): ReactElement {
+function CalendarViews({ locale, text, firstDayOfWeek }: DemoProps): ReactElement {
   return (
     <div className="dt-calendars">
       <div className="pg-card pg-stack-sm">
@@ -78,6 +94,7 @@ function CalendarViews({ locale, text }: DemoProps): ReactElement {
         <Calendar
           aria-label="Delivery calendar"
           locale={locale}
+          firstDayOfWeek={firstDayOfWeek}
           labels={text.calendar}
           defaultValue={SELECTED}
           showWeekNumbers
@@ -91,6 +108,7 @@ function CalendarViews({ locale, text }: DemoProps): ReactElement {
         <Calendar
           aria-label="Month view"
           locale={locale}
+          firstDayOfWeek={firstDayOfWeek}
           labels={text.calendar}
           defaultValue={SELECTED}
           defaultView="month"
@@ -101,6 +119,7 @@ function CalendarViews({ locale, text }: DemoProps): ReactElement {
         <Calendar
           aria-label="Year view"
           locale={locale}
+          firstDayOfWeek={firstDayOfWeek}
           labels={text.calendar}
           defaultValue={SELECTED}
           defaultView="year"
@@ -136,9 +155,10 @@ function CalendarViews({ locale, text }: DemoProps): ReactElement {
   );
 }
 
-function DatePickerStates({ locale, text }: DemoProps): ReactElement {
+function DatePickerStates({ locale, text, firstDayOfWeek }: DemoProps): ReactElement {
   const common = {
     locale,
+    firstDayOfWeek,
     labels: { ...text.calendar, ...text.picker },
     validationMessage: text.validation,
     isDateUnavailable: isSunday,
@@ -190,7 +210,7 @@ function DatePickerStates({ locale, text }: DemoProps): ReactElement {
   );
 }
 
-function RangeDemos({ locale, text }: DemoProps): ReactElement {
+function RangeDemos({ locale, text, firstDayOfWeek }: DemoProps): ReactElement {
   const [range, setRange] = useState<DateRange | null>(RANGE);
   const [inline, setInline] = useState<DateRange | null>(null);
   const labels = { ...text.calendar, ...text.range };
@@ -203,6 +223,7 @@ function RangeDemos({ locale, text }: DemoProps): ReactElement {
             <DateRangePicker
               name="period"
               locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
               labels={labels}
               presets={text.presets}
               validationMessage={text.validation}
@@ -221,6 +242,7 @@ function RangeDemos({ locale, text }: DemoProps): ReactElement {
             <DateRangePicker
               name="period-short"
               locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
               labels={labels}
               presets={false}
               validationMessage={text.validation}
@@ -229,10 +251,20 @@ function RangeDemos({ locale, text }: DemoProps): ReactElement {
             />
           </Field>
           <Field label={text.period} disabled>
-            <DateRangePicker locale={locale} labels={labels} defaultValue={RANGE} />
+            <DateRangePicker
+              locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
+              labels={labels}
+              defaultValue={RANGE}
+            />
           </Field>
           <Field label={text.period} readOnly>
-            <DateRangePicker locale={locale} labels={labels} defaultValue={RANGE} />
+            <DateRangePicker
+              locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
+              labels={labels}
+              defaultValue={RANGE}
+            />
           </Field>
         </div>
       </div>
@@ -241,6 +273,7 @@ function RangeDemos({ locale, text }: DemoProps): ReactElement {
         <RangeCalendar
           aria-label="Inline range"
           locale={locale}
+          firstDayOfWeek={firstDayOfWeek}
           labels={text.calendar}
           months={2}
           value={inline}
@@ -254,7 +287,7 @@ function RangeDemos({ locale, text }: DemoProps): ReactElement {
   );
 }
 
-function TimeDemos({ locale, text }: DemoProps): ReactElement {
+function TimeDemos({ locale, text, firstDayOfWeek }: DemoProps): ReactElement {
   const common = { locale, labels: text.picker, validationMessage: text.validation };
   return (
     <div className="pg-stack">
@@ -324,6 +357,7 @@ function TimeDemos({ locale, text }: DemoProps): ReactElement {
           <Field label={text.pickupAt}>
             <DateTimePicker
               {...common}
+              firstDayOfWeek={firstDayOfWeek}
               labels={{ ...text.calendar, ...text.picker }}
               name="pickup-at"
               hourCycle={24}
@@ -351,15 +385,17 @@ function TimeDemos({ locale, text }: DemoProps): ReactElement {
 
 export function DatesPage(): ReactElement {
   const [locale, setLocale] = useState<DemoLocale>("pl-PL");
+  const [weekStart, setWeekStart] = useState<WeekStart>("locale");
   const text = demoText[locale];
-  const props = { locale, text };
+  const props = { locale, text, firstDayOfWeek: weekStartDays[weekStart] };
   return (
     <div className="pg-page">
       <header className="pg-hero">
         <h1>Dates</h1>
         <p className="pg-text-md pg-muted">
           Calendar, DatePicker, DateRangePicker, TimeField and DateTimePicker. Order, separators,
-          names and the first day of the week come from Intl for the chosen locale.
+          names and the first day of the week come from Intl for the chosen locale (Monday for pl-PL
+          and de-DE, Sunday for en-US); “Week starts” overrides it.
         </p>
         <div className="dt-locale">
           <Segmented
@@ -368,9 +404,15 @@ export function DatesPage(): ReactElement {
             options={demoLocales}
             onValueChange={setLocale}
           />
+          <Segmented
+            label="Week starts"
+            value={weekStart}
+            options={weekStarts}
+            onValueChange={setWeekStart}
+          />
         </div>
       </header>
-      <div key={locale} className="pg-stack">
+      <div key={`${locale}-${weekStart}`} className="pg-stack">
         <Section
           index={1}
           description="Day, month and year views. ISO week numbers on the left. Today has a ring, selection a solid fill, unavailable days a strike."

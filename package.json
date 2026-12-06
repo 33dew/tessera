@@ -15,6 +15,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter @tessera/playground test:e2e",
+    "test:visual": "pnpm --filter @tessera/playground test:visual",
+    "test:visual:update": "pnpm --filter @tessera/playground test:visual:update",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "changeset": "changeset"
   },

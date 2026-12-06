@@ -51,12 +51,20 @@ describe("Calendar", () => {
     expect(day(/30 listopada 2026/)).toHaveAttribute("data-outside-month");
   });
 
-  it("starts weeks on firstDayOfWeek", () => {
-    render(<Calendar locale="en-US" firstDayOfWeek={0} defaultValue={d(2026, 12, 18)} />);
+  it("starts weeks on the locale's first day", () => {
+    render(<Calendar locale="en-US" defaultValue={d(2026, 12, 18)} />);
     const headers = screen.getAllByRole("columnheader");
     expect(headers[0]).toHaveAccessibleName("Sunday");
     expect(screen.getAllByRole("row")[1]?.querySelector("button")).toHaveAccessibleName(
       /November 29, 2026/,
+    );
+  });
+
+  it("lets firstDayOfWeek override the locale", () => {
+    render(<Calendar locale="en-US" firstDayOfWeek={1} defaultValue={d(2026, 12, 18)} />);
+    expect(screen.getAllByRole("columnheader")[0]).toHaveAccessibleName("Monday");
+    expect(screen.getAllByRole("row")[1]?.querySelector("button")).toHaveAccessibleName(
+      /November 30, 2026/,
     );
   });
 
@@ -79,20 +87,20 @@ describe("Calendar", () => {
     await user.keyboard("{ArrowLeft}{ArrowUp}");
     expect(focused()).toHaveAccessibleName(/December 16/);
     await user.keyboard("{Home}");
-    expect(focused()).toHaveAccessibleName(/Monday, December 14/);
+    expect(focused()).toHaveAccessibleName(/Sunday, December 13/);
     await user.keyboard("{End}");
-    expect(focused()).toHaveAccessibleName(/Sunday, December 20/);
+    expect(focused()).toHaveAccessibleName(/Saturday, December 19/);
     await user.keyboard("{PageDown}");
-    expect(focused()).toHaveAccessibleName(/January 20, 2027/);
+    expect(focused()).toHaveAccessibleName(/January 19, 2027/);
     expect(screen.getByRole("grid", { name: "January 2027" })).toBeInTheDocument();
     await user.keyboard("{Shift>}{PageUp}{/Shift}");
-    expect(focused()).toHaveAccessibleName(/January 20, 2026/);
+    expect(focused()).toHaveAccessibleName(/January 19, 2026/);
     await user.keyboard("{PageUp}");
-    expect(focused()).toHaveAccessibleName(/December 20, 2025/);
+    expect(focused()).toHaveAccessibleName(/December 19, 2025/);
     await user.keyboard("{Enter}");
-    expect(onValueChange).toHaveBeenLastCalledWith(d(2025, 12, 20));
+    expect(onValueChange).toHaveBeenLastCalledWith(d(2025, 12, 19));
     await user.keyboard("{ArrowRight} ");
-    expect(onValueChange).toHaveBeenLastCalledWith(d(2025, 12, 21));
+    expect(onValueChange).toHaveBeenLastCalledWith(d(2025, 12, 20));
     expect(focused().closest("td")).toHaveAttribute("aria-selected", "true");
   });
 

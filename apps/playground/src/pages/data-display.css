@@ -1,0 +1,150 @@
+.dd-cap {
+  color: var(--ts-text-muted);
+  font-family: var(--ts-font-mono);
+  font-size: var(--ts-text-2xs);
+  line-height: var(--ts-text-2xs-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dd-media {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ts-space-1);
+  block-size: 96px;
+  padding: var(--ts-space-3) var(--ts-space-4) 0;
+}
+
+.dd-media > span {
+  flex: 1;
+  border-start-start-radius: var(--ts-radius-sm);
+  border-start-end-radius: var(--ts-radius-sm);
+  background: var(--ts-border-strong);
+}
+
+.dd-media > span[data-current] {
+  background: var(--ts-data-1);
+}
+
+.dd-badge-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-space-2);
+}
+
+.dd-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ts-space-2);
+}
+
+.dd-avatars {
+  align-items: center;
+}
+
+.dd-presence {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--ts-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-presence li {
+  display: flex;
+  align-items: center;
+  gap: var(--ts-space-2);
+  font-size: var(--ts-text-sm);
+}
+
+.dd-inline-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 var(--ts-space-6);
+}
+
+.dd-rings {
+  gap: var(--ts-space-6);
+}
+
+.dd-grow {
+  flex: 1;
+}
+
+.dd-skeleton-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--ts-space-4);
+}
+
+.dg-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ts-space-2);
+}
+
+.dg-bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ts-space-2) var(--ts-space-5);
+  font-size: var(--ts-text-sm);
+}
+
+.dg-bench dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ts-space-2) var(--ts-space-5);
+  margin: 0;
+}
+
+.dg-bench div {
+  display: flex;
+  gap: var(--ts-space-1);
+}
+
+.dg-bench dt {
+  color: var(--ts-text-muted);
+}
+
+.dg-bench dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--ts-font-weight-semibold);
+}
+
+.dg-customer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ts-space-2);
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+.dg-customer > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dg-muted {
+  color: var(--ts-text-muted);
+}
+
+.dg-mono {
+  font-family: var(--ts-font-mono);
+  font-size: var(--ts-text-xs);
+}
+
+.dd-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dd-fieldset > legend {
+  margin-block-end: var(--ts-space-2);
+  padding: 0;
+}

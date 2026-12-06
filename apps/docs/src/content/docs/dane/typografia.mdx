@@ -1,0 +1,24 @@
+---
+title: Typografia
+description: "Text, Heading, Link, Code i Separator na tokenach typografii."
+sidebar:
+  order: 8
+---
+
+Komponenty tekstu biorą rozmiary, kolory i grubości z tokenów, więc działają w obu motywach i wszystkich gęstościach.
+
+```tsx
+<Heading level={2} size="xl">Zamówienie #10471</Heading>
+<Text as="p" tone="muted">Złożone <Text numeric>18 lis 2026</Text> przez <Code>erp-sync</Code>.</Text>
+<Link href="/polityka">Zasady realizacji</Link>
+<Link href="https://przewoznik.example" external>Portal przewoźnika</Link>
+<Separator orientation="vertical" />
+```
+
+| Komponent | Prop | Opis |
+| --- | --- | --- |
+| `Text` | `as`, `size`, `tone`, `weight`, `numeric`, `mono`, `truncate`, `asChild` | Rozmiary `2xs`–`3xl`, tony `default`, `muted`, `faint`, `accent` i statusy. |
+| `Heading` | `level`, `size` | Poziom semantyczny niezależny od rozmiaru. |
+| `Link` | `variant` (`inline`, `standalone`, `muted`), `external`, `externalLabel`, `asChild` | `external` otwiera w nowej karcie z `rel="noopener noreferrer"` i mówi o tym czytnikom. |
+| `Code` | `variant` (`soft` \| `plain`) | Kod w linii. |
+| `Separator` | `orientation`, `decorative` (`true`) | Dekoracyjny ma `role="none"`, inaczej `role="separator"`. |

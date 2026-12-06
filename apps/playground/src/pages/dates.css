@@ -13,5 +13,7 @@
 
 .dt-locale {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--ts-space-4);
   margin-top: var(--ts-space-2);
 }

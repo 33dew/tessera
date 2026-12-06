@@ -26,7 +26,7 @@ import { Popover } from "./popover.tsx";
 
 /** Calendar options shared by the pickers. */
 export interface PickerCalendarProps {
-  /** First day of the week, as in `Date#getDay` (`0` is Sunday). Defaults to Monday. */
+  /** First day of the week, as in `Date#getDay` (`0` is Sunday). Defaults to the locale's. */
   firstDayOfWeek?: DayOfWeek;
   /** Show ISO week numbers in the calendar. */
   showWeekNumbers?: boolean;

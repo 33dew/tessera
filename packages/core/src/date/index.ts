@@ -58,6 +58,7 @@ export {
   getDateFormatter,
   getDayPeriodNames,
   getFieldName,
+  getFirstDayOfWeek,
   getHourCycle,
   getLocaleDirection,
   getMonthNames,

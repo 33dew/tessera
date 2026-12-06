@@ -21,3 +21,6 @@
 @import "./styles/navigation.css";
 @import "./styles/dialog.css";
 @import "./styles/toast.css";
+@import "./styles/data-display.css";
+@import "./styles/table.css";
+@import "./styles/data-grid.css";

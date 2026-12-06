@@ -1,0 +1,62 @@
+---
+title: DataGrid
+description: "Siatka danych ARIA: nawigacja po komórkach, sortowanie wielokolumnowe, filtry, zaznaczanie, wirtualizacja 100 000 wierszy."
+sidebar:
+  order: 10
+---
+
+import { DataGridExample } from "../../../components/DataExamples.tsx";
+
+`DataGrid` to wzorzec grid z WAI-ARIA APG. Siatka jest jednym przystankiem Tab, a po komórkach chodzi się strzałkami. Wiersze i kolumny są wirtualizowane: 100 000 wierszy renderuje się w kilkadziesiąt milisekund (benchmark w playgroundzie pilnuje test e2e). Logika siedzi w headless `useDataGrid`, a `DataGridView` i gotowy `DataGrid` z paskiem narzędzi, paskiem zaznaczenia i stopką tylko ją rysują.
+
+<DataGridExample client:visible />
+
+```tsx
+<DataGrid
+  aria-label="Zamówienia"
+  columns={columns}
+  rows={orders}
+  getRowId={(order) => order.id}
+  selectable
+  defaultSort={[{ columnId: "status", direction: "ascending" }]}
+  bulkActions={({ selectedCount, allSelected }) => <Button size="sm">Eksportuj {selectedCount}</Button>}
+/>
+
+const grid = useDataGrid({ columns, rows, paginated: true });
+<DataGridView grid={grid} aria-label="Zamówienia" selectable />
+```
+
+## Kolumny
+
+| Pole | Opis |
+| --- | --- |
+| `id`, `header`, `title` | Identyfikator, nagłówek i nazwa tekstowa do ogłoszeń i chipów. |
+| `accessor`, `format`, `cell` | Wartość (sort, filtr, szukanie), jej tekst i własna komórka. |
+| `type` | `text`, `number` (do prawej, cyfry tabelaryczne), `date`, `enum`, `boolean`. |
+| `width`, `align`, `className`, `rowHeader` | Szerokość w px (domyślnie 160), wyrównanie, klasa, komórka nazywająca wiersz. |
+| `sortable`, `compare`, `searchable`, `filterFn` | Sortowanie, porównanie, udział w szukaniu, własny filtr. |
+
+## Stan
+
+Każdy stan jest kontrolowany albo nie: `sort` / `defaultSort` / `onSortChange` (tablica poziomów), `globalFilter`, `columnFilters` (tekst z operatorem, zakres, zbiór, własny), `rowSelection` (`{ mode: "include" | "exclude", ids }`, więc „zaznacz wszystkie 100 000” nie tworzy 100 000 ID) i `pagination`. Opcje `manualSorting`, `manualFiltering`, `manualPagination` i `rowCount` oddają pracę serwerowi.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| ← → ↑ ↓ | Poprzednia / następna komórka (w RTL odwrócone poziomo). |
+| Home / End | Pierwsza / ostatnia komórka wiersza. |
+| Ctrl+Home / Ctrl+End | Pierwsza komórka siatki / ostatnia komórka ostatniego wiersza. |
+| Page Up / Page Down | O ekran w górę / w dół. |
+| Enter, Spacja na nagłówku | Sortuje; z Shift dodaje kolejny poziom. |
+| Spacja w wierszu | Zaznacza wiersz; Shift+Spacja zaznacza zakres. |
+| Ctrl+A / Escape | Zaznacza wszystkie / czyści zaznaczenie. |
+| Enter, F2 | Wchodzi do kontrolek w komórce; Escape lub F2 wraca do komórki. |
+| / | Przenosi do pola szukania. |
+| Tab | Wychodzi z siatki. |
+
+## Dostępność
+
+- `role="grid"` z `aria-rowcount`, `aria-colcount` i `aria-multiselectable`; każdy wiersz ma prawdziwy `aria-rowindex`, także po przewinięciu i między stronami.
+- `aria-sort` ma tylko główna kolumna sortowania; kolejne poziomy mają widoczny numer i tekst „sort level 2”, a zmiana sortowania jest ogłaszana słowami.
+- Kontrolki w komórkach mają `tabindex="-1"`, więc Tab nie wpada w setki przycisków.

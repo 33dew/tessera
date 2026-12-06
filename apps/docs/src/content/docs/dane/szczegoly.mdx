@@ -1,0 +1,37 @@
+---
+title: DescriptionList i Timeline
+description: "Pary termin–wartość z kopiowaniem oraz oś czasu aktywności ze zmianami wartości."
+sidebar:
+  order: 6
+---
+
+import { DetailsExample } from "../../../components/DataExamples.tsx";
+
+`DescriptionList` to fakty o jednym obiekcie w `<dl>`: w jednej lub dwóch kolumnach, w układzie `inline` albo `stacked`, z opcjonalnym przyciskiem kopiowania. `Timeline` to uporządkowana lista zdarzeń (`<ol>`) z czasem w `<time>`, komentarzami i zmianami „z → na”.
+
+<DetailsExample client:visible />
+
+```tsx
+<DescriptionList columns={2} items={[
+  { term: "Klient", description: "Bergmann Logistik GmbH" },
+  { term: "NIP UE", description: "DE 298 471 556", mono: true, copyValue: "DE298471556" },
+]} />
+
+<Timeline aria-label="Historia">
+  <Timeline.Item indicator={<Avatar name="Ola Nowak" size="xs" decorative />} time="2 min temu"
+    dateTime="2026-12-06T11:58" content={<Timeline.Comment>Nowe okno dostawy.</Timeline.Comment>}>
+    <strong>Ola Nowak</strong> skomentowała
+  </Timeline.Item>
+</Timeline>
+```
+
+## Propsy
+
+| Komponent | Prop | Opis |
+| --- | --- | --- |
+| `DescriptionList` | `items` | `{ term, description, numeric?, mono?, copyValue?, action? }`. |
+| `DescriptionList` | `layout` (`inline` \| `stacked`), `columns` (`1` \| `2`) | Układ; poniżej 640 px zawsze jedna kolumna. |
+| `DescriptionList` | `copyLabel` | Nazwa przycisku kopiowania. |
+| `CopyButton` | `value`, `aria-label`, `copiedLabel` | Kopiuje i ogłasza „Copied”. |
+| `Timeline.Item` | `indicator`, `tone`, `time`, `dateTime`, `content` | Znacznik, czas i treść pod linią zdarzenia; `children` to linia zdarzenia. |
+| `Timeline.Change` | `from`, `to`, `separatorLabel` | Zmiana wartości; czytnik słyszy „changed to”. |

@@ -37,4 +37,6 @@ Szczegóły: `PLAN.md` (założenia, stack, warstwy, tokeny, zasady API, etapy).
 
 ## Komendy
 
-`pnpm dev` (playground), `pnpm docs` (dokumentacja), `pnpm build`, `pnpm lint`, `pnpm fix`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm check`, `pnpm changeset`.
+`pnpm dev` (playground), `pnpm docs` (dokumentacja), `pnpm build`, `pnpm lint`, `pnpm fix`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm test:visual`, `pnpm test:visual:update`, `pnpm check`, `pnpm changeset`.
+
+Testy wizualne (`pnpm test:visual`) budują playground na hoście i uruchamiają projekt `visual` Playwrighta w oficjalnym kontenerze `mcr.microsoft.com/playwright` (ta sama wersja co `@playwright/test`, `linux/arm64`; wymaga Dockera), więc zrzuty są identyczne lokalnie i w CI (`ubuntu-24.04-arm`). Wzorce leżą w `apps/playground/visual/__screenshots__`, różnice w `apps/playground/test-results`. `pnpm test:visual:update` uruchamiaj tylko wtedy, gdy zmiana wyglądu jest zamierzona (nowy komponent lub strona playgroundu, zmiana CSS, tokenów, danych demo albo wersji Playwrighta). Przed commitem obejrzyj zmienione PNG; nigdy nie aktualizuj wzorców, żeby uciszyć niezrozumiany diff.

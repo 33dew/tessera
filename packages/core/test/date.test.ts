@@ -20,6 +20,7 @@ import {
   getDayOfWeek,
   getDayPeriodNames,
   getDaysInMonth,
+  getFirstDayOfWeek,
   getHourCycle,
   getIsoWeekNumber,
   getLocaleDirection,
@@ -244,6 +245,7 @@ describe("locales", () => {
     expect(getMonthNames("pl-PL")[11]).toBe("grudzień");
     expect(getMonthNames("de-DE")[2]).toBe("März");
     expect(getMonthNames("ja-JP")[0]).toBe("1月");
+    expect(getWeekdayNames("en-US", undefined, "long")[0]).toBe("Sunday");
     expect(getWeekdayNames("en-US", 1, "long")[0]).toBe("Monday");
     expect(getWeekdayNames("en-US", 0, "short")[0]).toBe("Sun");
     expect(getWeekdayNames("de-DE", 1)).toEqual(["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]);
@@ -268,5 +270,44 @@ describe("locales", () => {
     expect(getLocaleDirection("ar-EG")).toBe("rtl");
     expect(getLocaleDirection("pl-PL")).toBe("ltr");
     expect(getLocaleDirection("he")).toBe("rtl");
+  });
+});
+
+describe("getFirstDayOfWeek", () => {
+  it("reads the locale's week info", () => {
+    expect(getFirstDayOfWeek("pl-PL")).toBe(1);
+    expect(getFirstDayOfWeek("de-DE")).toBe(1);
+    expect(getFirstDayOfWeek("en-GB")).toBe(1);
+    expect(getFirstDayOfWeek("en-US")).toBe(0);
+    expect(getFirstDayOfWeek("ja-JP")).toBe(0);
+    expect(getFirstDayOfWeek("ar-EG")).toBe(6);
+    expect(getFirstDayOfWeek("en-US-u-fw-mon")).toBe(1);
+  });
+
+  it("falls back to a region table when Intl has no week info", () => {
+    const proto = Intl.Locale.prototype as unknown as Record<string, unknown>;
+    const getWeekInfo = Object.getOwnPropertyDescriptor(proto, "getWeekInfo");
+    const weekInfo = Object.getOwnPropertyDescriptor(proto, "weekInfo");
+    Object.defineProperty(proto, "getWeekInfo", { value: undefined, configurable: true });
+    Object.defineProperty(proto, "weekInfo", { get: () => undefined, configurable: true });
+    try {
+      expect(getFirstDayOfWeek("pl-PL")).toBe(1);
+      expect(getFirstDayOfWeek("en-US")).toBe(0);
+      expect(getFirstDayOfWeek("en")).toBe(0);
+      expect(getFirstDayOfWeek("pt-BR")).toBe(0);
+      expect(getFirstDayOfWeek("fa-IR")).toBe(6);
+      expect(getFirstDayOfWeek("fr")).toBe(1);
+      expect(getFirstDayOfWeek("en-US-u-fw-mon")).toBe(1);
+      expect(getFirstDayOfWeek("pl-PL-u-ca-gregory-fw-sun")).toBe(0);
+    } finally {
+      if (getWeekInfo) Object.defineProperty(proto, "getWeekInfo", getWeekInfo);
+      else delete proto.getWeekInfo;
+      if (weekInfo) Object.defineProperty(proto, "weekInfo", weekInfo);
+      else delete proto.weekInfo;
+    }
+  });
+
+  it("returns Monday for an invalid locale", () => {
+    expect(getFirstDayOfWeek("not a locale")).toBe(1);
   });
 });

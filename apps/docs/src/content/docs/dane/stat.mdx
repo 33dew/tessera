@@ -1,0 +1,40 @@
+---
+title: Stat i Sparkline
+description: "KPI z wartością, trendem opisanym strzałką, znakiem i słowami oraz lekkim wykresem SVG."
+sidebar:
+  order: 4
+---
+
+import { StatExample } from "../../../components/DataExamples.tsx";
+
+`Stat` pokazuje jedną miarę: etykietę, okres, wartość, zmianę i opcjonalny wykres. Zmiana ma strzałkę, znak i ukryte słowa („Wzrost +12,4%, dobrze”), więc kolor nie jest jedynym nośnikiem informacji. `Sparkline` to zwykły SVG bez biblioteki wykresów, z opisem dla czytników.
+
+<StatExample client:visible />
+
+```tsx
+<Stat
+  label="Średni czas realizacji"
+  value="1,8 dnia"
+  trend={{ direction: "down", value: "−0,4 d", sentiment: "positive", note: "szybciej jest lepiej" }}
+  chart={<Sparkline data={days} label="Czas realizacji spada z 2,2 do 1,8 dnia" />}
+  range={["6 lis", "6 gru"]}
+/>
+```
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `label`, `value`, `period` | Etykieta, sformatowana wartość (`null` pokazuje „—”), okres. |
+| `trend` | `{ direction, value, sentiment?, note? }`; `sentiment` dla miar, w których spadek jest dobry. |
+| `chart`, `range` | Wykres pod wartością i podpisy jego końców. |
+| `description` | Tekst zamiast trendu, np. dlaczego brak wartości. |
+| `loading`, `error` | Szkielet z `aria-busy` albo komunikat błędu z akcjami. |
+| `variant` | `card` (domyślny), `inline` (gęsty wiersz), `plain`. |
+| `labels` | Słowa kierunku i oceny do tłumaczenia. |
+| `Sparkline` `data`, `label`, `color`, `area`, `height` | Dane, opis, kolor (domyślnie `--ts-data-1`), wypełnienie i wysokość. |
+
+## Dostępność
+
+- Stat to `role="group"` nazwana etykietą.
+- Sparkline z `label` to jeden obraz (`role="img"`); bez `label` jest ukryty, więc opisz trend w tekście obok.

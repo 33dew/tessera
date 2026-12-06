@@ -93,10 +93,61 @@ export function getDayPeriodNames(locale: string | undefined): [string, string] 
   return [name(9), name(21)];
 }
 
+const SUNDAY_REGIONS = new Set(
+  "AG AS BD BR BS BT BW BZ CA CN CO DM DO ET GT GU HK HN ID IL IN JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW".split(
+    " ",
+  ),
+);
+const SATURDAY_REGIONS = new Set("AE AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY".split(" "));
+const FW_KEYWORDS: Record<string, DayOfWeek> = {
+  sun: 0,
+  mon: 1,
+  tue: 2,
+  wed: 3,
+  thu: 4,
+  fri: 5,
+  sat: 6,
+};
+
+/**
+ * The first day of the week for a locale, as in `Date#getDay` (`0` is Sunday): Monday in most of
+ * Europe, Sunday in `en-US` or `ja-JP`, Saturday in `ar-EG`. Read from `Intl.Locale#getWeekInfo()`
+ * (or the older `weekInfo`), with a region table where the runtime has neither. A `-u-fw-` tag,
+ * such as `en-US-u-fw-mon`, wins.
+ */
+export function getFirstDayOfWeek(locale: string | undefined): DayOfWeek {
+  let resolved: Intl.Locale;
+  try {
+    resolved = new Intl.Locale(locale ?? new Intl.DateTimeFormat().resolvedOptions().locale);
+  } catch {
+    return 1;
+  }
+  const info = resolved as Intl.Locale & {
+    getWeekInfo?: () => { firstDay?: number };
+    weekInfo?: { firstDay?: number };
+  };
+  let firstDay: number | undefined;
+  try {
+    firstDay = info.getWeekInfo?.().firstDay ?? info.weekInfo?.firstDay;
+  } catch {
+    firstDay = undefined;
+  }
+  if (firstDay !== undefined && firstDay >= 1 && firstDay <= 7) {
+    return (firstDay % 7) as DayOfWeek;
+  }
+  const keyword = /-u(?:-[a-z0-9]{2,8})*?-fw-([a-z]{3})(?:-|$)/i.exec(resolved.toString())?.[1];
+  const fromTag = keyword === undefined ? undefined : FW_KEYWORDS[keyword.toLowerCase()];
+  if (fromTag !== undefined) return fromTag;
+  const region = resolved.region ?? resolved.maximize().region;
+  if (region !== undefined && SUNDAY_REGIONS.has(region)) return 0;
+  if (region !== undefined && SATURDAY_REGIONS.has(region)) return 6;
+  return 1;
+}
+
 /** Localized weekday names, starting with `firstDayOfWeek`. */
 export function getWeekdayNames(
   locale: string | undefined,
-  firstDayOfWeek: DayOfWeek = 1,
+  firstDayOfWeek: DayOfWeek = getFirstDayOfWeek(locale),
   width: "long" | "short" | "narrow" = "short",
 ): string[] {
   const formatter = getDateFormatter(locale, { weekday: width });

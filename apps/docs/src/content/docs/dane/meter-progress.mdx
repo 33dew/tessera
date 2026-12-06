@@ -1,0 +1,37 @@
+---
+title: Meter i Progress
+description: "Meter z progami ostrzeżenia i zagrożenia (role meter), Progress określony, nieokreślony i krokowy."
+sidebar:
+  order: 5
+---
+
+import { MeterExample } from "../../../components/DataExamples.tsx";
+
+`Meter` mierzy wartość w znanym zakresie (limit, miejsce na dysku); po przekroczeniu `warningAt` i `dangerAt` zmienia kolor, rysuje znaczniki progów i powtarza stan słowami. `Progress` mówi, jak daleko jest zadanie: z `value`, bez niego (nieokreślony, nieruchomy przy ograniczonym ruchu) albo w krokach. `ProgressCircle` to wersja okrągła.
+
+<MeterExample client:visible />
+
+```tsx
+<Meter label="Miejsca" value={48} max={50} warningAt={40} dangerAt={47.5}
+  valueText="48 z 50 miejsc, krytycznie" status="Powyżej 95% · zostały 2 miejsca" />
+<Progress label="Wysyłanie" value={progress} valueLabel={`${progress}%`} />
+<Progress label="Konfiguracja" steps={5} value={3} />
+```
+
+## Propsy
+
+| Komponent | Prop | Opis |
+| --- | --- | --- |
+| `Meter` | `value`, `min` (`0`), `max` (`100`) | Zakres. |
+| `Meter` | `warningAt`, `dangerAt`, `showThresholds` | Progi w jednostkach wartości i ich znaczniki. |
+| `Meter` | `label`, `valueLabel`, `valueText`, `status`, `locale` | Teksty widoczne i dla czytników. |
+| `Progress` | `value` (`null` = nieokreślony), `max` | Postęp. |
+| `Progress` | `steps`, `formatStep` | Pasek krokowy; `aria-valuetext` „Step 3 of 5”. |
+| `Progress` | `tone` (`accent`, `success`, `danger`), `size` | Kolor po zakończeniu i grubość. |
+
+Stan: `data-zone` (`normal`, `warning`, `danger`) na `Meter`, `data-state` (`indeterminate`, `loading`, `complete`) na `Progress`, `data-state` każdego segmentu.
+
+## Dostępność
+
+- `Meter` ma `role="meter"` z `aria-valuenow`, `aria-valuemin`, `aria-valuemax` i opcjonalnym `aria-valuetext`; próg mówi też linia statusu z ikoną.
+- `Progress` ma `role="progressbar"`; nieokreślony nie ma `aria-valuenow` i ma `aria-busy`.

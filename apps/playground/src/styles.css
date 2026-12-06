@@ -52,7 +52,9 @@ a:not([class]) {
 
 .pg-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--ts-space-1);
+  min-inline-size: 0;
 }
 
 .pg-nav a {

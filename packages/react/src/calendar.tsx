@@ -12,6 +12,7 @@ import {
   endOfWeek,
   formatDate,
   formatSegmentNumber,
+  getFirstDayOfWeek,
   getIsoWeekNumber,
   getMonthNames,
   getMonthWeeks,
@@ -183,7 +184,10 @@ interface CalendarBaseProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange" | "onSelect"> {
   /** BCP 47 locale for month and weekday names. Defaults to the runtime locale. */
   locale?: string;
-  /** First day of the week, as in `Date#getDay` (`0` is Sunday). Defaults to Monday. */
+  /**
+   * First day of the week, as in `Date#getDay` (`0` is Sunday). Defaults to the locale's, from
+   * `Intl.Locale#getWeekInfo()`: Monday for `pl-PL` or `de-DE`, Sunday for `en-US`.
+   */
   firstDayOfWeek?: DayOfWeek;
   /** Show ISO week numbers in front of each week. */
   showWeekNumbers?: boolean;
@@ -279,7 +283,7 @@ interface CalendarStateOptions extends CalendarBaseProps {
 function useCalendarState(options: CalendarStateOptions): CalendarContextValue {
   const {
     locale,
-    firstDayOfWeek = 1,
+    firstDayOfWeek: firstDayOfWeekProp,
     showWeekNumbers = false,
     showOutsideDays = true,
     fixedWeeks = false,
@@ -293,6 +297,10 @@ function useCalendarState(options: CalendarStateOptions): CalendarContextValue {
     labels: labelOverrides,
   } = options;
   const today = useMemo(() => getToday(timeZone), [timeZone]);
+  const firstDayOfWeek = useMemo(
+    () => firstDayOfWeekProp ?? getFirstDayOfWeek(locale),
+    [firstDayOfWeekProp, locale],
+  );
   const labels = useMemo(
     () => resolveCalendarLabels(locale, labelOverrides),
     [locale, labelOverrides],
@@ -1344,8 +1352,8 @@ function RangeCalendarComposed({
 /**
  * A month grid for picking one day, following the APG date picker grid: arrows move by day and
  * week, Home/End to the week's edges, Page Up/Down by month, with Shift by year. The heading opens
- * month and year views. Names come from `Intl` for `locale`, weeks start on Monday unless
- * `firstDayOfWeek` says otherwise, and ISO week numbers are optional.
+ * month and year views. Names come from `Intl` for `locale`, weeks start on the locale's first
+ * day (Monday for `pl-PL`, Sunday for `en-US`) unless `firstDayOfWeek` says otherwise, and ISO week numbers are optional.
  *
  * @example
  * <Calendar locale="pl-PL" defaultValue={{ year: 2026, month: 12, day: 18 }}

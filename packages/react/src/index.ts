@@ -15,6 +15,7 @@ export {
   fromDate,
   fromDateTime,
   getDayOfWeek,
+  getFirstDayOfWeek,
   isSameDay,
   Portal,
   parseISODate,
@@ -53,6 +54,22 @@ export type {
 } from "./alert-dialog.tsx";
 export { AlertDialog } from "./alert-dialog.tsx";
 export type {
+  AvatarGroupProps,
+  AvatarLabels,
+  AvatarProps,
+  AvatarSize,
+  AvatarStatus,
+} from "./avatar.tsx";
+export { Avatar, AvatarGroup, getAvatarColor, getInitials } from "./avatar.tsx";
+export type {
+  BadgeProps,
+  ChipGroupProps,
+  ChipProps,
+  FilterChipProps,
+  StatusTone,
+} from "./badge.tsx";
+export { Badge, Chip, ChipGroup, FilterChip } from "./badge.tsx";
+export type {
   BreadcrumbItem,
   BreadcrumbsItemProps,
   BreadcrumbsLinkProps,
@@ -83,6 +100,16 @@ export type {
   RangeCalendarRootProps,
 } from "./calendar.tsx";
 export { Calendar, RangeCalendar, resolveCalendarLabels } from "./calendar.tsx";
+export type {
+  ActionCardProps,
+  CardDescriptionProps,
+  CardElevation,
+  CardMediaProps,
+  CardRootProps,
+  CardSectionProps,
+  CardTitleProps,
+} from "./card.tsx";
+export { ActionCard, Card } from "./card.tsx";
 export type {
   CheckboxControlProps,
   CheckboxGroupProps,
@@ -122,6 +149,7 @@ export type {
   ComboboxStatusInfo,
 } from "./combobox.tsx";
 export { Combobox } from "./combobox.tsx";
+export * from "./data-grid/index.ts";
 export type {
   DateFieldInputProps,
   DateFieldLabels,
@@ -150,6 +178,16 @@ export type {
 } from "./date-range-picker.tsx";
 export { DateRangePicker, defaultDateRangePresets } from "./date-range-picker.tsx";
 export type {
+  CopyButtonProps,
+  DescriptionListDetailsProps,
+  DescriptionListItemData,
+  DescriptionListItemProps,
+  DescriptionListProps,
+  DescriptionListRootProps,
+  DescriptionListTermProps,
+} from "./description-list.tsx";
+export { CopyButton, DescriptionList } from "./description-list.tsx";
+export type {
   DrawerCloseProps,
   DrawerContentProps,
   DrawerDescriptionProps,
@@ -162,6 +200,8 @@ export type {
   DrawerTriggerProps,
 } from "./drawer.tsx";
 export { Drawer } from "./drawer.tsx";
+export type { EmptyStateProps } from "./empty-state.tsx";
+export { EmptyState } from "./empty-state.tsx";
 export type {
   FieldControlProps,
   FieldControlState,
@@ -253,6 +293,14 @@ export type {
 } from "./popover.tsx";
 export { Popover } from "./popover.tsx";
 export type {
+  MeterProps,
+  MeterZone,
+  ProgressCircleProps,
+  ProgressProps,
+  ProgressTone,
+} from "./progress.tsx";
+export { getMeterZone, Meter, Progress, ProgressCircle } from "./progress.tsx";
+export type {
   RadioCardsItemProps,
   RadioCardsProps,
   RadioGroupItemProps,
@@ -287,6 +335,8 @@ export type {
   TopbarProps,
 } from "./sidebar.tsx";
 export { Sidebar, Topbar, useSidebarState } from "./sidebar.tsx";
+export type { SkeletonGroupProps, SkeletonProps } from "./skeleton.tsx";
+export { Skeleton, SkeletonGroup } from "./skeleton.tsx";
 export type {
   SliderMark,
   SliderMarksProps,
@@ -300,10 +350,35 @@ export type { SpinnerProps } from "./spinner.tsx";
 export { Spinner } from "./spinner.tsx";
 export type { SplitButtonProps } from "./split-button.tsx";
 export { SplitButton } from "./split-button.tsx";
+export type {
+  SparklineProps,
+  StatLabels,
+  StatProps,
+  StatTrend,
+  TrendDirection,
+  TrendSentiment,
+} from "./stat.tsx";
+export { getSparklinePath, Sparkline, Stat } from "./stat.tsx";
 export type { StepperLabels, StepperProps, StepperStep, StepStatus } from "./stepper.tsx";
 export { Stepper } from "./stepper.tsx";
 export type { SwitchControlProps, SwitchProps, SwitchRootProps } from "./switch.tsx";
 export { Switch } from "./switch.tsx";
+export type {
+  CellAlign,
+  SortDirection,
+  TableCaptionProps,
+  TableCellProps,
+  TableColumn,
+  TableHeadProps,
+  TableLabels,
+  TableProps,
+  TableRootProps,
+  TableRowHeaderProps,
+  TableRowProps,
+  TableSectionProps,
+  TableSort,
+} from "./table.tsx";
+export { compareValues, Table } from "./table.tsx";
 export type {
   TabsActivationMode,
   TabsContentProps,
@@ -328,6 +403,13 @@ export type {
 export { PasswordField, SearchField, TextField } from "./text-field.tsx";
 export type { TextareaProps } from "./textarea.tsx";
 export { Textarea } from "./textarea.tsx";
+export type {
+  TimelineChangeProps,
+  TimelineCommentProps,
+  TimelineItemProps,
+  TimelineRootProps,
+} from "./timeline.tsx";
+export { Timeline } from "./timeline.tsx";
 export type { ToastPlacement, ToastProviderProps } from "./toast.tsx";
 export { ToastProvider } from "./toast.tsx";
 export type {
@@ -349,3 +431,15 @@ export type {
   TooltipTriggerProps,
 } from "./tooltip.tsx";
 export { Tooltip } from "./tooltip.tsx";
+export type {
+  CodeProps,
+  HeadingLevel,
+  HeadingProps,
+  LinkProps,
+  SeparatorProps,
+  TextProps,
+  TextSize,
+  TextTone,
+  TextWeight,
+} from "./typography.tsx";
+export { Code, Heading, Link, Separator, Text } from "./typography.tsx";

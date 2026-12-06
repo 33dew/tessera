@@ -1,0 +1,54 @@
+---
+title: Table
+description: "Semantyczna tabela z sortowaniem (aria-sort), zaznaczaniem wierszy, liczbami do prawej, sticky nagłówkiem i stopką."
+sidebar:
+  order: 9
+---
+
+import { TableExample } from "../../../components/DataExamples.tsx";
+
+`Table` to prawdziwy `<table>` dla kilkuset wierszy: nagłówki sortujące przyciskami z `aria-sort`, zaznaczanie z zakresem przez Shift i paskiem akcji masowych, kolumny liczbowe wyrównane do prawej z cyframi tabelarycznymi, przyklejony nagłówek i stopka z sumami oraz stany pusty i ładowania. Do dużych lub edytowalnych danych użyj [DataGrid](/dane/data-grid/).
+
+<TableExample client:visible />
+
+```tsx
+<Table
+  caption="Faktury"
+  rows={invoices}
+  getRowId={(row) => row.id}
+  columns={[
+    { id: "id", header: "Faktura", accessor: (row) => row.id, rowHeader: true },
+    { id: "amount", header: "Kwota", accessor: (row) => row.amount, numeric: true,
+      cell: (row) => euro.format(row.amount), footer: euro.format(total) },
+  ]}
+  selectable
+  bulkActions={(ids) => <Button size="sm">Wyślij {ids.length}</Button>}
+  maxHeight={480}
+/>
+```
+
+## Anatomia
+
+```tsx
+<Table.Root maxHeight={480} loading={loading}>  // div z przewijaniem + table
+  <Table.Caption hidden />
+  <Table.Header><Table.Row><Table.Head sort="ascending" onSort={…} /></Table.Row></Table.Header>
+  <Table.Body><Table.Row selected><Table.RowHeader /><Table.Cell numeric /></Table.Row></Table.Body>
+  <Table.Footer />
+</Table.Root>
+```
+
+## Propsy
+
+| Prop | Opis |
+| --- | --- |
+| `columns` | `{ id, header, accessor?, cell?, compare?, sortable?, numeric?, align?, rowHeader?, footer?, width? }`. |
+| `rows`, `getRowId`, `caption`, `captionVisible` | Dane, klucz i podpis (domyślnie tylko dla czytników). |
+| `sort`, `defaultSort`, `onSortChange`, `manualSorting` | Sortowanie rosnąco → malejąco → brak; `manualSorting` dla serwera. |
+| `selectable`, `selectedRows`, `defaultSelectedRows`, `onSelectedRowsChange` | Zaznaczanie jako `Set` ID. |
+| `bulkActions`, `selectionSummary`, `rowActions`, `getRowLabel` | Pasek akcji, suma zaznaczenia, akcje wiersza, nazwa wiersza dla checkboxa. |
+| `loading`, `skeletonRows`, `emptyState`, `footer`, `maxHeight` | Stany i przewijanie. |
+
+## Klawiatura
+
+Tabela nie jest widżetem: Tab przechodzi po przyciskach sortowania, checkboxach i akcjach. Shift+klik checkboxa zaznacza zakres.

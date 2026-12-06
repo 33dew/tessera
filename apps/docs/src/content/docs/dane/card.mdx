@@ -1,0 +1,49 @@
+---
+title: Card
+description: "Karta z częściami header, body, footer i media, cztery poziomy elevation i klikalna ActionCard."
+sidebar:
+  order: 1
+---
+
+import { CardExample } from "../../../components/DataExamples.tsx";
+
+`Card` grupuje treść o jednym obiekcie. Poziomy `elevation` biorą cienie z tokenów: `0` płaska (domyślnie), `1` uniesiona, `2` pływająca, `3` nakładka z większym promieniem. `ActionCard` to cała karta jako link (z `href`) albo przycisk przełącznika.
+
+<CardExample client:visible />
+
+```tsx
+<Card.Root elevation={1} aria-labelledby="payout">
+  <Card.Header>
+    <Card.Eyebrow>STRIPE · EUR</Card.Eyebrow>
+    <Card.Title id="payout">Wypłata</Card.Title>
+    <Card.Description>Wpływa we wtorek</Card.Description>
+    <Card.Action><IconButton aria-label="Więcej" icon={<More />} /></Card.Action>
+  </Card.Header>
+  <Card.Body>€ 18 240,55</Card.Body>
+  <Card.Footer>Konto •••• 2041</Card.Footer>
+</Card.Root>
+
+<ActionCard href="/billing" icon={<Receipt />} title="Faktury" description="42 otwarte" />
+<ActionCard title="Plan Standard" selected={plan === "standard"} onClick={() => setPlan("standard")} />
+```
+
+## Propsy
+
+| Część | Prop | Opis |
+| --- | --- | --- |
+| `Root` | `elevation` (`0`–`3`) | Poziom cienia; od `1` powierzchnia `surface-raised`. |
+| `Root` | `flush` | Bez wewnętrznych odstępów, dla kart z tabelą lub listą. |
+| `Root` | `asChild` | Renderuje dziecko zamiast `article` (np. `section`, `li`). |
+| `Title` | `level` (`3`) | Poziom nagłówka. |
+| `Media` | — | Obraz lub wykres nad nagłówkiem, przycięty do promienia karty. |
+| `ActionCard` | `href` | Renderuje `<a>`; bez niego `<button>`. |
+| `ActionCard` | `selected` | Link dostaje `aria-current="true"`, przycisk `aria-pressed="true"` i znacznik. |
+| `ActionCard` | `disabled` | Link traci `href` i ma `aria-disabled`, przycisk jest `disabled`. |
+| `ActionCard` | `icon`, `title`, `description`, `trailing` | Treść; `trailing` zastępuje strzałkę. |
+
+Stan wystawiają `data-elevation`, `data-selected` i `data-disabled`.
+
+## Dostępność
+
+- Karta to `article`; nazwij ją przez `aria-labelledby` z tytułem, gdy na stronie jest ich kilka.
+- Klikalna karta to jeden prawdziwy link albo przycisk, więc nie zagnieżdżaj w niej innych kontrolek.

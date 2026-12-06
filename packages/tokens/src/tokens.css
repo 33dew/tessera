@@ -83,6 +83,7 @@
     --ts-duration-fast: 120ms;
     --ts-duration-base: 180ms;
     --ts-duration-slow: 240ms;
+    --ts-duration-loop: 1400ms;
     --ts-ease: cubic-bezier(0.2, 0, 0, 1);
     --ts-motion-factor: 1;
     --ts-focus-ring-width: 2px;

@@ -7,7 +7,7 @@ sidebar:
 
 import { CalendarExample, RangeCalendarExample } from "../../../components/DateExamples.tsx";
 
-`Calendar` wybiera jeden dzień, `RangeCalendar` zakres. Nazwy miesięcy i dni tygodnia, cyfry i kierunek pisma pochodzą z `Intl` dla podanego `locale`; tydzień zaczyna się domyślnie w poniedziałek. Daty to zwykłe obiekty `{ year, month, day }` bez strefy czasowej, więc zmiana czasu (DST) nie przesuwa dni.
+`Calendar` wybiera jeden dzień, `RangeCalendar` zakres. Nazwy miesięcy i dni tygodnia, cyfry i kierunek pisma pochodzą z `Intl` dla podanego `locale`; pierwszy dzień tygodnia też pochodzi z locale (`Intl.Locale#getWeekInfo()`, z tabelą regionów, gdy przeglądarka jej nie ma): poniedziałek dla `pl-PL` i `de-DE`, niedziela dla `en-US`, sobota dla `ar-EG`. `firstDayOfWeek` go nadpisuje. Daty to zwykłe obiekty `{ year, month, day }` bez strefy czasowej, więc zmiana czasu (DST) nie przesuwa dni.
 
 <CalendarExample client:visible />
 
@@ -57,7 +57,7 @@ Pierwszy wybór ustawia początek, najechanie albo ruch fokusu pokazuje podgląd
 | `value`, `defaultValue`, `onValueChange` | `CalendarDate \| null` (`DateRange` w zakresie) | `null` | Wybrany dzień albo zakres. |
 | `onSelect` | `(date) => void` | — | Tylko `Calendar`: każdy wybór, także dnia, który już jest wybrany. |
 | `locale` | `string` | locale środowiska | Nazwy, cyfry i kierunek. |
-| `firstDayOfWeek` | `0`–`6` | `1` (poniedziałek) | Jak w `Date#getDay`. |
+| `firstDayOfWeek` | `0`–`6` | z `locale` | Jak w `Date#getDay` (`0` to niedziela). Domyślnie `getFirstDayOfWeek(locale)`. |
 | `min`, `max` | `CalendarDate` | — | Granice wyboru. Dni poza nimi są przekreślone i nie dostają fokusu. |
 | `isDateUnavailable` | `(date) => boolean` | — | Dni niedostępne (weekendy, święta); strzałki je pomijają. |
 | `showWeekNumbers` | `boolean` | `false` | Numery tygodni ISO. |
