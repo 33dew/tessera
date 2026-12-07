@@ -289,4 +289,15 @@ describe("ContextMenu", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(await screen.findByRole("menu", {}, { timeout: 1500 })).toBeInTheDocument();
   });
+
+  it("opens in the theme of the trigger's scope", () => {
+    render(
+      <div data-theme="dark">
+        <FileRow />
+      </div>,
+    );
+    fireEvent.contextMenu(screen.getByText("invoice.pdf"), { clientX: 40, clientY: 20 });
+    expect(screen.getByRole("menu")).toHaveAttribute("data-theme", "dark");
+    expect(screen.getByRole("menu")).not.toHaveAttribute("data-density");
+  });
 });

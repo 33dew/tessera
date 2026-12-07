@@ -254,4 +254,20 @@ describe("Select", () => {
     await user.click(screen.getByRole("option", { name: "Alpha" }));
     expect(screen.getByRole("combobox")).toHaveTextContent("Alpha");
   });
+
+  it("gives the portalled listbox the theme and density of the trigger's scope", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-theme="dark">
+        <div data-theme="light" data-density="compact">
+          <Warehouse />
+        </div>
+      </div>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    const content = screen.getByRole("listbox");
+    expect(content.closest("[data-theme='dark']")).toBeNull();
+    expect(content).toHaveAttribute("data-theme", "light");
+    expect(content).toHaveAttribute("data-density", "compact");
+  });
 });

@@ -383,6 +383,7 @@ function MenuContentImpl({
             data-align={floating.align}
             data-sub={flag(isSub)}
             data-reference-hidden={floating.referenceHidden ? "" : undefined}
+            {...floating.scope}
             {...props}
             style={{ ...floating.style, "--ts-layer-z": zIndex, ...style } as CSSProperties}
             ref={composedRef}
@@ -1052,8 +1053,9 @@ function ContextMenuRoot({
   return <MenuContext.Provider value={context}>{children}</MenuContext.Provider>;
 }
 
-function pointReference(x: number, y: number): ReferenceType {
+function pointReference(x: number, y: number, contextElement: Element): ReferenceType {
   return {
+    contextElement,
     getBoundingClientRect: () => ({
       x,
       y,
@@ -1117,7 +1119,7 @@ function ContextMenuTrigger({
         if (disabled) return;
         event.preventDefault();
         cancelPress();
-        openAt(pointReference(event.clientX, event.clientY), "content");
+        openAt(pointReference(event.clientX, event.clientY, event.currentTarget), "content");
       })}
       onKeyDown={composeEventHandlers(onKeyDown, (event: KeyboardEvent<HTMLElement>) => {
         if (disabled) return;
@@ -1125,18 +1127,21 @@ function ContextMenuTrigger({
         event.preventDefault();
         const rect = (event.target as HTMLElement).getBoundingClientRect();
         const rtl = isRtl(event.target as HTMLElement);
-        openAt(pointReference(rtl ? rect.right - 16 : rect.left + 16, rect.bottom), "first");
+        openAt(
+          pointReference(rtl ? rect.right - 16 : rect.left + 16, rect.bottom, event.currentTarget),
+          "first",
+        );
       })}
       onPointerDown={composeEventHandlers(onPointerDown, (event: PointerEvent<HTMLElement>) => {
         if (disabled || event.pointerType !== "touch") return;
         cancelPress();
-        const { clientX, clientY } = event;
+        const { clientX, clientY, currentTarget } = event;
         press.current = {
           x: clientX,
           y: clientY,
           timer: setTimeout(() => {
             press.current = null;
-            openAt(pointReference(clientX, clientY), "content");
+            openAt(pointReference(clientX, clientY, currentTarget), "content");
           }, longPressDelay),
         };
       })}

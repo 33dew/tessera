@@ -17,6 +17,7 @@ Motyw, gęstość i ruch przełącza się atrybutem na dowolnym elemencie. Zmien
 
 - Bez atrybutu motyw idzie za `prefers-color-scheme` systemu.
 - `data-theme="light"` albo `data-theme="dark"` wymusza motyw. Działa też na fragmencie strony, np. na ciemnym panelu w jasnej aplikacji.
+- Nakładki zakotwiczone przy elemencie (Select, Combobox, Popover, Menu, Tooltip, HoverCard) renderują się w `document.body`, ale przejmują `data-theme` i `data-density` najbliższego przodka kotwicy, więc lista otwarta w jasnym panelu jest jasna. Modal, Drawer i Toast idą za motywem dokumentu albo elementu podanego w `container`.
 
 ## Gęstość
 

@@ -860,6 +860,7 @@ function ComboboxContent({
         data-side={floating.side}
         data-align={floating.align}
         data-reference-hidden={floating.referenceHidden ? "" : undefined}
+        {...floating.scope}
         style={{ ...floating.style, "--ts-layer-z": zIndex } as CSSProperties}
         ref={floating.setFloating}
         onPointerDownOutside={(event) => {

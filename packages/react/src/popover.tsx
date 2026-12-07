@@ -238,6 +238,7 @@ function PopoverContentImpl({
             data-side={floating.side}
             data-align={floating.align}
             data-reference-hidden={floating.referenceHidden ? "" : undefined}
+            {...floating.scope}
             disableOutsidePointerEvents={context.modal && context.open}
             {...props}
             style={{ ...floating.style, "--ts-layer-z": zIndex, ...style } as CSSProperties}

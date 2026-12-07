@@ -49,6 +49,24 @@ export interface FloatingContentState {
   arrowRef: (node: HTMLElement | null) => void;
   arrowStyle: CSSProperties;
   referenceHidden: boolean;
+  /** `data-theme` and `data-density` of the anchor's scope, so portalled content matches it. */
+  scope: FloatingScope;
+}
+
+export interface FloatingScope {
+  "data-theme"?: string;
+  "data-density"?: string;
+}
+
+function readScope(anchor: ReferenceType | null): FloatingScope {
+  const element = anchor instanceof Element ? anchor : anchor?.contextElement;
+  if (!element) return {};
+  const scope: FloatingScope = {};
+  const theme = element.closest("[data-theme]")?.getAttribute("data-theme");
+  const density = element.closest("[data-density]")?.getAttribute("data-density");
+  if (theme) scope["data-theme"] = theme;
+  if (density) scope["data-density"] = density;
+  return scope;
 }
 
 export function toPlacement(side: Side, align: Align): Placement {
@@ -73,6 +91,17 @@ export function useFloatingContent({
   arrowPadding = 8,
 }: UseFloatingContentOptions): FloatingContentState {
   const [arrowElement, setArrowElement] = useState<HTMLElement | null>(null);
+  const [scope, setScope] = useState<FloatingScope>({});
+  useIsomorphicLayoutEffect(() => {
+    if (!open) return;
+    const next = readScope(anchor);
+    setScope((current) =>
+      current["data-theme"] === next["data-theme"] &&
+      current["data-density"] === next["data-density"]
+        ? current
+        : next,
+    );
+  }, [open, anchor]);
   const { refs, floatingStyles, placement, middlewareData } = useFloating({
     open,
     placement: toPlacement(side, align),
@@ -115,5 +144,6 @@ export function useFloatingContent({
       top: arrowData?.y === undefined ? undefined : `${arrowData.y}px`,
     },
     referenceHidden: Boolean(middlewareData.hide?.referenceHidden),
+    scope,
   };
 }

@@ -197,6 +197,7 @@ function HoverCardContentImpl({
           data-side={floating.side}
           data-align={floating.align}
           data-reference-hidden={floating.referenceHidden ? "" : undefined}
+          {...floating.scope}
           {...props}
           style={{ ...floating.style, "--ts-layer-z": zIndex, ...style } as CSSProperties}
           ref={composedRef}
