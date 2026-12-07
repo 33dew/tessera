@@ -1,6 +1,6 @@
 {
   "name": "@tesseraui/core",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Headless React primitives for Tessera: controllable state, focus management, layers, collections.",
   "keywords": [
     "react",

@@ -1,6 +1,6 @@
 {
   "name": "@tesseraui/tokens",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Design tokens for Tessera: palette, roles, light and dark themes, densities and a theme generator.",
   "keywords": [
     "design-tokens",

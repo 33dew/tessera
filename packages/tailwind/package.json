@@ -1,6 +1,6 @@
 {
   "name": "@tesseraui/tailwind",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Tailwind CSS theme for Tessera: every design token as a Tailwind utility, for v4 (@theme) and v3 (preset).",
   "keywords": [
     "tailwindcss",
