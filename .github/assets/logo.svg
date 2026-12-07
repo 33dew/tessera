@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 28 28">
+  <style>
+    .ink { fill: #1B1F24; }
+    .line { fill: #C2C8D0; }
+    .accent { fill: #5B43D6; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #EDEFF2; }
+      .line { fill: #3C444C; }
+      .accent { fill: #6E58E8; }
+    }
+  </style>
+  <rect class="ink" x="1" y="1" width="12" height="12" rx="3"/>
+  <rect class="line" x="15" y="1" width="12" height="12" rx="3"/>
+  <rect class="line" x="1" y="15" width="12" height="12" rx="3"/>
+  <rect class="accent" x="15" y="15" width="12" height="12" rx="3"/>
+</svg>
