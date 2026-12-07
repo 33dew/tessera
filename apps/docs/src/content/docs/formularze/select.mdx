@@ -1,13 +1,19 @@
 ---
 title: Select
 description: "Lista wyboru (APG select-only combobox) z grupami, opisami, wyborem wielu wartości i natywnym formularzem."
+component: "Select"
+source: packages/react/src/select.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/
 sidebar:
   order: 10
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SelectExample } from "../../../components/Examples.tsx";
 
 `Select` wybiera jedną albo kilka wartości z zamkniętej listy. To przycisk z rolą `combobox` i lista `listbox` w portalu: obsługuje grupy z etykietami, opisy, ikony i kody opcji, opcje wyłączone, wyszukiwanie przez pisanie, placeholder oraz stany `invalid`, `readOnly`, `disabled` i `loading`. Wartości trafiają do formularza przez ukryty natywny `<select>`, więc działa `submit` i `reset`.
+
+<Example>
 
 <SelectExample client:visible />
 
@@ -25,6 +31,8 @@ import { SelectExample } from "../../../components/Examples.tsx";
 
 <Select multiple name="channels" defaultValue={["email"]} options={channels} />
 ```
+
+</Example>
 
 ## Anatomia
 

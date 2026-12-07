@@ -1,13 +1,19 @@
 ---
 title: Drawer
 description: "Panel wysuwany z krawędzi; na wąskim ekranie arkusz od dołu z uchwytem."
+component: "Drawer"
+source: packages/react/src/drawer.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 sidebar:
   order: 8
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DrawerExample } from "../../../components/Examples.tsx";
 
 `Drawer` pokazuje szczegóły obok listy, z której je otwarto: zamówienie, klienta, filtry. Wysuwa się z dowolnej krawędzi, a poniżej breakpointu `md` (768 px) staje się arkuszem od dołu z uchwytem, który przeciąga się między punktami zaczepienia i w dół, żeby zamknąć.
+
+<Example>
 
 <DrawerExample client:visible />
 
@@ -21,6 +27,8 @@ import { DrawerExample } from "../../../components/Examples.tsx";
   …
 </Drawer>
 ```
+
+</Example>
 
 ## Anatomia
 

@@ -5,3 +5,7 @@ dist
 coverage
 test-results
 playwright-report
+CLAUDE.md
+AGENTS.md
+PLAN.md
+docs/design

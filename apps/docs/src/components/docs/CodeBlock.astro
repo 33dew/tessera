@@ -1,0 +1,20 @@
+---
+import { Code } from "astro:components";
+import { codeFrameTransformer, tesseraSyntaxTheme } from "../../../plugins/code.mjs";
+
+interface Props {
+  code: string;
+  lang: string;
+  title?: string;
+}
+
+const { code, lang, title } = Astro.props;
+---
+
+<Code
+  code={code}
+  lang={lang as "tsx"}
+  meta={title ? `title="${title}"` : undefined}
+  theme={tesseraSyntaxTheme}
+  transformers={[codeFrameTransformer]}
+/>

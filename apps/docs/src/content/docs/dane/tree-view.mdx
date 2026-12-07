@@ -1,13 +1,19 @@
 ---
 title: TreeView
 description: "Drzewo APG: strzałki, type-ahead, zaznaczanie pojedyncze i wielokrotne, trójstanowe checkboxy, leniwe wczytywanie i wirtualizacja dużych drzew."
+component: "TreeView"
+source: packages/react/src/tree-view.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 sidebar:
   order: 11
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TreeViewExample } from "../../../components/ProExamples.tsx";
 
 `TreeView` to wzorzec tree z WAI-ARIA APG. Drzewo jest jednym przystankiem Tab, a widoczne węzły są spłaszczone do listy i wirtualizowane, więc 50 000 węzłów przewija się płynnie. Wiersz z fokusem jest zawsze zamontowany, także poza ekranem. Węzeł z `hasChildren` bez `children` wczytuje dzieci przez `loadChildren` przy pierwszym rozwinięciu, a błąd pokazuje wiersz „Ponów”.
+
+<Example>
 
 <TreeViewExample client:visible />
 
@@ -24,6 +30,8 @@ const [checked, setChecked] = useState<string[]>([]);
   loadChildren={(item) => api.children(item.id)}
 />
 ```
+
+</Example>
 
 ## Elementy
 

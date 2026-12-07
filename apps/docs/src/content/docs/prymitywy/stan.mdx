@@ -5,9 +5,12 @@ sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ControllableStateExample } from "../../../components/PrimitivesExamples.tsx";
 
 Każdy komponent Tessery ma stan kontrolowany i niekontrolowany. Robi to jeden hook, `useControllableState`, który możesz użyć we własnych komponentach, żeby zachowywały się tak samo.
+
+<Example>
 
 <ControllableStateExample client:visible />
 
@@ -31,6 +34,8 @@ function Disclosure({ open, defaultOpen = false, onOpenChange, title, children }
   );
 }
 ```
+
+</Example>
 
 ## API
 

@@ -5,6 +5,7 @@ sidebar:
   order: 9
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { PageItemsExample } from "../../../components/PrimitivesExamples.tsx";
 
 Logika `TreeView` i `Pagination` jest w czystych funkcjach. Użyjesz ich na serwerze (np. do zapisania zaznaczenia), w testach albo we własnym komponencie.
@@ -32,6 +33,8 @@ const checked = toggleTreeChecked(folders, new Set(["invoices"]), "2026", childr
 
 ## Stronicowanie
 
+<Example>
+
 <PageItemsExample client:visible />
 
 ```ts
@@ -39,6 +42,8 @@ import { getPageItems } from "@tesseraui/core";
 
 getPageItems({ page: 7, pageCount: 65 }); // 1 … 6 7 8 … 65
 ```
+
+</Example>
 
 | Opcja | Domyślnie | Opis |
 | --- | --- | --- |

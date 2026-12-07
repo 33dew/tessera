@@ -1,10 +1,14 @@
 ---
 title: IconButton
 description: "Kwadratowy przycisk z samą ikoną i wymaganym aria-label."
+component: "IconButton"
+source: packages/react/src/button.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { IconButtonExample } from "../../../components/Examples.tsx";
 
 `IconButton` ma te same warianty i rozmiary co `Button`, ale jest kwadratowy i zawiera tylko ikonę. `aria-label` jest wymagany przez typ, więc nie da się go pominąć.
@@ -13,7 +17,11 @@ import { IconButtonExample } from "../../../components/Examples.tsx";
 <IconButton aria-label="Odśwież" tooltip shortcut="R"><RefreshIcon /></IconButton>
 ```
 
+<Example>
+
 <IconButtonExample client:visible />
+
+</Example>
 
 ## Anatomia
 

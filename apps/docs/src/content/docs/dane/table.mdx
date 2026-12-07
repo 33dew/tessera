@@ -1,13 +1,19 @@
 ---
 title: Table
 description: "Semantyczna tabela z sortowaniem (aria-sort), zaznaczaniem wierszy, liczbami do prawej, sticky nagłówkiem i stopką."
+component: "Table"
+source: packages/react/src/table.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/table/
 sidebar:
   order: 9
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TableExample } from "../../../components/DataExamples.tsx";
 
 `Table` to prawdziwy `<table>` dla kilkuset wierszy: nagłówki sortujące przyciskami z `aria-sort`, zaznaczanie z zakresem przez Shift i paskiem akcji masowych, kolumny liczbowe wyrównane do prawej z cyframi tabelarycznymi, przyklejony nagłówek i stopka z sumami oraz stany pusty i ładowania. Do dużych lub edytowalnych danych użyj [DataGrid](../../dane/data-grid/).
+
+<Example>
 
 <TableExample client:visible />
 
@@ -26,6 +32,8 @@ import { TableExample } from "../../../components/DataExamples.tsx";
   maxHeight={480}
 />
 ```
+
+</Example>
 
 ## Anatomia
 

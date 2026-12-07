@@ -1,0 +1,363 @@
+---
+import Icon from "../components/docs/Icon.astro";
+
+const { sidebar } = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+type Entry = (typeof sidebar)[number];
+
+function firstHref(entry: Entry): string | undefined {
+  if (entry.type === "link") return entry.href;
+  for (const child of entry.entries) {
+    const href = firstHref(child);
+    if (href) return href;
+  }
+  return undefined;
+}
+
+const sections: Record<string, string> = {};
+for (const entry of sidebar) {
+  if (entry.type !== "group") continue;
+  const href = firstHref(entry);
+  const section = href?.slice(base.length).split("/")[0];
+  if (section) sections[section] = entry.label;
+}
+---
+
+<button
+  type="button"
+  class="docs-search-trigger"
+  data-search-open
+  aria-keyshortcuts="Control+K Meta+K"
+>
+  <Icon name="search" size={16} />
+  <span class="docs-search-trigger-text">Szukaj w dokumentacji</span>
+  <span class="docs-search-trigger-keys" aria-hidden="true">
+    <kbd class="docs-kbd" data-mod-key>Ctrl</kbd>
+    <kbd class="docs-kbd">K</kbd>
+  </span>
+</button>
+
+<dialog
+  class="docs-search"
+  id="docs-search"
+  aria-label="Szukaj w dokumentacji"
+  data-base={base}
+  data-sections={JSON.stringify(sections)}
+  data-dev={import.meta.env.DEV ? "" : undefined}
+>
+  <div class="docs-search-panel">
+    <div class="docs-search-head">
+      <Icon name="search" size={18} />
+      <label class="sr-only" for="docs-search-input">Szukaj w dokumentacji</label>
+      <input
+        id="docs-search-input"
+        class="docs-search-input"
+        type="search"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="docs-search-list"
+        aria-autocomplete="list"
+        placeholder="Szukaj w dokumentacji"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="docs-icon-button docs-icon-button-sm" aria-label="Wyczyść" data-search-clear hidden>
+        <Icon name="close" size={14} />
+      </button>
+      <kbd class="docs-kbd docs-search-esc">Esc</kbd>
+      <button type="button" class="docs-button docs-button-ghost docs-search-cancel" data-search-close>
+        Anuluj
+      </button>
+    </div>
+    <div class="docs-search-meta">
+      <span role="status" data-search-status>Wpisz nazwę komponentu, hooka albo tokenu.</span>
+      <span data-search-scope></span>
+    </div>
+    <div id="docs-search-list" class="docs-search-list" role="listbox" aria-label="Wyniki wyszukiwania"></div>
+    <div class="docs-search-foot" aria-hidden="true">
+      <span><kbd class="docs-kbd">↑</kbd><kbd class="docs-kbd">↓</kbd>wybierz</span>
+      <span><kbd class="docs-kbd">↵</kbd>otwórz</span>
+      <span><kbd class="docs-kbd">Esc</kbd>zamknij</span>
+      <span class="end">Wyszukiwanie: Pagefind</span>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    if (!/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) return;
+    for (const key of document.querySelectorAll("[data-mod-key]")) key.textContent = "⌘";
+  })();
+</script>
+
+<script>
+  interface SubResult {
+    title: string;
+    url: string;
+    excerpt: string;
+  }
+
+  interface ResultData {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+    sub_results?: SubResult[];
+  }
+
+  interface Pagefind {
+    options(options: Record<string, unknown>): Promise<void>;
+    debouncedSearch(
+      query: string,
+      options?: Record<string, unknown>,
+      timeout?: number,
+    ): Promise<{ results: { data(): Promise<ResultData> }[] } | null>;
+  }
+
+  interface Row {
+    id: string;
+    url: string;
+    title: string;
+    parent?: string;
+    excerpt: string;
+    section: string;
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>("#docs-search");
+  const input = dialog?.querySelector<HTMLInputElement>("#docs-search-input");
+  const list = dialog?.querySelector<HTMLElement>("#docs-search-list");
+  const status = dialog?.querySelector<HTMLElement>("[data-search-status]");
+  const scope = dialog?.querySelector<HTMLElement>("[data-search-scope]");
+  const clear = dialog?.querySelector<HTMLButtonElement>("[data-search-clear]");
+  const base = dialog?.dataset.base ?? "/";
+  const sections = JSON.parse(dialog?.dataset.sections ?? "{}") as Record<string, string>;
+  const dev = dialog?.dataset.dev !== undefined;
+  const idle = "Wpisz nazwę komponentu, hooka albo tokenu.";
+
+  let pagefind: Promise<Pagefind> | undefined;
+  let rows: Row[] = [];
+  let active = -1;
+  let opener: HTMLElement | null = null;
+
+  function loadPagefind(): Promise<Pagefind> {
+    pagefind ??= import(/* @vite-ignore */ `${base}pagefind/pagefind.js`).then(
+      async (module: Pagefind) => {
+        await module.options({ excerptLength: 16 });
+        return module;
+      },
+    );
+    return pagefind;
+  }
+
+  function escapeHtml(value: string): string {
+    return value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+  }
+
+  function highlight(value: string, query: string): string {
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter((term) => term.length > 1)
+      .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (terms.length === 0) return escapeHtml(value);
+    return value
+      .split(new RegExp(`(${terms.join("|")})`, "gi"))
+      .map((part, index) => (index % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)))
+      .join("");
+  }
+
+  function sectionOf(url: string): string {
+    const path = url.startsWith(base) ? url.slice(base.length) : url.replace(/^\//, "");
+    return sections[path.split("/")[0] ?? ""] ?? "Strony";
+  }
+
+  function plural(count: number): string {
+    if (count === 1) return "wynik";
+    const last = count % 10;
+    const tens = count % 100;
+    return last >= 2 && last <= 4 && (tens < 12 || tens > 14) ? "wyniki" : "wyników";
+  }
+
+  function setActive(index: number, scroll = true): void {
+    if (!list || !input) return;
+    active = index;
+    for (const option of list.querySelectorAll<HTMLElement>("[role=option]")) {
+      const on = option.id === rows[index]?.id;
+      option.setAttribute("aria-selected", String(on));
+      if (on && scroll) option.scrollIntoView({ block: "nearest" });
+    }
+    const row = rows[index];
+    if (row) input.setAttribute("aria-activedescendant", row.id);
+    else input.removeAttribute("aria-activedescendant");
+  }
+
+  function render(query: string): void {
+    if (!list) return;
+    list.replaceChildren();
+    const groups = new Map<string, Row[]>();
+    for (const row of rows) {
+      const group = groups.get(row.section) ?? [];
+      group.push(row);
+      groups.set(row.section, group);
+    }
+    let groupIndex = 0;
+    for (const [label, items] of groups) {
+      const group = document.createElement("div");
+      group.className = "docs-search-group";
+      group.setAttribute("role", "group");
+      const labelId = `docs-search-group-${groupIndex++}`;
+      group.setAttribute("aria-labelledby", labelId);
+      group.innerHTML = `<div class="docs-search-group-head"><span id="${labelId}">${escapeHtml(label)}</span><span class="docs-search-group-count">${items.length}</span></div>`;
+      for (const row of items) {
+        const option = document.createElement("a");
+        option.id = row.id;
+        option.href = row.url;
+        option.tabIndex = -1;
+        option.className = row.parent ? "docs-search-option sub" : "docs-search-option";
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", "false");
+        const icon = row.parent
+          ? '<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>'
+          : '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>';
+        const parent = row.parent
+          ? `<span class="docs-search-path">${escapeHtml(row.parent)} › </span>`
+          : "";
+        option.innerHTML = `<span class="docs-search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></span><span class="docs-search-body"><span class="docs-search-title">${parent}${highlight(row.title, query)}</span><span class="docs-search-excerpt">${row.excerpt}</span></span><svg class="docs-search-go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+        option.addEventListener("mousemove", () => {
+          const index = rows.indexOf(row);
+          if (index !== active) setActive(index, false);
+        });
+        group.append(option);
+      }
+      list.append(group);
+    }
+    if (rows.length === 0 && query.trim()) {
+      const empty = document.createElement("div");
+      empty.className = "docs-search-empty";
+      empty.innerHTML = `<strong>Brak wyników dla „${escapeHtml(query.trim())}”</strong>Sprawdź pisownię albo wpisz nazwę komponentu, na przykład DataGrid.`;
+      list.append(empty);
+    }
+    setActive(rows.length > 0 ? 0 : -1);
+  }
+
+  async function search(query: string): Promise<void> {
+    if (clear) clear.hidden = query.length === 0;
+    if (!query.trim()) {
+      rows = [];
+      render(query);
+      if (status) status.textContent = idle;
+      if (scope) scope.textContent = "";
+      return;
+    }
+    if (dev) {
+      if (status) status.textContent = "Wyszukiwarka działa w zbudowanej stronie (pnpm build).";
+      return;
+    }
+    const engine = await loadPagefind();
+    const response = await engine.debouncedSearch(query, {}, 150);
+    if (!response || input?.value !== query) return;
+    const pages = await Promise.all(response.results.slice(0, 8).map((result) => result.data()));
+    if (input?.value !== query) return;
+    const next: Row[] = [];
+    pages.forEach((page, pageIndex) => {
+      const title = page.meta.title ?? page.url;
+      const section = sectionOf(page.url);
+      next.push({ id: `docs-search-${pageIndex}`, url: page.url, title, excerpt: page.excerpt, section });
+      const subs = (page.sub_results ?? []).filter((sub) => sub.url !== page.url && sub.title !== title);
+      subs.slice(0, 2).forEach((sub, subIndex) => {
+        next.push({
+          id: `docs-search-${pageIndex}-${subIndex}`,
+          url: sub.url,
+          title: sub.title,
+          parent: title,
+          excerpt: sub.excerpt,
+          section,
+        });
+      });
+    });
+    const order = [...new Set(next.map((row) => row.section))];
+    next.sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section));
+    rows = next;
+    render(query);
+    if (status) {
+      status.textContent =
+        response.results.length === 0
+          ? `Brak wyników dla „${query.trim()}”`
+          : `${response.results.length} ${plural(response.results.length)} dla „${query.trim()}”`;
+    }
+    if (scope) scope.textContent = response.results.length > 8 ? "Pokazano 8 najlepszych" : "";
+  }
+
+  function open(): void {
+    if (!dialog || dialog.open) return;
+    const drawer = document.querySelector<HTMLDialogElement>("#docs-drawer");
+    opener = drawer?.open
+      ? document.querySelector<HTMLElement>("[data-drawer-open]")
+      : document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    drawer?.close();
+    dialog.showModal();
+    input?.focus();
+    input?.select();
+    if (!dev) void loadPagefind();
+  }
+
+  function close(): void {
+    dialog?.close();
+  }
+
+  dialog?.addEventListener("close", () => opener?.focus());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+  dialog?.querySelector("[data-search-close]")?.addEventListener("click", close);
+  clear?.addEventListener("click", () => {
+    if (!input) return;
+    input.value = "";
+    void search("");
+    input.focus();
+  });
+
+  for (const trigger of document.querySelectorAll<HTMLElement>("[data-search-open]")) {
+    trigger.addEventListener("click", open);
+  }
+
+  input?.addEventListener("input", () => void search(input.value));
+  input?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (rows.length === 0) return;
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setActive((active + step + rows.length) % rows.length);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    } else if (event.key === "Enter") {
+      const row = rows[active];
+      if (!row) return;
+      event.preventDefault();
+      close();
+      window.location.assign(row.url);
+    }
+  });
+
+  function editable(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+  }
+
+  window.addEventListener("keydown", (event) => {
+    const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+    if (shortcut) {
+      event.preventDefault();
+      if (dialog?.open) close();
+      else open();
+      return;
+    }
+    if (event.key === "/" && !dialog?.open && !editable(event.target)) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

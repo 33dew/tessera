@@ -1,0 +1,11 @@
+---
+interface Props {
+  accent?: boolean;
+}
+
+const { accent = false } = Astro.props;
+---
+
+<li class:list={["docs-step", { "is-accent": accent }]}>
+  <slot />
+</li>

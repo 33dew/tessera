@@ -2,7 +2,7 @@
 
 Darmowa (MIT) biblioteka komponentów React do aplikacji na danych: panele admina, dashboardy, narzędzia wewnętrzne. Headless albo ostylowana, motyw w całości ze zmiennych CSS, a DataGrid, DateRangePicker i TreeView za darmo.
 
-Status: 1.0 gotowe do publikacji (etapy 0–7). Dokumentacja: https://33dew.github.io/tessera/. Plan w [PLAN.md](PLAN.md), design w [docs/design](docs/design/).
+Status: 1.0 gotowe do publikacji (etapy 0–7). Dokumentacja: https://33dew.github.io/tessera/.
 
 ## Paczki
 

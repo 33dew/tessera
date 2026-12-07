@@ -1,15 +1,22 @@
 ---
 title: Spinner
 description: "Wskaźnik ładowania, dekoracyjny albo jako region statusu."
+component: "Spinner"
+source: packages/react/src/spinner.tsx
 sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SpinnerExample } from "../../../components/Examples.tsx";
 
 `Spinner` sygnalizuje trwającą operację. Bez etykiety jest dekoracyjny (do użycia wewnątrz kontrolki z `aria-busy`), z etykietą staje się regionem `role="status"`.
 
+<Example>
+
 <SpinnerExample client:visible />
+
+</Example>
 
 ## Anatomia
 

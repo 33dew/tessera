@@ -1,13 +1,19 @@
 ---
 title: Calendar
 description: "Kalendarz według wzorca APG Date Picker Grid: widok dni, miesięcy i lat, zakresy, numery tygodni i locale z Intl."
+component: "Calendar, RangeCalendar"
+source: packages/react/src/calendar.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { CalendarExample, RangeCalendarExample } from "../../../components/DateExamples.tsx";
 
 `Calendar` wybiera jeden dzień, `RangeCalendar` zakres. Nazwy miesięcy i dni tygodnia, cyfry i kierunek pisma pochodzą z `Intl` dla podanego `locale`; pierwszy dzień tygodnia też pochodzi z locale (`Intl.Locale#getWeekInfo()`, z tabelą regionów, gdy przeglądarka jej nie ma): poniedziałek dla `pl-PL` i `de-DE`, niedziela dla `en-US`, sobota dla `ar-EG`. `firstDayOfWeek` go nadpisuje. Daty to zwykłe obiekty `{ year, month, day }` bez strefy czasowej, więc zmiana czasu (DST) nie przesuwa dni.
+
+<Example>
 
 <CalendarExample client:visible />
 
@@ -24,15 +30,21 @@ import { Calendar, getDayOfWeek } from "@tesseraui/react";
 />
 ```
 
+</Example>
+
 ## Zakres
 
 Pierwszy wybór ustawia początek, najechanie albo ruch fokusu pokazuje podgląd, drugi wybór ustawia koniec. `minDays` i `maxDays` liczą dni razem z oboma końcami; dni poza limitem są wyłączone, dopóki początek jest wybrany.
+
+<Example>
 
 <RangeCalendarExample client:visible />
 
 ```tsx
 <RangeCalendar months={2} maxDays={31} value={range} onValueChange={setRange} />
 ```
+
+</Example>
 
 ## Anatomia
 

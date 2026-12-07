@@ -1,15 +1,23 @@
 ---
 title: RadioGroup
 description: "Grupa przycisków opcji w pionie albo w poziomie."
+component: "RadioGroup"
+source: packages/react/src/radio-group.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 sidebar:
   order: 9
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { RadioGroupExample } from "../../../components/Examples.tsx";
 
 `RadioGroup` to natywne `<input type="radio">` z jedną nazwą, więc nawigacja strzałkami i jeden przystanek tabulacji działają jak w APG.
 
+<Example>
+
 <RadioGroupExample client:visible />
+
+</Example>
 
 ## Anatomia
 

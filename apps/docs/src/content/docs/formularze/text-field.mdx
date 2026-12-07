@@ -1,15 +1,22 @@
 ---
 title: TextField
 description: "Pole tekstowe z prefiksem, sufiksem, dodatkami i przyciskiem czyszczenia."
+component: "TextField"
+source: packages/react/src/text-field.tsx
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TextFieldExample } from "../../../components/Examples.tsx";
 
 `TextField` to `<input>` w ramce z miejscem na ikony, jednostki i dodatki (np. `https://`). Opcjonalnie ma przycisk czyszczenia i stan ładowania.
 
+<Example>
+
 <TextFieldExample client:visible />
+
+</Example>
 
 ## Anatomia
 

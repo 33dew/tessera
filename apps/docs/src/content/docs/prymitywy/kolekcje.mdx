@@ -5,11 +5,14 @@ sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { CollectionExample, FuzzyExample } from "../../../components/PrimitivesExamples.tsx";
 
 ## Kolekcje i type-ahead
 
 Kolekcja to rejestr elementów listy, który zawsze zna ich kolejność w DOM, także gdy renderują się przez fragmenty albo warunkowo. Z `useTypeahead` daje wyszukiwanie po pierwszych literach jak w APG Listbox.
+
+<Example>
 
 <CollectionExample client:visible />
 
@@ -41,6 +44,8 @@ function List() {
 }
 ```
 
+</Example>
+
 | Eksport | Opis |
 | --- | --- |
 | `createCollection<Data>(name?)` | Typowany uchwyt kolekcji. |
@@ -53,7 +58,11 @@ function List() {
 
 ## Dopasowanie tekstu
 
+<Example>
+
 <FuzzyExample client:visible />
+
+</Example>
 
 | Funkcja | Opis |
 | --- | --- |

@@ -1,13 +1,19 @@
 ---
 title: Tabs
 description: "Zakładki (APG tabs): podkreślenie, segmenty, układ pionowy, liczniki, przewijanie i RTL."
+component: "Tabs"
+source: packages/react/src/tabs.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TabsExample } from "../../../components/Examples.tsx";
 
 `Tabs` przełączają widoki w obrębie jednej strony. Wariant `underline` służy do sekcji strony, `segmented` do małych przełączników, a `orientation="vertical"` do ustawień. Zakładki mogą mieć licznik i ikonę; gdy się nie mieszczą, lista przewija się z przyciskami i wygaszeniem krawędzi.
+
+<Example>
 
 <TabsExample client:visible />
 
@@ -29,6 +35,8 @@ import { TabsExample } from "../../../components/Examples.tsx";
   <Tabs.Content value="members">…</Tabs.Content>
 </Tabs.Root>
 ```
+
+</Example>
 
 ## Anatomia
 

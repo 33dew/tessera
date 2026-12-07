@@ -5,9 +5,12 @@ sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { LayerExample } from "../../../components/PrimitivesExamples.tsx";
 
 Każda nakładka Tessery (Popover, Menu, Modal, Drawer, CommandPalette) jest złożona z tych samych prymitywów. Użyj ich, gdy potrzebujesz własnej warstwy z takim samym zachowaniem klawiatury i fokusu.
+
+<Example>
 
 <LayerExample client:visible />
 
@@ -23,6 +26,8 @@ import { DismissableLayer, FocusScope, Portal, Presence, ScrollLock } from "@tes
   </Portal>
 </Presence>;
 ```
+
+</Example>
 
 ## API
 

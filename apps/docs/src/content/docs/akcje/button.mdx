@@ -1,10 +1,14 @@
 ---
 title: Button
 description: "Przycisk w sześciu wariantach i trzech rozmiarach, z ikonami i stanem ładowania."
+component: "Button"
+source: packages/react/src/button.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ButtonExample } from "../../../components/Examples.tsx";
 
 `Button` to natywny `<button>` z wariantem, rozmiarem, ikonami i stanem ładowania. Jeden `primary` na widok, `danger` tylko do akcji niszczących, `link` do nawigacji w tekście.
@@ -15,7 +19,11 @@ import { Button } from "@tesseraui/react";
 <Button variant="primary" startIcon={<PlusIcon />}>Utwórz fakturę</Button>
 ```
 
+<Example>
+
 <ButtonExample client:visible />
+
+</Example>
 
 ## Anatomia
 

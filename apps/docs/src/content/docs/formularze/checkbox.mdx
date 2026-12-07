@@ -1,15 +1,23 @@
 ---
 title: Checkbox
 description: "Pole wyboru z trzema stanami, opisem i stanami tylko do odczytu i błędu."
+component: "Checkbox"
+source: packages/react/src/checkbox.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 sidebar:
   order: 7
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { CheckboxExample } from "../../../components/Examples.tsx";
 
 `Checkbox` to natywny `<input type="checkbox">`, wizualnie ukryty nad własnym polem. Obsługuje stan pośredni (`"indeterminate"`).
 
+<Example>
+
 <CheckboxExample client:visible />
+
+</Example>
 
 ## Anatomia
 

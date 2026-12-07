@@ -12,7 +12,6 @@
       "!**/.astro",
       "!**/test-results",
       "!**/playwright-report",
-      "!docs/design",
       "!packages/tokens/src/tokens.css",
       "!apps/docs/src/content",
       "!**/*.md",
@@ -43,5 +42,18 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }

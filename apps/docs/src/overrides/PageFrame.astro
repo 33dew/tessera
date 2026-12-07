@@ -1,0 +1,128 @@
+---
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import Icon from "../components/docs/Icon.astro";
+import Logo from "../components/docs/Logo.astro";
+import Sidebar from "./Sidebar.astro";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<div class="docs-frame" data-layout={hasSidebar ? "docs" : "splash"}>
+  <header class="docs-header"><slot name="header" /></header>
+  {
+    hasSidebar ? (
+      <div class="docs-body">
+        <div class="docs-sidebar">
+          <div class="docs-sidebar-in">
+            <slot name="sidebar" />
+          </div>
+        </div>
+        <div class="docs-main" id="tresc" tabindex="-1">
+          <slot />
+        </div>
+      </div>
+    ) : (
+      <div class="docs-splash" id="tresc" tabindex="-1">
+        <slot />
+      </div>
+    )
+  }
+  <span class="sr-only" role="status" aria-live="polite" data-docs-announcer></span>
+</div>
+
+<dialog id="docs-drawer" class="docs-drawer" aria-label="Nawigacja">
+  <div class="docs-drawer-head">
+    <a class="docs-logo" href={home}>
+      <Logo />
+      <span>Tessera</span>
+    </a>
+    <button type="button" class="docs-icon-button" aria-label="Zamknij nawigację" data-drawer-close>
+      <Icon name="close" size={18} />
+    </button>
+  </div>
+  <div class="docs-drawer-body">
+    <Sidebar />
+  </div>
+  <div class="docs-drawer-foot">
+    <a class="docs-button docs-button-ghost" href="https://github.com/33dew/tessera">
+      <Icon name="github" />
+      GitHub
+    </a>
+    <ThemeSelect />
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>("#docs-drawer");
+  const openers = document.querySelectorAll<HTMLButtonElement>("[data-drawer-open]");
+
+  function setExpanded(open: boolean): void {
+    for (const opener of openers) opener.setAttribute("aria-expanded", String(open));
+  }
+
+  function closeDrawer(): void {
+    if (!drawer?.open) return;
+    drawer.dataset.closing = "";
+    const finish = (): void => {
+      delete drawer.dataset.closing;
+      drawer.close();
+    };
+    const duration = Number.parseFloat(getComputedStyle(drawer).animationDuration) || 0;
+    if (duration === 0) finish();
+    else drawer.addEventListener("animationend", finish, { once: true });
+  }
+
+  for (const opener of openers) {
+    opener.addEventListener("click", () => {
+      if (!drawer) return;
+      drawer.showModal();
+      setExpanded(true);
+      drawer.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "center" });
+    });
+  }
+
+  drawer?.addEventListener("close", () => setExpanded(false));
+  drawer?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDrawer();
+  });
+  drawer?.addEventListener("click", (event) => {
+    if (event.target === drawer) closeDrawer();
+  });
+  drawer?.querySelector("[data-drawer-close]")?.addEventListener("click", closeDrawer);
+  drawer?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+
+  matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+    if (event.matches) drawer?.close();
+  });
+
+  const announcer = document.querySelector<HTMLElement>("[data-docs-announcer]");
+
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-copy]");
+    if (!button) return;
+    const source =
+      button.dataset.copyText ??
+      button.closest("figure")?.querySelector("pre")?.textContent ??
+      "";
+    try {
+      await navigator.clipboard.writeText(source);
+    } catch {
+      return;
+    }
+    const label = button.querySelector<HTMLElement>(".docs-copy-label");
+    if (label && label.dataset.label === undefined) label.dataset.label = label.textContent ?? "";
+    window.clearTimeout(Number(button.dataset.copyTimer));
+    button.dataset.copied = "";
+    if (label) label.textContent = "Skopiowano";
+    if (announcer) announcer.textContent = "Skopiowano do schowka";
+    const timer = window.setTimeout(() => {
+      delete button.dataset.copied;
+      delete button.dataset.copyTimer;
+      if (label?.dataset.label) label.textContent = label.dataset.label;
+      if (announcer) announcer.textContent = "";
+    }, 1600);
+    button.dataset.copyTimer = String(timer);
+  });
+</script>

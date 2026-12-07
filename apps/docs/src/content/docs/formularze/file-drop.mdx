@@ -1,10 +1,13 @@
 ---
 title: FileDrop
 description: "Strefa upuszczania plików z listą postępu. Nie wysyła plików sama."
+component: "FileDrop"
+source: packages/react/src/file-drop.tsx
 sidebar:
   order: 14
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { FileDropExample } from "../../../components/Examples.tsx";
 
 `FileDrop` przyjmuje pliki przez upuszczenie albo wybór z dysku, sprawdza typ, rozmiar i liczbę, a potem oddaje je w `onFilesAdded`. Wysyłanie i postęp należą do aplikacji: przekazujesz je do `FileDrop.Item` przez propsy.
@@ -16,7 +19,11 @@ import { FileDropExample } from "../../../components/Examples.tsx";
 </FileDrop.List>
 ```
 
+<Example>
+
 <FileDropExample client:visible />
+
+</Example>
 
 ## Anatomia
 

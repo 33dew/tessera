@@ -1,13 +1,19 @@
 ---
 title: Combobox
 description: "Pole z podpowiedziami: filtrowanie, tagi, tworzenie nowych wartości, ładowanie asynchroniczne i wirtualizacja."
+component: "Combobox"
+source: packages/react/src/combobox.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 sidebar:
   order: 11
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ComboboxExample } from "../../../components/Examples.tsx";
 
 `Combobox` to pole tekstowe z listą podpowiedzi (APG combobox z listą). Filtruje opcje z wyróżnieniem dopasowania, w trybie `multiple` pokazuje wybrane wartości jako tagi z licznikiem „+N”, może tworzyć nowe wartości („Utwórz „bug””), ładować opcje z serwera z debounce i anulowaniem przez `AbortSignal`, a listę zawsze wirtualizuje, więc 10 000 opcji przewija się płynnie.
+
+<Example>
 
 <ComboboxExample client:visible />
 
@@ -29,6 +35,8 @@ import { ComboboxExample } from "../../../components/Examples.tsx";
   onCreate={(query) => ({ value: query, label: query })}
 />
 ```
+
+</Example>
 
 ## Propsy
 

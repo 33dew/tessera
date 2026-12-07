@@ -1,13 +1,18 @@
 ---
 title: EmptyState i Skeleton
 description: "Pusty stan z ikoną, tytułem, opisem i akcją oraz szkielety ładowania z opóźnieniem."
+component: "EmptyState, Skeleton"
+source: packages/react/src/empty-state.tsx
 sidebar:
   order: 7
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { EmptyStateExample } from "../../../components/DataExamples.tsx";
 
 `EmptyState` mówi, co się stało i co zrobić: ikona, tytuł, opis, akcje i stopka. `Skeleton` trzyma układ treści, która się wczytuje; migocze co 1,4 s i jest nieruchomy przy ograniczonym ruchu. `SkeletonGroup` robi z kilku szkieletów jeden region z `aria-busy` i ogłoszeniem, a `delay` pokazuje je dopiero po czasie, żeby szybkie odpowiedzi nie migały.
+
+<Example>
 
 <EmptyStateExample client:visible />
 
@@ -19,6 +24,8 @@ import { EmptyStateExample } from "../../../components/DataExamples.tsx";
   <Skeleton width="60%" />
 </SkeletonGroup>
 ```
+
+</Example>
 
 ## Propsy
 

@@ -1,13 +1,19 @@
 ---
 title: Menu
 description: "Menu akcji (APG menu button) z grupami, skrótami, zaznaczeniami i podmenu."
+component: "Menu"
+source: packages/react/src/menu.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { MenuExample } from "../../../components/Examples.tsx";
 
 `Menu` to lista akcji na obiekcie, otwierana przyciskiem. Obsługuje grupy z etykietami, ikony, skróty wyrównane do prawej, separatory, pozycje z zaznaczeniem (checkbox i radio), podmenu, pozycje niszczące i wyłączone.
+
+<Example>
 
 <MenuExample client:visible />
 
@@ -25,6 +31,8 @@ import { MenuExample } from "../../../components/Examples.tsx";
   </Menu.Content>
 </Menu.Root>
 ```
+
+</Example>
 
 ## Anatomia
 

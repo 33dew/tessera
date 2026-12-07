@@ -5,9 +5,12 @@ sidebar:
   order: 7
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ShortcutExample } from "../../../components/PrimitivesExamples.tsx";
 
 Skróty zapisuje się tekstem: `mod+k`, `mod+shift+i`, `alt+enter` albo sekwencja `g i`. `mod` to ⌘ na urządzeniach Apple i Ctrl gdzie indziej. Z tych funkcji korzysta `CommandPalette`: skrót otwierający, skróty poleceń i sekwencje.
+
+<Example>
 
 <ShortcutExample client:visible />
 
@@ -20,6 +23,8 @@ window.addEventListener("keydown", (event) => {
 
 formatShortcut("mod+shift+i"); // [["⌘", "⇧", "I"]] albo [["Ctrl", "Shift", "I"]]
 ```
+
+</Example>
 
 ## API
 

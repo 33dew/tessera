@@ -1,13 +1,19 @@
 ---
 title: Accordion
 description: "Rozwijane sekcje (APG accordion): jedna albo wiele otwartych, animacja wysokości przez tokeny."
+component: "Accordion"
+source: packages/react/src/accordion.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { AccordionExample } from "../../../components/Examples.tsx";
 
 `Accordion` to lista nagłówków, które rozwijają swoje sekcje. W trybie `single` otwarta jest najwyżej jedna (z `collapsible` można ją zamknąć), w trybie `multiple` dowolnie wiele. Wysokość animuje się przez tokeny ruchu, a przy `prefers-reduced-motion` animacja znika.
+
+<Example>
 
 <AccordionExample client:visible />
 
@@ -21,6 +27,8 @@ import { AccordionExample } from "../../../components/Examples.tsx";
   ]}
 />
 ```
+
+</Example>
 
 ## Anatomia
 

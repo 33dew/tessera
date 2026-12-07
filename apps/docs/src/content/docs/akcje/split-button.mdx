@@ -1,13 +1,19 @@
 ---
 title: SplitButton
 description: "Główna akcja połączona z przyciskiem menu dla akcji pokrewnych."
+component: "SplitButton"
+source: packages/react/src/split-button.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SplitButtonExample } from "../../../components/Examples.tsx";
 
 `SplitButton` łączy najczęstszą akcję z menu wariantów: „Wdróż na produkcję” obok „Wdróż na staging” i „Zaplanuj”. To `ButtonGroup` z `Button` i `IconButton`, który otwiera `Menu`.
+
+<Example>
 
 <SplitButtonExample client:visible />
 
@@ -21,6 +27,8 @@ import { SplitButtonExample } from "../../../components/Examples.tsx";
   Wdróż na produkcję
 </SplitButton>
 ```
+
+</Example>
 
 ## Anatomia
 

@@ -1,15 +1,23 @@
 ---
 title: ColorPicker
 description: "Wybór koloru: pole nasycenia, pasek odcienia, hex i próbki."
+component: "ColorPicker"
+source: packages/react/src/color-picker.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 sidebar:
   order: 15
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ColorPickerExample, ColorPickerPopoverExample } from "../../../components/Examples.tsx";
 
 `ColorPicker` składa się z pola nasycenia i jasności, paska odcienia, pola hex, próbek i (tam, gdzie przeglądarka to wspiera) pipety. Każda część działa z klawiatury. Wartością jest kolor hex.
 
+<Example>
+
 <ColorPickerExample client:visible />
+
+</Example>
 
 ## Anatomia
 
@@ -41,6 +49,8 @@ import { ColorPickerExample, ColorPickerPopoverExample } from "../../../componen
 
 W formularzach wygodniejszy jest wyzwalacz z próbką i wartością hex, który otwiera pełny picker w `Popover`. Działa w `Field` (etykieta, opis, błąd), wysyła wartość w ukrytym polu `name` i wraca do `defaultValue` po resecie formularza.
 
+<Example>
+
 <ColorPickerPopoverExample client:visible />
 
 ```tsx
@@ -48,6 +58,8 @@ W formularzach wygodniejszy jest wyzwalacz z próbką i wartością hex, który 
   <ColorPickerPopover name="color" defaultValue="#00897B" />
 </Field>
 ```
+
+</Example>
 
 | Prop | Typ | Domyślnie | Opis |
 | --- | --- | --- | --- |

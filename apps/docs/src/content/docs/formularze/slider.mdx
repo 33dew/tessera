@@ -1,15 +1,23 @@
 ---
 title: Slider
 description: "Suwak pojedynczy i zakresowy, z podziałką, podpowiedzią wartości, w pionie i RTL."
+component: "Slider"
+source: packages/react/src/slider.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 sidebar:
   order: 12
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SliderExample } from "../../../components/Examples.tsx";
 
 `Slider` przyjmuje tablicę wartości: jedna to suwak pojedynczy, dwie to zakres. Ma pełną klawiaturę APG, podziałkę, podpowiedź wartości, tryb pionowy i odwrócenie w RTL.
 
+<Example>
+
 <SliderExample client:visible />
+
+</Example>
 
 ## Anatomia
 

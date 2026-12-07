@@ -1,15 +1,23 @@
 ---
 title: Switch
 description: "Przełącznik dla ustawień stosowanych od razu."
+component: "Switch"
+source: packages/react/src/switch.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 sidebar:
   order: 11
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SwitchExample } from "../../../components/Examples.tsx";
 
 `Switch` to `<input type="checkbox" role="switch">` z torem i suwakiem. Używaj go do ustawień, które działają od razu; w formularzu zapisywanym przyciskiem lepszy jest `Checkbox`.
 
+<Example>
+
 <SwitchExample client:visible />
+
+</Example>
 
 ## Anatomia
 

@@ -1,15 +1,22 @@
 ---
 title: PinInput
 description: "Kod jednorazowy lub PIN w osobnych polach na każdy znak."
+component: "PinInput"
+source: packages/react/src/pin-input.tsx
 sidebar:
   order: 13
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { PinInputExample } from "../../../components/Examples.tsx";
 
 `PinInput` ma po jednym polu na znak. Wpisanie przenosi do następnego pola, Backspace cofa, a wklejenie wypełnia wszystkie pola. Pierwsze pole ma `autocomplete="one-time-code"`, więc system może podpowiedzieć kod z SMS-a.
 
+<Example>
+
 <PinInputExample client:visible />
+
+</Example>
 
 ## Anatomia
 

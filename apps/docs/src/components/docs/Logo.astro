@@ -1,0 +1,14 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 24 } = Astro.props;
+---
+
+<svg class="docs-logo-mark" width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
+  <rect x="1" y="1" width="12" height="12" rx="3" fill="var(--ts-text)"></rect>
+  <rect x="15" y="1" width="12" height="12" rx="3" fill="var(--ts-border-strong)"></rect>
+  <rect x="1" y="15" width="12" height="12" rx="3" fill="var(--ts-border-strong)"></rect>
+  <rect x="15" y="15" width="12" height="12" rx="3" fill="var(--ts-accent)"></rect>
+</svg>

@@ -1,0 +1,51 @@
+---
+import Icon from "./Icon.astro";
+
+type Entry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+
+function hasCurrent(entry: Entry): boolean {
+  return entry.type === "link" ? entry.isCurrent : entry.entries.some(hasCurrent);
+}
+---
+
+{
+  entries.map((entry) =>
+    entry.type === "link" ? (
+      <a class="docs-nav-item" href={entry.href} aria-current={entry.isCurrent ? "page" : undefined}>
+        {entry.label}
+      </a>
+    ) : (
+      <details class="docs-nav-group" open={hasCurrent(entry) || !entry.collapsed}>
+        <summary class="docs-nav-heading">
+          <span>{entry.label}</span>
+          <Icon name="chevron-down" size={14} class="docs-nav-chevron" />
+        </summary>
+        <ul class="docs-nav-list">
+          {entry.entries.map((child) =>
+            child.type === "link" ? (
+              <li>
+                <a
+                  class="docs-nav-item"
+                  href={child.href}
+                  aria-current={child.isCurrent ? "page" : undefined}
+                >
+                  {child.label}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <Astro.self entries={[child]} />
+              </li>
+            ),
+          )}
+        </ul>
+      </details>
+    ),
+  )
+}

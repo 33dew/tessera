@@ -1,13 +1,18 @@
 ---
 title: Slot i asChild
 description: "Slot, mergeProps, composeEventHandlers, composeRefs i VisuallyHidden: jak działa asChild i jak łączyć propsy oraz refy."
+component: "Slot"
+source: packages/core/src/slot.tsx
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SlotExample } from "../../../components/PrimitivesExamples.tsx";
 
 `asChild` w każdym komponencie Tessery działa przez `Slot`: zamiast własnego elementu renderuje jedyne dziecko i łączy z nim propsy, klasy, style i refy. Dzięki temu `Button` może być linkiem routera, a `Popover.Trigger` dowolnym przyciskiem.
+
+<Example>
 
 <SlotExample client:visible />
 
@@ -23,6 +28,8 @@ function Pill({ asChild = false, ...props }) {
   <a href="/raporty">Link z wyglądem przycisku</a>
 </Pill>;
 ```
+
+</Example>
 
 ## API
 

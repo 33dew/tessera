@@ -1,15 +1,23 @@
 ---
 title: RadioCards
 description: "Wybór jednej opcji w formie kart, np. planu."
+component: "RadioCards"
+source: packages/react/src/radio-group.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 sidebar:
   order: 10
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { RadioCardsExample } from "../../../components/Examples.tsx";
 
 `RadioCards` działa jak `RadioGroup`, ale każda opcja jest kartą z tytułem, opisem i dowolną treścią (np. ceną). Cała karta jest klikalna.
 
+<Example>
+
 <RadioCardsExample client:visible />
+
+</Example>
 
 ## Anatomia
 

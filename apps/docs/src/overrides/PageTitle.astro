@@ -1,0 +1,51 @@
+---
+import Icon from "../components/docs/Icon.astro";
+
+const { entry, hasSidebar } = Astro.locals.starlightRoute;
+const { title, description, component, source, apg } = entry.data;
+const repo = "https://github.com/33dew/tessera/blob/main/";
+const packageName = source?.startsWith("packages/core") ? "@tesseraui/core" : "@tesseraui/react";
+const importLine = component ? `import { ${component} } from "${packageName}";` : undefined;
+---
+
+{
+  hasSidebar && (
+    <div class="docs-title">
+      <h1 id="_top" class="docs-h1">
+        {title}
+      </h1>
+      {description && <p class="docs-lead">{description}</p>}
+      {(importLine || source || apg) && (
+        <div class="docs-meta">
+          {importLine && (
+            <span class="docs-import">
+              <code>{importLine}</code>
+              <button
+                type="button"
+                class="docs-icon-button docs-icon-button-sm"
+                data-copy
+                data-copy-text={importLine}
+                aria-label="Kopiuj import"
+                title="Kopiuj import"
+              >
+                <Icon name="copy" size={14} />
+              </button>
+            </span>
+          )}
+          {source && (
+            <a href={`${repo}${source}`}>
+              <Icon name="code" size={14} />
+              Źródło
+            </a>
+          )}
+          {apg && (
+            <a href={apg}>
+              <Icon name="keyboard" size={14} />
+              Wzorzec WAI-ARIA
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

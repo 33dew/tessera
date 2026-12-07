@@ -1,0 +1,122 @@
+---
+import CodeBlock from "./CodeBlock.astro";
+
+interface Props {
+  packages: string;
+  dev?: boolean;
+}
+
+const { packages, dev = false } = Astro.props;
+const flag = dev ? " -D" : "";
+const managers = [
+  { id: "npm", code: `npm install${flag} ${packages}` },
+  { id: "pnpm", code: `pnpm add${flag} ${packages}` },
+  { id: "yarn", code: `yarn add${flag} ${packages}` },
+  { id: "bun", code: `bun add${flag} ${packages}` },
+];
+const fallback = "pnpm";
+const uid = `pm-${dev ? "dev-" : ""}${packages.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}`;
+---
+
+<docs-pm-tabs class="docs-pm not-content">
+  <div class="docs-pm-list" role="tablist" aria-label="Menedżer pakietów">
+    {
+      managers.map((manager) => (
+        <button
+          type="button"
+          role="tab"
+          class="docs-pm-tab"
+          id={`${uid}-${manager.id}-tab`}
+          aria-controls={`${uid}-${manager.id}`}
+          aria-selected={manager.id === fallback ? "true" : "false"}
+          tabindex={manager.id === fallback ? 0 : -1}
+          data-pm={manager.id}
+        >
+          {manager.id}
+        </button>
+      ))
+    }
+  </div>
+  {
+    managers.map((manager) => (
+      <div
+        role="tabpanel"
+        class="docs-pm-panel"
+        id={`${uid}-${manager.id}`}
+        aria-labelledby={`${uid}-${manager.id}-tab`}
+        data-pm={manager.id}
+        hidden={manager.id !== fallback}
+      >
+        <CodeBlock code={manager.code} lang="sh" />
+      </div>
+    ))
+  }
+</docs-pm-tabs>
+
+<script>
+  const storageKey = "tessera-docs-pm";
+
+  function read(): string | null {
+    try {
+      return localStorage.getItem(storageKey);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(value: string): void {
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch {
+      return;
+    }
+  }
+
+  class DocsPmTabs extends HTMLElement {
+    connectedCallback(): void {
+      const tabs = this.tabs();
+      const stored = read();
+      if (stored && tabs.some((tab) => tab.dataset.pm === stored)) this.select(stored, false);
+      this.addEventListener("click", (event) => {
+        const tab = (event.target as Element).closest<HTMLButtonElement>("[role=tab]");
+        if (tab?.dataset.pm) this.choose(tab.dataset.pm, false);
+      });
+      this.addEventListener("keydown", (event) => {
+        const current = (event.target as Element).closest<HTMLButtonElement>("[role=tab]");
+        if (!current) return;
+        const list = this.tabs();
+        const index = list.indexOf(current);
+        let next = -1;
+        if (event.key === "ArrowRight") next = (index + 1) % list.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + list.length) % list.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = list.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        const value = list[next]?.dataset.pm;
+        if (value) this.choose(value, true);
+      });
+    }
+
+    tabs(): HTMLButtonElement[] {
+      return [...this.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    }
+
+    choose(value: string, focus: boolean): void {
+      write(value);
+      for (const group of document.querySelectorAll<DocsPmTabs>("docs-pm-tabs")) group.select(value, group === this && focus);
+    }
+
+    select(value: string, focus: boolean): void {
+      for (const tab of this.tabs()) {
+        const selected = tab.dataset.pm === value;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+      }
+      for (const panel of this.querySelectorAll<HTMLElement>("[role=tabpanel]")) panel.hidden = panel.dataset.pm !== value;
+    }
+  }
+
+  if (!customElements.get("docs-pm-tabs")) customElements.define("docs-pm-tabs", DocsPmTabs);
+</script>

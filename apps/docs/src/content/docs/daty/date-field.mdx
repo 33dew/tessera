@@ -1,13 +1,19 @@
 ---
 title: DateField i TimeField
 description: "Pola daty i godziny z segmentami (spinbutton) w kolejności i z separatorami locale."
+component: "DateField, TimeField"
+source: packages/react/src/date-field.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DateFieldExample } from "../../../components/DateExamples.tsx";
 
 `DateField` i `TimeField` dzielą wartość na segmenty: dzień, miesiąc, rok albo godzinę, minutę, sekundę i porę dnia. Kolejność, separatory i cyfry pochodzą z `Intl` (`DD.MM.RRRR` dla `pl-PL`, `MM/DD/YYYY` dla `en-US`, 12 godzin z AM/PM dla `en-US`). Wartość trafia do formularza jako ISO 8601 (`YYYY-MM-DD`, `HH:mm` albo `HH:mm:ss`).
+
+<Example>
 
 <DateFieldExample client:visible />
 
@@ -20,6 +26,8 @@ import { DateFieldExample } from "../../../components/DateExamples.tsx";
   <TimeField name="pickup" hourCycle={24} minuteStep={15} min={{ hour: 7, minute: 0 }} />
 </Field>
 ```
+
+</Example>
 
 ## Anatomia
 

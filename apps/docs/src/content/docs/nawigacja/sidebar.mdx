@@ -1,13 +1,18 @@
 ---
 title: Sidebar i Topbar
 description: "Powłoka aplikacji: boczne menu z sekcjami, podmenu i trybem rail, szuflada na telefonie i górny pasek."
+component: "Sidebar, Topbar"
+source: packages/react/src/sidebar.tsx
 sidebar:
   order: 6
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SidebarExample } from "../../../components/Examples.tsx";
 
 `Sidebar` to główna nawigacja aplikacji: sekcje z etykietami, pozycje z ikonami, licznikami i skrótami, rozwijane podmenu oraz stopka z menu użytkownika. Ma 248 px szerokości; poniżej breakpointu `lg` (albo na życzenie użytkownika) zwija się do 56 px paska ikon z podpowiedziami, a poniżej `md` staje się szufladą (`Drawer`). `Topbar` to górny pasek na okruszki, wyszukiwarkę i akcje.
+
+<Example>
 
 <SidebarExample client:visible />
 
@@ -39,6 +44,8 @@ import { SidebarExample } from "../../../components/Examples.tsx";
   </Sidebar.Inset>
 </Sidebar.Provider>
 ```
+
+</Example>
 
 ## Części
 

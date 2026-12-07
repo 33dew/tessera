@@ -1,15 +1,22 @@
 ---
 title: Textarea
 description: "Wielowierszowe pole tekstowe, rosnące z treścią, z licznikiem."
+component: "Textarea"
+source: packages/react/src/textarea.tsx
 sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TextareaExample } from "../../../components/Examples.tsx";
 
 `Textarea` rośnie razem z treścią od `minRows` do `maxRows`, a potem się przewija. W `Field` z `maxLength` zasila licznik.
 
+<Example>
+
 <TextareaExample client:visible />
+
+</Example>
 
 ## Anatomia
 

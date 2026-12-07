@@ -1,13 +1,18 @@
 ---
 title: DescriptionList i Timeline
 description: "Pary termin–wartość z kopiowaniem oraz oś czasu aktywności ze zmianami wartości."
+component: "DescriptionList, Timeline"
+source: packages/react/src/description-list.tsx
 sidebar:
   order: 6
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DetailsExample } from "../../../components/DataExamples.tsx";
 
 `DescriptionList` to fakty o jednym obiekcie w `<dl>`: w jednej lub dwóch kolumnach, w układzie `inline` albo `stacked`, z opcjonalnym przyciskiem kopiowania. `Timeline` to uporządkowana lista zdarzeń (`<ol>`) z czasem w `<time>`, komentarzami i zmianami „z → na”.
+
+<Example>
 
 <DetailsExample client:visible />
 
@@ -24,6 +29,8 @@ import { DetailsExample } from "../../../components/DataExamples.tsx";
   </Timeline.Item>
 </Timeline>
 ```
+
+</Example>
 
 ## Propsy
 

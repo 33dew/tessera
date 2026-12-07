@@ -1,13 +1,18 @@
 ---
 title: Popover
 description: "Pływający panel z interaktywną treścią, otwierany kliknięciem."
+component: "Popover"
+source: packages/react/src/popover.tsx
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { PopoverExample } from "../../../components/Examples.tsx";
 
 `Popover` trzyma interaktywną treść przy elemencie, który go otworzył: link do udostępnienia, krótki formularz, szczegóły pola. Otwiera się kliknięciem, jest pozycjonowany przez Floating UI (12 położeń, odwracanie i przesuwanie przy krawędzi ekranu) i może być modalny.
+
+<Example>
 
 <PopoverExample client:visible />
 
@@ -22,6 +27,8 @@ import { PopoverExample } from "../../../components/Examples.tsx";
   </Popover.Content>
 </Popover.Root>
 ```
+
+</Example>
 
 ## Anatomia
 

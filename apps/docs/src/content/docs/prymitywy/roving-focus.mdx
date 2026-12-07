@@ -1,13 +1,19 @@
 ---
 title: RovingFocus
 description: "Ruchomy tabindex z WAI-ARIA APG: grupa to jeden przystanek Tab, strzałki przenoszą fokus między elementami."
+component: "RovingFocus"
+source: packages/core/src/roving-focus.tsx
+apg: "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_roving_tabindex"
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { RovingFocusExample } from "../../../components/PrimitivesExamples.tsx";
 
 `RovingFocus` to wzorzec „roving tabindex” z APG. Na nim stoją paski narzędzi, grupy radio, zakładki i menu Tessery.
+
+<Example>
 
 <RovingFocusExample client:visible />
 
@@ -23,6 +29,8 @@ import { RovingFocus } from "@tesseraui/core";
   </RovingFocus.Item>
 </RovingFocus.Root>;
 ```
+
+</Example>
 
 ## Propsy
 

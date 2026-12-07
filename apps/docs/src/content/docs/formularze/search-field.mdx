@@ -1,10 +1,13 @@
 ---
 title: SearchField
 description: "Pole wyszukiwania ze skrótem ⌘K, czyszczeniem i Enter."
+component: "SearchField"
+source: packages/react/src/text-field.tsx
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { SearchFieldExample } from "../../../components/Examples.tsx";
 
 `SearchField` to `TextField` z `type="search"`, ikoną lupy i przyciskiem czyszczenia. Opcjonalny globalny skrót (np. `mod+k`) ustawia na nim fokus i jest pokazany jako podpowiedź, dopóki pole jest puste.
@@ -13,7 +16,11 @@ import { SearchFieldExample } from "../../../components/Examples.tsx";
 <SearchField aria-label="Szukaj" shortcut="mod+k" onSearch={run} />
 ```
 
+<Example>
+
 <SearchFieldExample client:visible />
+
+</Example>
 
 ## Anatomia
 

@@ -1,13 +1,18 @@
 ---
 title: Pagination
 description: "Stronicowanie: wielokropki, poprzednia/następna, liczba wierszy na stronę, zakres z Intl i wariant kompaktowy."
+component: "Pagination"
+source: packages/react/src/pagination.tsx
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { PaginationExample } from "../../../components/Examples.tsx";
 
 `Pagination` przełącza strony długich list i tabel. Pokazuje zakres („121–140 z 1 284”, liczby formatowane przez `Intl.NumberFormat`), numery stron z wielokropkami, przyciski poprzedniej i następnej strony oraz `Select` z liczbą wierszy. Wariant `compact` („Strona 7 z 65”) pasuje do szuflad i kart; `auto` przełącza się na niego poniżej breakpointu `sm`.
+
+<Example>
 
 <PaginationExample client:visible />
 
@@ -21,6 +26,8 @@ import { PaginationExample } from "../../../components/Examples.tsx";
   locale="pl-PL"
 />
 ```
+
+</Example>
 
 ## Propsy
 

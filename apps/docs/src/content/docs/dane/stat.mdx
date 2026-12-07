@@ -1,13 +1,18 @@
 ---
 title: Stat i Sparkline
 description: "KPI z wartością, trendem opisanym strzałką, znakiem i słowami oraz lekkim wykresem SVG."
+component: "Stat, Sparkline"
+source: packages/react/src/stat.tsx
 sidebar:
   order: 4
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { StatExample } from "../../../components/DataExamples.tsx";
 
 `Stat` pokazuje jedną miarę: etykietę, okres, wartość, zmianę i opcjonalny wykres. Zmiana ma strzałkę, znak i ukryte słowa („Wzrost +12,4%, dobrze”), więc kolor nie jest jedynym nośnikiem informacji. `Sparkline` to zwykły SVG bez biblioteki wykresów, z opisem dla czytników.
+
+<Example>
 
 <StatExample client:visible />
 
@@ -20,6 +25,8 @@ import { StatExample } from "../../../components/DataExamples.tsx";
   range={["6 lis", "6 gru"]}
 />
 ```
+
+</Example>
 
 ## Propsy
 

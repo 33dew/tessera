@@ -1,13 +1,19 @@
 ---
 title: ContextMenu
 description: "Menu kontekstowe na prawy przycisk, Shift+F10, klawisz Menu albo długie przytrzymanie."
+component: "ContextMenu"
+source: packages/react/src/menu.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
 sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ContextMenuExample } from "../../../components/Examples.tsx";
 
 `ContextMenu` otwiera to samo menu co `Menu`, ale na obszarze: wierszu tabeli, pliku, karcie. Pojawia się przy kursorze, a z klawiatury pod elementem z fokusem.
+
+<Example>
 
 <ContextMenuExample client:visible />
 
@@ -21,6 +27,8 @@ import { ContextMenuExample } from "../../../components/Examples.tsx";
   </ContextMenu.Content>
 </ContextMenu.Root>
 ```
+
+</Example>
 
 ## Anatomia
 

@@ -1,0 +1,153 @@
+---
+import Icon from "../components/docs/Icon.astro";
+
+const { toc, hasSidebar, editUrl } = Astro.locals.starlightRoute;
+
+interface Item {
+  slug: string;
+  text: string;
+  depth: number;
+}
+
+type TocItem = NonNullable<typeof toc>["items"][number];
+
+function flatten(items: TocItem[]): Item[] {
+  return items.flatMap((item) => [
+    { slug: item.slug, text: item.text, depth: item.depth },
+    ...flatten(item.children),
+  ]);
+}
+
+const items = toc ? flatten(toc.items).filter((item) => item.slug !== "_top") : [];
+const showToc = hasSidebar && items.length > 0;
+const issues = "https://github.com/33dew/tessera/issues/new";
+---
+
+{
+  showToc && (
+    <docs-tocbar class="docs-tocbar">
+      <button type="button" class="docs-tocbar-button" aria-expanded="false" aria-controls="docs-tocbar-list">
+        <span class="docs-tocbar-key">Na tej stronie</span>
+        <span class="docs-tocbar-value" data-toc-current>{items[0]?.text}</span>
+        <Icon name="chevron-down" class="docs-tocbar-chevron" />
+      </button>
+      <ul id="docs-tocbar-list" class="docs-tocbar-list" hidden>
+        {items.map((item) => (
+          <li>
+            <a class:list={["docs-toc-link", { sub: item.depth > 2 }]} href={`#${item.slug}`}>
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </docs-tocbar>
+  )
+}
+{
+  hasSidebar ? (
+    <div class:list={["docs-columns", { "has-toc": showToc }]}>
+      <div class="docs-content"><slot /></div>
+      {
+        showToc && (
+          <div class="docs-toc">
+            <nav class="docs-toc-in" aria-labelledby="docs-toc-title">
+              <h2 id="docs-toc-title" class="docs-toc-title">
+                Na tej stronie
+              </h2>
+              <ul class="docs-toc-list">
+                {items.map((item) => (
+                  <li>
+                    <a class:list={["docs-toc-link", { sub: item.depth > 2 }]} href={`#${item.slug}`}>
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="docs-toc-extra">
+                {editUrl && (
+                  <a href={String(editUrl)}>
+                    <Icon name="pencil" size={14} />
+                    Edytuj tę stronę
+                  </a>
+                )}
+                <a href={issues}>
+                  <Icon name="flag" size={14} />
+                  Zgłoś problem
+                </a>
+              </div>
+            </nav>
+          </div>
+        )
+      }
+    </div>
+  ) : (
+    <slot />
+  )
+}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".docs-toc-link")];
+  const slugs = [...new Set(links.map((link) => decodeURIComponent(link.hash.slice(1))))];
+  const headings = slugs
+    .map((slug) => document.getElementById(slug))
+    .filter((heading): heading is HTMLElement => heading !== null);
+  const current = document.querySelector<HTMLElement>("[data-toc-current]");
+  const bar = document.querySelector<HTMLElement>("docs-tocbar");
+  const barButton = bar?.querySelector<HTMLButtonElement>("button");
+  const barList = bar?.querySelector<HTMLUListElement>("ul");
+
+  function setActive(slug: string): void {
+    for (const link of links) {
+      const on = decodeURIComponent(link.hash.slice(1)) === slug;
+      link.classList.toggle("on", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+      if (on && current) current.textContent = link.textContent;
+    }
+  }
+
+  function update(): void {
+    const offset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    let active = headings[0];
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top - offset <= 8) active = heading;
+      else break;
+    }
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) active = headings.at(-1);
+    if (active) setActive(active.id);
+  }
+
+  let frame = 0;
+  if (headings.length > 0) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    update();
+  }
+
+  function setBar(open: boolean): void {
+    if (!barButton || !barList) return;
+    barButton.setAttribute("aria-expanded", String(open));
+    barList.hidden = !open;
+  }
+
+  barButton?.addEventListener("click", () => setBar(barButton.getAttribute("aria-expanded") !== "true"));
+  barList?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) setBar(false);
+  });
+  bar?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && barButton?.getAttribute("aria-expanded") === "true") {
+      setBar(false);
+      barButton.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (bar && !bar.contains(event.target as Node)) setBar(false);
+  });
+</script>

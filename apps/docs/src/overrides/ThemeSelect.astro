@@ -1,0 +1,114 @@
+---
+import Icon from "../components/docs/Icon.astro";
+
+const options = [
+  { value: "auto", label: "Motyw systemowy", icon: "monitor" },
+  { value: "light", label: "Motyw jasny", icon: "sun" },
+  { value: "dark", label: "Motyw ciemny", icon: "moon" },
+] as const;
+---
+
+<docs-theme-select>
+  <div class="docs-seg" role="radiogroup" aria-label="Motyw">
+    {
+      options.map((option) => (
+        <button
+          type="button"
+          role="radio"
+          class="docs-seg-item docs-seg-icon"
+          data-theme-value={option.value}
+          aria-checked={option.value === "auto" ? "true" : "false"}
+          tabindex={option.value === "auto" ? 0 : -1}
+          aria-label={option.label}
+          title={option.label}
+        >
+          <Icon name={option.icon} size={14} />
+        </button>
+      ))
+    }
+  </div>
+</docs-theme-select>
+
+<script is:inline>
+  (() => {
+    const stored = typeof localStorage !== "undefined" && localStorage.getItem("starlight-theme");
+    const value = stored === "light" || stored === "dark" ? stored : "auto";
+    for (const button of document.querySelectorAll("docs-theme-select [data-theme-value]")) {
+      const on = button.getAttribute("data-theme-value") === value;
+      button.setAttribute("aria-checked", String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+  })();
+</script>
+
+<script>
+  type Theme = "auto" | "dark" | "light";
+
+  const storageKey = "starlight-theme";
+
+  const parseTheme = (value: unknown): Theme =>
+    value === "dark" || value === "light" ? value : "auto";
+
+  function loadTheme(): Theme {
+    try {
+      return parseTheme(localStorage.getItem(storageKey));
+    } catch {
+      return "auto";
+    }
+  }
+
+  function storeTheme(theme: Theme): void {
+    try {
+      localStorage.setItem(storageKey, theme === "auto" ? "" : theme);
+    } catch {
+      return;
+    }
+  }
+
+  const systemTheme = (): "dark" | "light" =>
+    matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+
+  function applyTheme(theme: Theme): void {
+    document.documentElement.dataset.theme = theme === "auto" ? systemTheme() : theme;
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      "docs-theme-select [data-theme-value]",
+    )) {
+      const on = button.dataset.themeValue === theme;
+      button.setAttribute("aria-checked", String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+    storeTheme(theme);
+  }
+
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (loadTheme() === "auto") applyTheme("auto");
+  });
+
+  class DocsThemeSelect extends HTMLElement {
+    connectedCallback(): void {
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-theme-value]")];
+      for (const button of buttons) {
+        button.addEventListener("click", () => applyTheme(parseTheme(button.dataset.themeValue)));
+        button.addEventListener("keydown", (event) => {
+          const index = buttons.indexOf(button);
+          let next = -1;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index + 1;
+          if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index - 1;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = buttons.length - 1;
+          if (next === -1) return;
+          event.preventDefault();
+          const target = buttons[(next + buttons.length) % buttons.length];
+          if (!target) return;
+          applyTheme(parseTheme(target.dataset.themeValue));
+          target.focus();
+        });
+      }
+    }
+  }
+
+  if (!customElements.get("docs-theme-select")) {
+    customElements.define("docs-theme-select", DocsThemeSelect);
+  }
+  applyTheme(loadTheme());
+</script>

@@ -1,13 +1,18 @@
 ---
 title: Avatar
 description: "Awatar z inicjałami jako zastępstwem zepsutego obrazka, statusem obecności opisanym słowami i grupą z „+N”."
+component: "Avatar"
+source: packages/react/src/avatar.tsx
 sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { AvatarExample } from "../../../components/DataExamples.tsx";
 
 `Avatar` pokazuje zdjęcie, a gdy go brak lub się nie wczyta, inicjały na stałym kolorze danych (kolor wynika z `colorKey` albo imienia). Bez imienia pokazuje ikonę osoby. Status obecności to kropka o różnym kształcie i część dostępnej nazwy. `AvatarGroup` nakłada twarze i chowa resztę za przyciskiem „+N”, który otwiera listę.
+
+<Example>
 
 <AvatarExample client:visible />
 
@@ -18,6 +23,8 @@ import { AvatarExample } from "../../../components/DataExamples.tsx";
   {people.map((person) => <Avatar key={person.id} name={person.name} colorKey={person.id} />)}
 </AvatarGroup>
 ```
+
+</Example>
 
 ## Propsy
 

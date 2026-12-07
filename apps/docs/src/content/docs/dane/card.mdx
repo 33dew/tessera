@@ -1,13 +1,18 @@
 ---
 title: Card
 description: "Karta z częściami header, body, footer i media, cztery poziomy elevation i klikalna ActionCard."
+component: "Card"
+source: packages/react/src/card.tsx
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { CardExample } from "../../../components/DataExamples.tsx";
 
 `Card` grupuje treść o jednym obiekcie. Poziomy `elevation` biorą cienie z tokenów: `0` płaska (domyślnie), `1` uniesiona, `2` pływająca, `3` nakładka z większym promieniem. `ActionCard` to cała karta jako link (z `href`) albo przycisk przełącznika.
+
+<Example>
 
 <CardExample client:visible />
 
@@ -26,6 +31,8 @@ import { CardExample } from "../../../components/DataExamples.tsx";
 <ActionCard href="/billing" icon={<Receipt />} title="Faktury" description="42 otwarte" />
 <ActionCard title="Plan Standard" selected={plan === "standard"} onClick={() => setPlan("standard")} />
 ```
+
+</Example>
 
 ## Propsy
 

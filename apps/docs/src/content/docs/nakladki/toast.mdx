@@ -1,13 +1,18 @@
 ---
 title: Toast
 description: "Krótkie powiadomienia: toast(), toast.promise(), cofnięcie, kolejka i region na żywo."
+component: "ToastProvider, toast"
+source: packages/react/src/toast.tsx
 sidebar:
   order: 9
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ToastExample } from "../../../components/Examples.tsx";
 
 Toasty to krótka informacja zwrotna, która nie blokuje pracy. `ToastProvider` renderuje region raz, w korzeniu aplikacji, a `toast()` można wywołać z dowolnego miejsca, także spoza Reacta.
+
+<Example>
 
 <ToastExample client:visible />
 
@@ -21,6 +26,8 @@ toast.error("Nie udało się zsynchronizować", { action: { label: "Ponów", onC
 toast("Zamówienie #10488 usunięte", { undo: { onUndo: restore }, onAutoClose: purge });
 toast.promise(exportOrders(), { loading: "Eksportuję…", success: "Eksport gotowy", error: "Eksport się nie udał" });
 ```
+
+</Example>
 
 ## API
 

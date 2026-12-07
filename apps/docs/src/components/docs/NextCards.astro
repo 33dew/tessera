@@ -1,0 +1,33 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Card {
+  href: string;
+  title: string;
+  text: string;
+  icon: IconName;
+}
+
+interface Props {
+  items: Card[];
+}
+
+const { items } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<ul class="docs-next not-content">
+  {
+    items.map((item) => (
+      <li>
+        <a class="docs-next-card" href={`${base}${item.href.replace(/^\//, "")}`}>
+          <span class="docs-next-icon">
+            <Icon name={item.icon} />
+          </span>
+          <span class="docs-next-title">{item.title}</span>
+          <span class="docs-next-text">{item.text}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

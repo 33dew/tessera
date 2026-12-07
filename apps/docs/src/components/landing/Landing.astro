@@ -1,0 +1,502 @@
+---
+import pkg from "@tesseraui/react/package.json";
+import CodeBlock from "../docs/CodeBlock.astro";
+import Icon from "../docs/Icon.astro";
+import Logo from "../docs/Logo.astro";
+import { LandingWorkbench } from "./LandingWorkbench.tsx";
+import { ThemeTeaser } from "./ThemeTeaser.tsx";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const link = (path: string) => `${base}${path}`;
+const repo = "https://github.com/33dew/tessera";
+const install = "npm i @tesseraui/react";
+const [major, minor] = pkg.version.split(".");
+
+const stats = [
+  { key: "01", value: "70+", label: "komponentów", tone: "ink" },
+  { key: "02", value: "2", label: "motywy: jasny i ciemny", tone: "" },
+  { key: "03", value: "3", label: "gęstości w atrybucie", tone: "" },
+  { key: "04", value: "MIT", label: "bez opłat i kont", tone: "accent" },
+];
+
+const pillars = [
+  {
+    key: "A",
+    count: "27 komponentów",
+    icon: "form",
+    title: "Formularze i nakładki",
+    text: "Pola, wybór i nakładki z jednym modelem walidacji i fokusu. Dialog oddaje fokus tam, skąd go wziął.",
+    chips: ["Select", "Combobox", "Field", "Switch", "Modal", "Drawer", "Toast"],
+    href: "formularze/select/",
+    cta: "Formularze",
+    mini: "form",
+  },
+  {
+    key: "B",
+    count: "5 komponentów",
+    icon: "calendar",
+    title: "Daty",
+    text: "Kalendarz z tygodniem zależnym od języka, zakresy z presetami, pola dat i czasu, strefy czasowe.",
+    chips: ["Calendar", "DatePicker", "DateRangePicker", "DateField", "DateTimePicker"],
+    href: "daty/date-range-picker/",
+    cta: "Daty",
+    mini: "dates",
+  },
+  {
+    key: "C",
+    count: "11 komponentów",
+    icon: "table",
+    title: "Dane",
+    text: "DataGrid z wirtualizacją do 100 tys. wierszy: sortowanie, filtry, grupowanie i edycja w komórce. Obok TreeView, tabele i statystyki.",
+    chips: ["DataGrid", "TreeView", "Table", "Stat", "Badge", "EmptyState"],
+    href: "dane/data-grid/",
+    cta: "Dane",
+    mini: "data",
+  },
+  {
+    key: "D",
+    count: "12 komponentów",
+    icon: "compass",
+    title: "Nawigacja i akcje",
+    text: "Paleta poleceń pod ⌘K, zakładki, sidebar, okruszki i przyciski. Każdy element działa z klawiatury od pierwszego renderu.",
+    chips: ["CommandPalette", "Tabs", "Sidebar", "Breadcrumbs", "SplitButton"],
+    href: "nakladki/command-palette/",
+    cta: "Nawigacja",
+    mini: "nav",
+  },
+] as const;
+
+const features = [
+  {
+    icon: "keyboard",
+    title: "Wzorce WAI-ARIA",
+    text: "Role, stany i relacje z wzorców APG: combobox, listbox, grid, tree, dialog.",
+  },
+  {
+    icon: "scan",
+    title: "Klawiatura i fokus",
+    text: "Strzałki, Home i End, wyszukiwanie po literach, pułapka fokusu w nakładkach. Pierścień fokusu ma kontrast co najmniej 3:1.",
+  },
+  {
+    icon: "shield",
+    title: "Testy axe i klawiatury w CI",
+    text: "Każdy komponent ma testy zachowań i klawiatury oraz testy axe-core i zrzuty w obu motywach.",
+  },
+] as const;
+
+const integrations = [
+  {
+    title: "Next.js",
+    kind: "App Router · RSC",
+    text: "Interaktywne komponenty mają dyrektywę „use client”, więc importujesz je wprost w Server Components.",
+    file: "app/layout.tsx",
+    lang: "tsx",
+    code: `import "@tesseraui/react/styles.css";
+
+export default function Layout({ children }) {
+  return (
+    <html lang="pl" data-theme="light">
+      <body>{children}</body>
+    </html>
+  );
+}`,
+  },
+  {
+    title: "Vite",
+    kind: "React 19",
+    text: "Jeden import stylów w punkcie wejścia. Działa z każdym szablonem React.",
+    file: "src/main.tsx",
+    lang: "tsx",
+    code: `import "@tesseraui/react/styles.css";
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+
+createRoot(root).render(<App />);`,
+  },
+  {
+    title: "Laravel + Inertia",
+    kind: "Blade · React",
+    text: "Motyw i gęstość ustawiasz w layoucie Blade, strony Inertii renderują komponenty.",
+    file: "resources/views/app.blade.php",
+    lang: "html",
+    code: `<html data-theme="light" data-density="compact">
+  <head>
+    @vite('resources/js/app.tsx')
+    @inertiaHead
+  </head>
+  <body>@inertia</body>
+</html>`,
+  },
+  {
+    title: "Tailwind CSS",
+    kind: "v4 · v3",
+    text: "Tokeny Tessery jako klasy: bg-surface, text-text-muted, h-control-height.",
+    file: "app.css",
+    lang: "css",
+    code: `@layer theme, base, tessera, components, utilities;
+
+@import "tailwindcss";
+@import "@tesseraui/react/styles.css";
+@import "@tesseraui/tailwind/theme.css";`,
+  },
+];
+---
+
+<div class="lp not-content">
+  <section class="lp-hero" aria-labelledby="lp-hero-title">
+    <div class="lp-hero-bg" aria-hidden="true"></div>
+    <div class="lp-wrap lp-hero-grid">
+      <div>
+        <a class="lp-eyebrow" href={link("start/wersjonowanie/")}>
+          <span class="lp-eyebrow-version">v{major}.{minor}</span>
+          Stabilne wydanie. Co jest w środku
+          <Icon name="arrow-right" size={14} />
+        </a>
+        <h1 id="lp-hero-title" class="lp-display">Komponenty do aplikacji, w których pracuje się na danych.</h1>
+        <p class="lp-lead">
+          Tessera to darmowa biblioteka ponad 70 komponentów React do paneli admina, dashboardów i
+          narzędzi wewnętrznych, wydana na licencji MIT.
+        </p>
+        <div class="lp-actions">
+          <div class="lp-install">
+            <span class="lp-install-prompt" aria-hidden="true">$</span>
+            <code>{install}</code>
+            <button
+              type="button"
+              class="docs-icon-button docs-icon-button-sm"
+              data-copy
+              data-copy-text={install}
+              aria-label="Kopiuj polecenie instalacji"
+              title="Kopiuj polecenie instalacji"
+            >
+              <Icon name="copy" size={14} />
+            </button>
+          </div>
+          <div class="lp-cta-buttons">
+            <a class="docs-button docs-button-primary docs-button-lg" href={link("start/pierwsze-kroki/")}>
+              Pierwsze kroki
+              <Icon name="arrow-right" />
+            </a>
+            <a class="docs-button docs-button-outline docs-button-lg" href={repo}>
+              <Icon name="github" />
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      <ul class="lp-mosaic" aria-label="Tessera w liczbach">
+        {
+          stats.map((stat) => (
+            <li class:list={["lp-tile", stat.tone && `is-${stat.tone}`]}>
+              <span class="lp-tile-key" aria-hidden="true">
+                {stat.key}
+              </span>
+              <span>
+                <span class="lp-tile-value">{stat.value}</span>
+                <span class="lp-tile-label">{stat.label}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-demo" aria-labelledby="lp-demo-title">
+    <h2 id="lp-demo-title" class="sr-only">Pokaz na żywo</h2>
+    <div class="lp-demo-slot">
+      <LandingWorkbench client:only="react" />
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" aria-labelledby="lp-pillars-title">
+    <div class="lp-kicker"><span class="lp-kicker-n">01</span><span class="lp-kicker-t">Co dostajesz</span><span class="lp-kicker-line"></span></div>
+    <h2 id="lp-pillars-title" class="lp-h2">Cztery obszary, jeden system tokenów.</h2>
+    <p class="lp-p">
+      Formularz, kalendarz i tabela korzystają z tych samych ról kolorów, promieni, cieni i gęstości, więc
+      razem wyglądają jak jedna aplikacja, a nie zbiór wtyczek.
+    </p>
+    <div class="lp-pillars">
+      {
+        pillars.map((pillar) => (
+          <article class="lp-pillar">
+            <div class="lp-pillar-key">
+              <span>
+                {pillar.key} · {pillar.count}
+              </span>
+              <Icon name={pillar.icon} size={18} />
+            </div>
+            <div class="lp-mini docs-stage" aria-hidden="true">
+              {pillar.mini === "form" && (
+                <div class="lp-mini-form">
+                  <span class="lp-mini-label">Status zamówienia</span>
+                  <span class="lp-mini-control is-open">
+                    <span class="lp-mini-dot is-success" />
+                    Opłacone
+                    <Icon name="chevron-down" size={14} class="lp-mini-end" />
+                  </span>
+                  <span class="lp-mini-pop">
+                    <span class="lp-mini-item">
+                      Opłacone
+                      <Icon name="check" size={14} class="lp-mini-end lp-mini-accent" />
+                    </span>
+                    <span class="lp-mini-item is-active">Wysłane</span>
+                    <span class="lp-mini-item">Zwrot</span>
+                  </span>
+                </div>
+              )}
+              {pillar.mini === "dates" && (
+                <div class="lp-mini-card lp-mini-cal">
+                  <span class="lp-mini-cal-head">
+                    <strong>Grudzień 2026</strong>
+                    <small>3–6 gru · 4 dni</small>
+                  </span>
+                  <span class="lp-mini-week">
+                    {["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"].map((day) => (
+                      <span class="lp-mini-wd">{day}</span>
+                    ))}
+                    {[30, 1, 2, 3, 4, 5, 6].map((day, index) => (
+                      <span
+                        class:list={[
+                          "lp-mini-day",
+                          {
+                            out: index === 0,
+                            band: index >= 3,
+                            start: index === 3,
+                            end: index === 6,
+                          },
+                        ]}
+                      >
+                        <span>{day}</span>
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              )}
+              {pillar.mini === "data" && (
+                <div class="lp-mini-card lp-mini-tree">
+                  <span class="lp-mini-item">
+                    <Icon name="chevron-down" size={14} />
+                    <Icon name="folder" size={14} />
+                    Magazyny
+                  </span>
+                  <span class="lp-mini-item is-selected lp-mini-indent">
+                    <Icon name="folder" size={14} />
+                    Gdańsk
+                    <small class="lp-mini-end">1 204</small>
+                  </span>
+                  <span class="lp-mini-item lp-mini-indent2">
+                    Strefa A · chłodnia
+                    <span class="lp-mini-badge is-success lp-mini-end">OK</span>
+                  </span>
+                  <span class="lp-mini-item lp-mini-indent2">
+                    Strefa B
+                    <span class="lp-mini-badge is-warning lp-mini-end">88%</span>
+                  </span>
+                  <span class="lp-mini-item lp-mini-indent">
+                    <Icon name="folder" size={14} />
+                    Kraków
+                    <small class="lp-mini-end">846</small>
+                  </span>
+                </div>
+              )}
+              {pillar.mini === "nav" && (
+                <div class="lp-mini-card lp-mini-nav">
+                  <span class="lp-mini-crumbs">
+                    Panel <Icon name="chevron-right" size={12} /> Zamówienia <Icon name="chevron-right" size={12} />
+                    <strong>ZAM-10482</strong>
+                  </span>
+                  <span class="lp-mini-tabs">
+                    <span class="is-active">Przegląd</span>
+                    <span>Pozycje</span>
+                    <span>Historia</span>
+                  </span>
+                  <span class="lp-mini-search">
+                    <Icon name="search" size={14} />
+                    Przejdź do…
+                    <kbd class="docs-kbd lp-mini-end">⌘K</kbd>
+                  </span>
+                </div>
+              )}
+            </div>
+            <h3 class="lp-pillar-title">{pillar.title}</h3>
+            <p class="lp-pillar-text">{pillar.text}</p>
+            <ul class="lp-chips" aria-label={`Komponenty: ${pillar.title}`}>
+              {pillar.chips.map((chip) => (
+                <li class="lp-chip">{chip}</li>
+              ))}
+            </ul>
+            <a class="lp-pillar-link" href={link(pillar.href)}>
+              {pillar.cta}
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" aria-labelledby="lp-a11y-title">
+    <div class="lp-kicker"><span class="lp-kicker-n">02</span><span class="lp-kicker-t">Dostępność</span><span class="lp-kicker-line"></span></div>
+    <div class="lp-two">
+      <div>
+        <h2 id="lp-a11y-title" class="lp-h2">Dostępność wbudowana, nie doklejona.</h2>
+        <p class="lp-p">
+          Każdy komponent idzie za wzorcem WAI-ARIA Authoring Practices i działa w całości z klawiatury. Nie
+          musisz dopisywać ról ani łapać zdarzeń.
+        </p>
+        <ul class="lp-features">
+          {
+            features.map((feature) => (
+              <li>
+                <span class="lp-feature-icon">
+                  <Icon name={feature.icon} />
+                </span>
+                <span>
+                  <span class="lp-feature-title">{feature.title}</span>
+                  <span class="lp-feature-text">{feature.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="lp-inspector">
+        <div class="lp-inspector-stage docs-stage" aria-hidden="true">
+          <div class="lp-mini-form">
+            <span class="lp-mini-label">Status zamówienia</span>
+            <span class="lp-mini-control is-open">
+              Wysłane
+              <Icon name="chevron-down" size={14} class="lp-mini-end" />
+            </span>
+            <span class="lp-mini-pop">
+              <span class="lp-mini-item">Opłacone</span>
+              <span class="lp-mini-item is-active">
+                Wysłane
+                <Icon name="check" size={14} class="lp-mini-end lp-mini-accent" />
+              </span>
+              <span class="lp-mini-item">Dostarczone</span>
+            </span>
+          </div>
+        </div>
+        <figcaption class="sr-only">Atrybuty ARIA wyzwalacza Select z otwartą listą</figcaption>
+        <dl class="lp-inspector-attrs">
+          <dt>role</dt><dd>"combobox"</dd>
+          <dt>aria-expanded</dt><dd>"true"</dd>
+          <dt>aria-controls</dt><dd>"status-lista"</dd>
+          <dt>aria-activedescendant</dt><dd>"opcja-wyslane"</dd>
+        </dl>
+        <div class="lp-inspector-keys">
+          <span><kbd class="docs-kbd">↑</kbd><kbd class="docs-kbd">↓</kbd>poprzednia i następna</span>
+          <span><kbd class="docs-kbd">Home</kbd><kbd class="docs-kbd">End</kbd>pierwsza i ostatnia</span>
+          <span><kbd class="docs-kbd">↵</kbd>wybierz</span>
+          <span><kbd class="docs-kbd">Esc</kbd>zamknij</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" aria-labelledby="lp-theme-title">
+    <div class="lp-kicker"><span class="lp-kicker-n">03</span><span class="lp-kicker-t">Motywy i tokeny</span><span class="lp-kicker-line"></span></div>
+    <div class="lp-two is-reversed">
+      <ThemeTeaser client:visible />
+      <div>
+        <h2 id="lp-theme-title" class="lp-h2">Motyw to zestaw tokenów, nie nadpisań CSS.</h2>
+        <p class="lp-p">
+          Komponenty sięgają wyłącznie po tokeny: dwie 12-stopniowe skale, role i gęstości. Motyw przełączasz
+          atrybutem <code class="docs-inline-code">data-theme</code>, gęstość atrybutem
+          <code class="docs-inline-code">data-density</code>, a edytor motywu liczy kontrast WCAG przy każdej
+          zmianie.
+        </p>
+        <div class="lp-links">
+          <a class="docs-button docs-button-outline" href={link("podstawy/edytor-motywu/")}>
+            <Icon name="palette" />
+            Otwórz edytor motywu
+          </a>
+          <a class="docs-button docs-button-ghost" href={link("podstawy/tokeny/")}>
+            Wszystkie tokeny
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-wrap lp-section" aria-labelledby="lp-int-title">
+    <div class="lp-kicker"><span class="lp-kicker-n">04</span><span class="lp-kicker-t">Integracje</span><span class="lp-kicker-line"></span></div>
+    <h2 id="lp-int-title" class="lp-h2">Pasuje do stosu, który już masz.</h2>
+    <p class="lp-p">
+      Zwykły pakiet npm z plikiem stylów. Bez wtyczek do bundlera i bez dostawców kontekstu do motywu.
+    </p>
+    <div class="lp-integrations">
+      {
+        integrations.map((item) => (
+          <article class="lp-integration">
+            <div class="lp-integration-head">
+              <h3 class="lp-integration-title">{item.title}</h3>
+              <span class="lp-integration-kind">{item.kind}</span>
+            </div>
+            <p class="lp-integration-text">{item.text}</p>
+            <CodeBlock code={item.code} lang={item.lang} title={item.file} />
+          </article>
+        ))
+      }
+    </div>
+    <a class="lp-pillar-link lp-integrations-more" href={link("start/integracje/")}>
+      Wszystkie integracje
+      <Icon name="arrow-right" size={14} />
+    </a>
+  </section>
+
+  <section class="lp-wrap lp-section" aria-labelledby="lp-cta-title">
+    <div class="lp-cta docs-stage">
+      <div>
+        <h2 id="lp-cta-title" class="lp-cta-title">Następny panel zacznij od jednej linijki.</h2>
+        <p class="lp-p">
+          Licencja MIT, bez kont i kluczy. Zainstaluj pakiet, zaimportuj style, ustaw motyw i gęstość. Reszta
+          to Twoje dane.
+        </p>
+        <div class="lp-actions">
+          <div class="lp-install">
+            <span class="lp-install-prompt" aria-hidden="true">$</span>
+            <code>{install}</code>
+            <button
+              type="button"
+              class="docs-icon-button docs-icon-button-sm"
+              data-copy
+              data-copy-text={install}
+              aria-label="Kopiuj polecenie instalacji"
+              title="Kopiuj polecenie instalacji"
+            >
+              <Icon name="copy" size={14} />
+            </button>
+          </div>
+          <a class="docs-button docs-button-primary docs-button-lg" href={link("start/pierwsze-kroki/")}>
+            Pierwsze kroki
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+      <div class="lp-cta-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-wrap lp-foot-in">
+      <span class="lp-foot-brand">
+        <Logo size={20} />
+        <strong>Tessera</strong>
+        <span>Licencja MIT</span>
+      </span>
+      <nav aria-label="Stopka">
+        <a href={link("start/wprowadzenie/")}>Dokumentacja</a>
+        <a href={repo}>GitHub</a>
+        <a href="https://www.npmjs.com/package/@tesseraui/react">npm</a>
+        <a href={`${repo}/blob/main/packages/react/CHANGELOG.md`}>Zmiany</a>
+      </nav>
+      <span>Zbudowane na Astro Starlight</span>
+    </div>
+  </footer>
+</div>

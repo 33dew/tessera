@@ -1,13 +1,19 @@
 ---
 title: Breadcrumbs
 description: "Okruszki: ścieżka do bieżącej strony, środek zwinięty do menu, aria-current."
+component: "Breadcrumbs"
+source: packages/react/src/breadcrumbs.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
 sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { BreadcrumbsExample } from "../../../components/Examples.tsx";
 
 `Breadcrumbs` pokazują, gdzie w hierarchii jest bieżąca strona. Gdy poziomów jest więcej niż `maxItems`, środkowe zwijają się do przycisku „…”, który otwiera `Menu` z ukrytymi poziomami. Bieżąca strona to tekst z `aria-current="page"`.
+
+<Example>
 
 <BreadcrumbsExample client:visible />
 
@@ -22,6 +28,8 @@ import { BreadcrumbsExample } from "../../../components/Examples.tsx";
   onNavigate={(item) => router.push(item.href)}
 />
 ```
+
+</Example>
 
 ## Anatomia
 

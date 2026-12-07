@@ -1,13 +1,19 @@
 ---
 title: Meter i Progress
 description: "Meter z progami ostrzeżenia i zagrożenia (role meter), Progress określony, nieokreślony i krokowy."
+component: "Meter, Progress"
+source: packages/react/src/progress.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
 sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { MeterExample } from "../../../components/DataExamples.tsx";
 
 `Meter` mierzy wartość w znanym zakresie (limit, miejsce na dysku); po przekroczeniu `warningAt` i `dangerAt` zmienia kolor, rysuje znaczniki progów i powtarza stan słowami. `Progress` mówi, jak daleko jest zadanie: z `value`, bez niego (nieokreślony, nieruchomy przy ograniczonym ruchu) albo w krokach. `ProgressCircle` to wersja okrągła.
+
+<Example>
 
 <MeterExample client:visible />
 
@@ -17,6 +23,8 @@ import { MeterExample } from "../../../components/DataExamples.tsx";
 <Progress label="Wysyłanie" value={progress} valueLabel={`${progress}%`} />
 <Progress label="Konfiguracja" steps={5} value={3} />
 ```
+
+</Example>
 
 ## Propsy
 

@@ -1,15 +1,23 @@
 ---
 title: CheckboxGroup
 description: "Grupa pól wyboru z rodzicem „zaznacz wszystkie”."
+component: "CheckboxGroup"
+source: packages/react/src/checkbox.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 sidebar:
   order: 8
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { CheckboxGroupExample } from "../../../components/Examples.tsx";
 
 `CheckboxGroup` trzyma tablicę zaznaczonych wartości. `CheckboxGroup.SelectAll` jest rodzicem z trzema stanami, liczonym z włączonych elementów grupy.
 
+<Example>
+
 <CheckboxGroupExample client:visible />
+
+</Example>
 
 ## Anatomia
 

@@ -5,9 +5,12 @@ sidebar:
   order: 8
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DateUtilsExample } from "../../../components/PrimitivesExamples.tsx";
 
 Komponenty dat Tessery pracują na prostych obiektach zamiast `Date`, więc nie ma przesunięć stref czasowych ani zależności od date-fns czy dayjs. Te same funkcje są w `@tesseraui/core` i działają też na serwerze.
+
+<Example>
 
 <DateUtilsExample client:visible />
 
@@ -19,6 +22,8 @@ toISODate(due); // "2027-01-06"
 formatDate(due, "pl-PL", { dateStyle: "long" }); // "6 stycznia 2027"
 today("Europe/Warsaw"); // dzisiejsza data w strefie, z Temporal, gdy jest dostępny
 ```
+
+</Example>
 
 ## Typy
 

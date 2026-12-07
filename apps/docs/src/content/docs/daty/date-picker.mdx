@@ -1,13 +1,19 @@
 ---
 title: DatePicker
 description: "Pole daty z segmentami i kalendarzem w popoverze."
+component: "DatePicker"
+source: packages/react/src/date-picker.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
 sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DatePickerExample } from "../../../components/DateExamples.tsx";
 
 `DatePicker` łączy `DateField` z `Calendar` w popoverze. Datę można wpisać albo wybrać; wpisywanie od razu przesuwa kalendarz. Popover przenosi fokus na wybrany dzień (albo dziś), wybór zamyka go i oddaje fokus przyciskowi.
+
+<Example>
 
 <DatePickerExample client:visible />
 
@@ -22,6 +28,8 @@ import { DatePickerExample } from "../../../components/DateExamples.tsx";
   />
 </Field>
 ```
+
+</Example>
 
 ## Propsy
 

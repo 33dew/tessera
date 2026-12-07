@@ -1,0 +1,9 @@
+---
+import SidebarList from "../components/docs/SidebarList.astro";
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<nav class="docs-nav" aria-label="Dokumentacja">
+  <SidebarList entries={sidebar} />
+</nav>

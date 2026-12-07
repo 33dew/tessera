@@ -1,13 +1,19 @@
 ---
 title: DataGrid
 description: "Siatka danych ARIA: nawigacja po komórkach, sortowanie, filtry, zaznaczanie, przypinanie i zmiana kolejności kolumn, grupowanie, edycja w komórkach, eksport CSV i tryb serwerowy."
+component: "DataGrid"
+source: packages/react/src/data-grid/data-grid.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 sidebar:
   order: 10
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { DataGridExample, DataGridProExample } from "../../../components/DataExamples.tsx";
 
 `DataGrid` to wzorzec grid z WAI-ARIA APG. Siatka jest jednym przystankiem Tab, a po komórkach chodzi się strzałkami. Wiersze i kolumny są wirtualizowane: 100 000 wierszy renderuje się w kilkadziesiąt milisekund (benchmark w playgroundzie pilnuje test e2e). Logika siedzi w headless `useDataGrid`, a `DataGridView` i gotowy `DataGrid` z paskiem narzędzi, paskiem zaznaczenia i stopką tylko ją rysują.
+
+<Example>
 
 <DataGridExample client:visible />
 
@@ -25,6 +31,8 @@ import { DataGridExample, DataGridProExample } from "../../../components/DataExa
 const grid = useDataGrid({ columns, rows, paginated: true });
 <DataGridView grid={grid} aria-label="Zamówienia" selectable />
 ```
+
+</Example>
 
 ## Propsy
 
@@ -80,6 +88,8 @@ Każdy stan jest kontrolowany albo nie: `sort` / `defaultSort` / `onSortChange` 
 
 Wszystko poniżej jest darmowe i działa razem z wirtualizacją wierszy i kolumn. Przykład grupuje faktury według statusu, przypina kolumnę „Faktura” do lewej, pozwala edytować klienta, status i kwotę, a pasek narzędzi ma menu kolumn i eksport.
 
+<Example>
+
 <DataGridProExample client:visible />
 
 ```tsx
@@ -98,6 +108,8 @@ const [rows, setRows] = useState(invoices);
   }
 />
 ```
+
+</Example>
 
 ### Kolumny: przypinanie, kolejność, szerokość, widoczność
 

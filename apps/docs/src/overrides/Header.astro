@@ -1,0 +1,45 @@
+---
+import Search from "virtual:starlight/components/Search";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import pkg from "@tesseraui/react/package.json";
+import Icon from "../components/docs/Icon.astro";
+import Logo from "../components/docs/Logo.astro";
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<div class="docs-header-in">
+  <button
+    type="button"
+    class="docs-icon-button docs-header-menu"
+    aria-label="Otwórz nawigację"
+    aria-expanded="false"
+    aria-controls="docs-drawer"
+    data-drawer-open
+  >
+    <Icon name="menu" size={18} />
+  </button>
+  <div class="docs-header-brand">
+    <a class="docs-logo" href={home}>
+      <Logo />
+      <span>Tessera</span>
+    </a>
+    <span class="docs-version">v{pkg.version}</span>
+  </div>
+  <div class="docs-header-mid"><Search /></div>
+  <div class="docs-header-end">
+    <button
+      type="button"
+      class="docs-icon-button docs-header-search"
+      aria-label="Szukaj w dokumentacji"
+      data-search-open
+    >
+      <Icon name="search" size={18} />
+    </button>
+    <a class="docs-icon-button" href="https://github.com/33dew/tessera" aria-label="Tessera na GitHubie">
+      <Icon name="github" size={18} />
+    </a>
+    <span class="docs-header-sep" aria-hidden="true"></span>
+    <div class="docs-header-theme"><ThemeSelect /></div>
+  </div>
+</div>

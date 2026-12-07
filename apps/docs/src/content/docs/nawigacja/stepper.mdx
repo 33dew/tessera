@@ -1,13 +1,18 @@
 ---
 title: Stepper
 description: "Kroki procesu: poziomo i pionowo, stany ukończony, bieżący, błąd i wyłączony, opcjonalnie klikalne."
+component: "Stepper"
+source: packages/react/src/stepper.tsx
 sidebar:
   order: 5
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { StepperExample } from "../../../components/Examples.tsx";
 
 `Stepper` pokazuje postęp w procesie wieloetapowym, np. konfiguracji konta albo imporcie CSV. Stan kroku wynika z `value` (wcześniejsze są ukończone), a można go nadpisać przez `status`, np. na `"error"`. Z `onValueChange` kroki do bieżącego są przyciskami; z `nonLinear` klikalne są wszystkie.
+
+<Example>
 
 <StepperExample client:visible />
 
@@ -25,6 +30,8 @@ import { StepperExample } from "../../../components/Examples.tsx";
   ]}
 />
 ```
+
+</Example>
 
 ## Propsy
 

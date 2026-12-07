@@ -1,10 +1,13 @@
 ---
 title: Field
 description: "Etykieta, opis, błąd i licznik połączone z dowolną kontrolką."
+component: "Field"
+source: packages/react/src/field.tsx
 sidebar:
   order: 1
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { FieldExample } from "../../../components/Examples.tsx";
 
 `Field` opakowuje dowolną kontrolkę i łączy ją z etykietą, opisem, błędem i licznikiem. Ustawia `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` i `aria-required` także na kontrolkach spoza Tessery, przez `Field.Control`.
@@ -15,7 +18,11 @@ import { FieldExample } from "../../../components/Examples.tsx";
 </Field>
 ```
 
+<Example>
+
 <FieldExample client:visible />
+
+</Example>
 
 ## Anatomia
 

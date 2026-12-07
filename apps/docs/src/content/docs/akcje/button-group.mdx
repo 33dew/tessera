@@ -1,10 +1,14 @@
 ---
 title: ButtonGroup
 description: "Grupa przycisków ze wspólnymi krawędziami albo jednokrotny wybór segmentów."
+component: "ButtonGroup"
+source: packages/react/src/button.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ButtonGroupExample } from "../../../components/Examples.tsx";
 
 `ButtonGroup` łączy powiązane przyciski. Z dziećmi `ButtonGroup.Item` i wartością staje się przełącznikiem segmentowym z pojedynczym wyborem.
@@ -16,7 +20,11 @@ import { ButtonGroupExample } from "../../../components/Examples.tsx";
 </ButtonGroup>
 ```
 
+<Example>
+
 <ButtonGroupExample client:visible />
+
+</Example>
 
 ## Anatomia
 

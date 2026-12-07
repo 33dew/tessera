@@ -5,9 +5,12 @@ sidebar:
   order: 6
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { VirtualListExample } from "../../../components/PrimitivesExamples.tsx";
 
 `useVirtualList` renderuje tylko widoczne wiersze listy o stałej wysokości plus kilka wokół. Pasek przewijania jest dokładny, a przewinięcie do dowolnego wiersza natychmiastowe. Używają go `Combobox`, `DataGrid` i `TreeView`.
+
+<Example>
 
 <VirtualListExample client:visible />
 
@@ -24,6 +27,8 @@ const list = useVirtualList({ count: rows.length, itemSize: 32 });
   </div>
 </div>;
 ```
+
+</Example>
 
 ## API
 

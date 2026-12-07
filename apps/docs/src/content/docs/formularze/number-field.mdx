@@ -1,10 +1,14 @@
 ---
 title: NumberField
 description: "Pole liczbowe ze strzałkami, krokami, granicami i formatowaniem Intl."
+component: "NumberField"
+source: packages/react/src/number-field.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/
 sidebar:
   order: 6
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { NumberFieldExample } from "../../../components/Examples.tsx";
 
 `NumberField` przyjmuje liczbę, pilnuje `min` i `max`, ma przyciski kroku i formatuje wartość przez `Intl.NumberFormat` po opuszczeniu pola. W trakcie edycji pokazuje surową liczbę.
@@ -18,7 +22,11 @@ import { NumberFieldExample } from "../../../components/Examples.tsx";
 // 1 250,00 zł
 ```
 
+<Example>
+
 <NumberFieldExample client:visible />
+
+</Example>
 
 ## Anatomia
 

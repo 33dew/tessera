@@ -1,13 +1,19 @@
 ---
 title: Tooltip
 description: "Krótka etykieta na najechanie i fokus, ze skrótem klawiszowym."
+component: "Tooltip"
+source: packages/react/src/tooltip.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { TooltipExample } from "../../../components/Examples.tsx";
 
 `Tooltip` pokazuje krótki tekst przy elemencie: nazwę ikony, skrót klawiszowy, pełną wersję uciętego tekstu albo powód, dla którego akcja jest niedostępna. Nie jest interaktywny i nigdy nie może być jedynym miejscem z ważną informacją.
+
+<Example>
 
 <TooltipExample client:visible />
 
@@ -18,6 +24,8 @@ import { TooltipExample } from "../../../components/Examples.tsx";
   </Tooltip>
 </Tooltip.Provider>
 ```
+
+</Example>
 
 `IconButton` ma wbudowaną podpowiedź: `tooltip` powtarza `aria-label`, `tooltip="…"` pokazuje własny tekst.
 

@@ -1,13 +1,19 @@
 ---
 title: AlertDialog
 description: "Potwierdzenie nieodwracalnej decyzji, z wpisaniem nazwy."
+component: "AlertDialog"
+source: packages/react/src/alert-dialog.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 sidebar:
   order: 7
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { AlertDialogExample } from "../../../components/Examples.tsx";
 
 `AlertDialog` przerywa pracę, żeby potwierdzić decyzję, której nie da się cofnąć. Fokus startuje na „Anuluj”, a kliknięcie w przyciemnienie nic nie robi. Z `confirmationText` akcja jest wyłączona, dopóki użytkownik nie wpisze dokładnego tekstu, np. nazwy projektu.
+
+<Example>
 
 <AlertDialogExample client:visible />
 
@@ -21,6 +27,8 @@ import { AlertDialogExample } from "../../../components/Examples.tsx";
   trigger={<Button variant="danger">Usuń projekt</Button>}
 />
 ```
+
+</Example>
 
 Jeśli akcję można cofnąć, lepszy jest toast z „Cofnij” niż pytanie.
 

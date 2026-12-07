@@ -1,0 +1,96 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  density?: boolean;
+}
+
+const { density = true } = Astro.props;
+const html = await Astro.slots.render("default");
+const split = html.indexOf('<figure class="docs-code');
+const demo = split === -1 ? html : html.slice(0, split);
+const code = split === -1 ? "" : html.slice(split);
+const densities = [
+  { value: "compact", label: "Compact" },
+  { value: "default", label: "Default" },
+  { value: "comfortable", label: "Comfortable" },
+];
+---
+
+<docs-example class="docs-example not-content">
+  {
+    density && (
+      <div class="docs-example-bar">
+        <div class="docs-example-field">
+          <span class="docs-example-label">Gęstość</span>
+          <div class="docs-seg" role="radiogroup" aria-label="Gęstość przykładu">
+            {densities.map((option) => (
+              <button
+                type="button"
+                role="radio"
+                class="docs-seg-item"
+                data-density-value={option.value}
+                aria-checked={option.value === "default" ? "true" : "false"}
+                tabindex={option.value === "default" ? 0 : -1}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+  <div class="docs-example-stage" data-density="default">
+    <Fragment set:html={demo} />
+  </div>
+  {
+    code && (
+      <details class="docs-example-code">
+        <summary class="docs-example-toggle">
+          <Icon name="code" size={14} />
+          <span class="docs-example-show">Pokaż kod</span>
+          <span class="docs-example-hide">Ukryj kod</span>
+          <Icon name="chevron-down" size={14} class="docs-example-toggle-chevron" />
+        </summary>
+        <Fragment set:html={code} />
+      </details>
+    )
+  }
+</docs-example>
+
+<script>
+  class DocsExample extends HTMLElement {
+    connectedCallback(): void {
+      const stage = this.querySelector<HTMLElement>(".docs-example-stage");
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-density-value]")];
+      const select = (button: HTMLButtonElement): void => {
+        for (const other of buttons) {
+          const on = other === button;
+          other.setAttribute("aria-checked", String(on));
+          other.tabIndex = on ? 0 : -1;
+        }
+        if (stage && button.dataset.densityValue) stage.dataset.density = button.dataset.densityValue;
+      };
+      for (const button of buttons) {
+        button.addEventListener("click", () => select(button));
+        button.addEventListener("keydown", (event) => {
+          const index = buttons.indexOf(button);
+          let next = -1;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index + 1;
+          if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index - 1;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = buttons.length - 1;
+          if (next === -1) return;
+          event.preventDefault();
+          const target = buttons[(next + buttons.length) % buttons.length];
+          if (!target) return;
+          select(target);
+          target.focus();
+        });
+      }
+    }
+  }
+
+  if (!customElements.get("docs-example")) customElements.define("docs-example", DocsExample);
+</script>

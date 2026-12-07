@@ -1,13 +1,18 @@
 ---
 title: Badge i Chip
 description: "Etykiety statusu w kolorach statusu, usuwalne chipy i chipy-filtry z aria-pressed."
+component: "Badge, Chip"
+source: packages/react/src/badge.tsx
 sidebar:
   order: 2
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { BadgeExample } from "../../../components/DataExamples.tsx";
 
 `Badge` mówi o stanie obiektu: `soft` (domyślny), `solid`, `dot` (kropka w obramowanej pigułce) i `count`. Kolor zawsze idzie w parze ze słowem albo ikoną. `Chip` to wartość, którą można usunąć (filtr, odbiorca), a `FilterChip` to przełącznik filtra z `aria-pressed`.
+
+<Example>
 
 <BadgeExample client:visible />
 
@@ -22,6 +27,8 @@ import { BadgeExample } from "../../../components/DataExamples.tsx";
 <Chip label="Kraj" onRemove={() => removeFilter("country")}>Polska</Chip>
 <Chip avatar={<Avatar name="Ola Nowak" size="2xs" decorative />}>Ola Nowak</Chip>
 ```
+
+</Example>
 
 ## Propsy
 

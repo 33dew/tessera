@@ -1,13 +1,18 @@
 ---
 title: HoverCard
 description: "Podgląd powiązanego obiektu po najechaniu na link."
+component: "HoverCard"
+source: packages/react/src/hover-card.tsx
 sidebar:
   order: 3
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { HoverCardExample } from "../../../components/Examples.tsx";
 
 `HoverCard` pokazuje podgląd obiektu, do którego prowadzi link: osoby, klienta, faktury. Link dalej działa po kliknięciu, a karta jest tylko skrótem dla osób z myszą lub klawiaturą.
+
+<Example>
 
 <HoverCardExample client:visible />
 
@@ -17,6 +22,8 @@ import { HoverCardExample } from "../../../components/Examples.tsx";
   <HoverCard.Content>…</HoverCard.Content>
 </HoverCard.Root>
 ```
+
+</Example>
 
 ## Anatomia
 

@@ -1,13 +1,19 @@
 ---
 title: Modal
 description: "Dialog modalny na zadanie, np. krótki formularz."
+component: "Modal"
+source: packages/react/src/modal.tsx
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 sidebar:
   order: 6
 ---
 
+import Example from "../../../components/docs/Example.astro";
 import { ModalExample } from "../../../components/Examples.tsx";
 
 `Modal` blokuje stronę na czas zadania: zaproszenia osoby, zmiany nazwy, krótkiego formularza. Leży na przyciemnieniu, trzyma fokus w środku, blokuje przewijanie strony i oddaje fokus po zamknięciu.
+
+<Example>
 
 <ModalExample client:visible />
 
@@ -21,6 +27,8 @@ import { ModalExample } from "../../../components/Examples.tsx";
   <form id="invite">…</form>
 </Modal>
 ```
+
+</Example>
 
 ## Anatomia
 
