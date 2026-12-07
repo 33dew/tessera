@@ -64,7 +64,7 @@ Kolory z tokenów same zmieniają się z motywem, więc `dark:` jest potrzebny r
 
 ## Własny motyw
 
-Motyw z [edytora](/podstawy/edytor-motywu/) to zwykłe zmienne `--ts-*`. Dodaj je po imporcie Tessery, a klasy Tailwinda podążą za nimi:
+Motyw z [edytora](../../podstawy/edytor-motywu/) to zwykłe zmienne `--ts-*`. Dodaj je po imporcie Tessery, a klasy Tailwinda podążą za nimi:
 
 ```css
 @import "@tesseraui/tailwind/theme.css";

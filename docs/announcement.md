@@ -37,7 +37,7 @@ All styling comes from `--ts-*` tokens in `@layer tessera`: light and dark theme
 
 ### Try it
 
-- Docs and examples: <docs link>
+- Docs and examples: https://33dew.github.io/tessera/
 - Dashboards built only from Tessera: orders admin, analytics and settings in the playground
 - Source: https://github.com/33dew/tessera
 
@@ -47,4 +47,4 @@ Feedback and issues are welcome. If Tessera saves you from a paid grid licence, 
 
 ### Krótka wersja (X / Bluesky)
 
-Tessera 1.0 is out: free, MIT React components for admin panels and dashboards. DataGrid, DateRangePicker, TreeView and CommandPalette included, WAI-ARIA keyboard support, dark mode and densities from CSS variables, RSC-ready. `npm i @tesseraui/react` · <docs link>
+Tessera 1.0 is out: free, MIT React components for admin panels and dashboards. DataGrid, DateRangePicker, TreeView and CommandPalette included, WAI-ARIA keyboard support, dark mode and densities from CSS variables, RSC-ready. `npm i @tesseraui/react` · https://33dew.github.io/tessera/

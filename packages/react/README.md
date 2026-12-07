@@ -60,7 +60,7 @@ are server-safe.
 
 ## Links
 
-- [Documentation](https://github.com/33dew/tessera/tree/main/apps/docs)
+- [Documentation](https://33dew.github.io/tessera/)
 - [Changelog](./CHANGELOG.md)
 - [Tailwind preset](https://www.npmjs.com/package/@tesseraui/tailwind)
 

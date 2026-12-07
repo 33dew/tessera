@@ -2,7 +2,12 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
+const base = "/tessera";
+
 export default defineConfig({
+  site: "https://33dew.github.io",
+  base,
+  trailingSlash: "always",
   integrations: [
     starlight({
       title: "Tessera",
@@ -12,6 +17,7 @@ export default defineConfig({
       locales: { root: { label: "Polski", lang: "pl" } },
       logo: { light: "./src/assets/logo-light.svg", dark: "./src/assets/logo-dark.svg" },
       favicon: "/favicon.svg",
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/33dew/tessera" }],
       customCss: [
         "./src/styles/layers.css",
         "@fontsource-variable/inter",

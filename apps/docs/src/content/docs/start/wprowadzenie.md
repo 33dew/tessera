@@ -33,4 +33,4 @@ Tessera to biblioteka komponentów React do aplikacji, w których pracuje się n
 
 ## Status
 
-Wersja 1.0: API jest stabilne i podlega [wersjonowaniu semantycznemu](/start/wersjonowanie/). Zacznij od [pierwszych kroków](/start/pierwsze-kroki/).
+Wersja 1.0: API jest stabilne i podlega [wersjonowaniu semantycznemu](../../start/wersjonowanie/). Zacznij od [pierwszych kroków](../../start/pierwsze-kroki/).

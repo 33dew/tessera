@@ -2,7 +2,7 @@
 
 Darmowa (MIT) biblioteka komponentów React do aplikacji na danych: panele admina, dashboardy, narzędzia wewnętrzne. Headless albo ostylowana, motyw w całości ze zmiennych CSS, a DataGrid, DateRangePicker i TreeView za darmo.
 
-Status: 1.0 gotowe do publikacji (etapy 0–7). Plan w [PLAN.md](PLAN.md), design w [docs/design](docs/design/).
+Status: 1.0 gotowe do publikacji (etapy 0–7). Dokumentacja: https://33dew.github.io/tessera/. Plan w [PLAN.md](PLAN.md), design w [docs/design](docs/design/).
 
 ## Paczki
 
@@ -56,3 +56,5 @@ Wymaga Node 24 i pnpm 12 (`corepack enable`).
 ## Wydanie
 
 Wydania robi workflow [`release.yml`](.github/workflows/release.yml) z Changesets: po merge'u do `main` otwiera PR „feat/release: wersje paczek” z nowymi wersjami i changelogami, a po jego merge'u publikuje paczki na npm z provenance. Wymaga sekretu `NPM_TOKEN` (albo trusted publishing na npmjs.com).
+
+Dokumentację wdraża [`docs.yml`](.github/workflows/docs.yml) na GitHub Pages przy każdym pushu na `main`.

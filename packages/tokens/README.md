@@ -35,4 +35,6 @@ const css = createThemeStylesheet({ light, dark, radius: 8, density: "compact" }
 
 `createThemeStylesheet` returns CSS in `@layer tessera.theme` that overrides the defaults.
 
+Documentation: https://33dew.github.io/tessera/
+
 MIT © Michał Romanowski

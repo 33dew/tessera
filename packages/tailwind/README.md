@@ -33,4 +33,6 @@ export default {
 };
 ```
 
+Documentation: https://33dew.github.io/tessera/
+
 MIT © Michał Romanowski

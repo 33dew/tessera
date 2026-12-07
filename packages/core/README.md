@@ -43,4 +43,6 @@ export function Disclosure({ open, defaultOpen = false, onOpenChange, title, chi
 
 Pure utilities have no `"use client"` directive and work in React Server Components.
 
+Documentation: https://33dew.github.io/tessera/
+
 MIT © Michał Romanowski

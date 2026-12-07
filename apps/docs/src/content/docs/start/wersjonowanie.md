@@ -30,7 +30,7 @@ Wersje 0.x były wydaniami kolejnych etapów. 1.0 nie usuwa żadnego API, ale zm
 
 - **Moduły zamiast jednego pliku.** `dist` ma jeden plik na komponent, więc bundler wycina nieużywane komponenty. Importuj zawsze z głównego wejścia (`@tesseraui/react`); głębokie ścieżki do `dist/*` nie są publicznym API.
 - **`"use client"`.** Moduły z hookami mają dyrektywę, więc w Next.js App Router nie trzeba już owijać komponentów we własne pliki klienckie. Czyste funkcje działają w Server Components.
-- **Nowa paczka `@tesseraui/tailwind`.** Zastępuje ręczne mapowanie tokenów w konfiguracji Tailwinda; zobacz [Tailwind CSS](/start/tailwind/).
+- **Nowa paczka `@tesseraui/tailwind`.** Zastępuje ręczne mapowanie tokenów w konfiguracji Tailwinda; zobacz [Tailwind CSS](../../start/tailwind/).
 - **Wymagania.** React 19, Node.js 20.19 lub nowszy do narzędzi, przeglądarki z obsługą `@layer`, `:where()`, `inert` i `color-mix()` (Chrome i Edge 111+, Firefox 113+, Safari 16.4+).
 
 ## Aktualizacja
