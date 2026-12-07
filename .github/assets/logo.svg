@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 28 28">
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 28 28" role="img" aria-labelledby="title">
+  <title id="title">Tessera</title>
   <style>
     .ink { fill: #1B1F24; }
     .line { fill: #C2C8D0; }
