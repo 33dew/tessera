@@ -1,0 +1,71 @@
+{
+  "name": "@tesseraui/tailwind",
+  "version": "0.0.0",
+  "description": "Tailwind CSS theme for Tessera: every design token as a Tailwind utility, for v4 (@theme) and v3 (preset).",
+  "keywords": [
+    "tailwindcss",
+    "tailwind-preset",
+    "design-tokens",
+    "theme",
+    "css-variables"
+  ],
+  "homepage": "https://github.com/33dew/tessera#readme",
+  "bugs": {
+    "url": "https://github.com/33dew/tessera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/33dew/tessera.git",
+    "directory": "packages/tailwind"
+  },
+  "license": "MIT",
+  "author": "Michał Romanowski",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./theme.css": "./dist/theme.css",
+      "./package.json": "./package.json"
+    }
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "generate": "node scripts/generate-css.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tesseraui/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^3.4.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.4",
+    "tailwindcss3": "npm:tailwindcss@^3.4.17",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

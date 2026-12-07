@@ -1,4 +1,6 @@
-import { useIsomorphicLayoutEffect } from "@tessera/core";
+"use client";
+
+import { useIsomorphicLayoutEffect } from "@tesseraui/core";
 import {
   Children,
   type HTMLAttributes,

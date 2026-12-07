@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CollectionItem,
   CollectionProvider,
@@ -14,7 +16,7 @@ import {
   useIsomorphicLayoutEffect,
   useTypeahead,
   visuallyHiddenStyle,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,

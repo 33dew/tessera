@@ -1,8 +1,32 @@
 {
-  "name": "@tessera/react",
+  "name": "@tesseraui/react",
   "version": "0.0.0",
   "description": "Tessera React components: accessible parts, styled with design tokens.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "data-grid",
+    "date-range-picker",
+    "tree-view",
+    "command-palette",
+    "accessibility",
+    "headless",
+    "dashboard",
+    "admin"
+  ],
+  "homepage": "https://github.com/33dew/tessera#readme",
+  "bugs": {
+    "url": "https://github.com/33dew/tessera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/33dew/tessera.git",
+    "directory": "packages/react"
+  },
   "license": "MIT",
+  "author": "Michał Romanowski",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -13,17 +37,24 @@
   "exports": {
     ".": "./src/index.ts",
     "./styles.css": "./src/styles.css",
-    "./styles/*.css": "./src/styles/*.css"
+    "./styles/*.css": "./src/styles/*.css",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
+    "access": "public",
+    "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js"
       },
       "./styles.css": "./dist/styles.css",
-      "./styles/*.css": "./dist/styles/*.css"
+      "./styles/*.css": "./dist/styles/*.css",
+      "./package.json": "./package.json"
     }
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "scripts": {
     "build": "tsdown",
@@ -32,8 +63,8 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
-    "@tessera/core": "workspace:*",
-    "@tessera/tokens": "workspace:*"
+    "@tesseraui/core": "workspace:^",
+    "@tesseraui/tokens": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0",

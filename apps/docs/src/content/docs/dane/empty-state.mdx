@@ -29,3 +29,14 @@ import { EmptyStateExample } from "../../../components/DataExamples.tsx";
 | `EmptyState` | `live` | Ogłasza tytuł, gdy pusty stan pojawia się po akcji (np. filtrze). |
 | `Skeleton` | `width`, `height`, `shape` (`text`, `rect`, `circle`), `radius` | Wymiary i kształt. |
 | `SkeletonGroup` | `label`, `delay` | Ogłaszany tekst i opóźnienie w ms. |
+
+## Klawiatura
+
+`EmptyState` i `Skeleton` nie są interaktywne. Przyciski z `actions` są zwykłymi przystankami Tab, a po wyczyszczeniu filtrów z pustego stanu przenieś fokus na pierwszy wynik albo pole wyszukiwania.
+
+## Dostępność
+
+- Tytuł pustego stanu to nagłówek (`headingLevel`), więc da się do niego przejść nawigacją po nagłówkach.
+- Z `live` tytuł jest w regionie `status`, więc czytnik ogłasza go, gdy pusty stan pojawi się po akcji, np. po filtrze.
+- `SkeletonGroup` ma `aria-busy` i jedną etykietę dla czytnika, a pojedyncze szkielety są przed nim ukryte; `delay` opóźnia tylko pojawienie się szkieletów, żeby szybkie odpowiedzi nie migały.
+- Shimmer szkieletu zatrzymuje się przy `prefers-reduced-motion`.

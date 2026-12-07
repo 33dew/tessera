@@ -1,4 +1,6 @@
-import { composeEventHandlers, useCallbackRef, useId } from "@tessera/core";
+"use client";
+
+import { composeEventHandlers, useCallbackRef, useId } from "@tesseraui/core";
 import {
   type ChangeEvent,
   createContext,

@@ -37,5 +37,10 @@ export default defineConfig({
   ],
   webServer: visual
     ? { command: "node scripts/serve.mjs dist 4174", port, reuseExistingServer: false }
-    : { command: "pnpm build && pnpm preview", port, reuseExistingServer: false, timeout: 180_000 },
+    : {
+        command: "node scripts/e2e-server.mjs 4173",
+        port,
+        reuseExistingServer: false,
+        timeout: 180_000,
+      },
 });

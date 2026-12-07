@@ -1,4 +1,11 @@
-import { composeEventHandlers, useComposedRefs, useControllableState, useId } from "@tessera/core";
+"use client";
+
+import {
+  composeEventHandlers,
+  useComposedRefs,
+  useControllableState,
+  useId,
+} from "@tesseraui/core";
 import {
   createContext,
   type HTMLAttributes,

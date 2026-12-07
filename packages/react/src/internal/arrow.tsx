@@ -1,4 +1,6 @@
-import { useComposedRefs } from "@tessera/core";
+"use client";
+
+import { useComposedRefs } from "@tesseraui/core";
 import {
   type Context,
   type CSSProperties,

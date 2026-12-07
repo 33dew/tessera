@@ -12,7 +12,7 @@ import { CalendarExample, RangeCalendarExample } from "../../../components/DateE
 <CalendarExample client:visible />
 
 ```tsx
-import { Calendar, getDayOfWeek } from "@tessera/react";
+import { Calendar, getDayOfWeek } from "@tesseraui/react";
 
 <Calendar
   locale="pl-PL"
@@ -94,4 +94,4 @@ Komórka i przycisk dnia mają `data-selected`, `data-range-start`, `data-range-
 
 ## Narzędzia dat
 
-`@tessera/react` eksportuje funkcje do pracy na `CalendarDate`: `addDays`, `addMonths`, `addYears`, `getDayOfWeek`, `isSameDay`, `today(timeZone)`, `toISODate` / `parseISODate`, `toISOTime` / `parseISOTime`, `toISODateTime` / `parseISODateTime`, `fromDate`, `fromDateTime` i `toDate`. Pełny zestaw (porównania, tygodnie ISO, formatowanie przez `Intl`) jest w `@tessera/core`. Gdy środowisko ma `Temporal`, `today` z niego korzysta; biblioteka nie dołącza polyfilla.
+`@tesseraui/react` eksportuje funkcje do pracy na `CalendarDate`: `addDays`, `addMonths`, `addYears`, `getDayOfWeek`, `isSameDay`, `today(timeZone)`, `toISODate` / `parseISODate`, `toISOTime` / `parseISOTime`, `toISODateTime` / `parseISODateTime`, `fromDate`, `fromDateTime` i `toDate`. Pełny zestaw (porównania, tygodnie ISO, formatowanie przez `Intl`) jest w `@tesseraui/core`. Gdy środowisko ma `Temporal`, `today` z niego korzysta; biblioteka nie dołącza polyfilla.

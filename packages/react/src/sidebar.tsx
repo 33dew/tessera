@@ -1,4 +1,6 @@
-import { Slot, useControllableState, useId, VisuallyHidden } from "@tessera/core";
+"use client";
+
+import { Slot, useControllableState, useId, VisuallyHidden } from "@tesseraui/core";
 import {
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,

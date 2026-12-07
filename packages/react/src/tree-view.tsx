@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type FlatTreeNode,
   flattenTree,
@@ -11,7 +13,7 @@ import {
   useTypeahead,
   useVirtualList,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type CSSProperties,
   type HTMLAttributes,

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CalendarDate,
   fromDate,
@@ -5,7 +7,7 @@ import {
   parseISODate,
   toDate,
   toISODate,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import { type ReactElement, type ReactNode, useMemo, useRef, useState } from "react";
 import { DatePicker } from "../date-picker.tsx";
 import { createNumberFormatter } from "../number-field.tsx";

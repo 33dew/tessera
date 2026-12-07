@@ -1,4 +1,4 @@
-import type { RoleName, StatusName, ThemeName } from "@tessera/tokens";
+import type { RoleName, StatusName, ThemeName } from "@tesseraui/tokens";
 import type { IconName } from "../components/Icon.tsx";
 
 export const sections = [

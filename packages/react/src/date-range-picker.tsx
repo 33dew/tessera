@@ -1,3 +1,5 @@
+"use client";
+
 import {
   addDays,
   addMonths,
@@ -13,7 +15,7 @@ import {
   startOfMonth,
   toISODate,
   useControllableState,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import { type CSSProperties, type ReactElement, type ReactNode, useRef, useState } from "react";
 import { Button } from "./button.tsx";
 import { type CalendarLabels, RangeCalendar } from "./calendar.tsx";

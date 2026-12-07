@@ -1,4 +1,6 @@
-import { useCallbackRef } from "@tessera/core";
+"use client";
+
+import { useCallbackRef } from "@tesseraui/core";
 import { type RefObject, useEffect } from "react";
 
 /**

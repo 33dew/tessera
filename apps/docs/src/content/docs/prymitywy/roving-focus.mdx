@@ -1,0 +1,58 @@
+---
+title: RovingFocus
+description: "Ruchomy tabindex z WAI-ARIA APG: grupa to jeden przystanek Tab, strzałki przenoszą fokus między elementami."
+sidebar:
+  order: 4
+---
+
+import { RovingFocusExample } from "../../../components/PrimitivesExamples.tsx";
+
+`RovingFocus` to wzorzec „roving tabindex” z APG. Na nim stoją paski narzędzi, grupy radio, zakładki i menu Tessery.
+
+<RovingFocusExample client:visible />
+
+```tsx
+import { RovingFocus } from "@tesseraui/core";
+
+<RovingFocus.Root role="toolbar" aria-label="Formatowanie" orientation="horizontal" loop>
+  <RovingFocus.Item asChild>
+    <button type="button">Pogrubienie</button>
+  </RovingFocus.Item>
+  <RovingFocus.Item asChild focusable={false}>
+    <button type="button" disabled>Link</button>
+  </RovingFocus.Item>
+</RovingFocus.Root>;
+```
+
+## Propsy
+
+### `RovingFocus.Root`
+
+| Prop | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | obie | Które strzałki przenoszą fokus. |
+| `dir` | `"ltr" \| "rtl"` | ze strony | W RTL strzałki lewo i prawo są zamienione. |
+| `loop` | `boolean` | `false` | Zawijanie z ostatniego elementu do pierwszego. |
+| `currentTabStopId` / `defaultCurrentTabStopId` / `onCurrentTabStopIdChange` | `string \| null` | pierwszy element | Który element jest przystankiem Tab. |
+| `asChild` | `boolean` | `false` | Renderuje dziecko zamiast `div`. |
+
+### `RovingFocus.Item`
+
+| Prop | Typ | Opis |
+| --- | --- | --- |
+| `tabStopId` | `string` | Stabilny identyfikator; generowany, gdy go brak. |
+| `focusable` | `boolean` | `false` dla wyłączonych elementów: strzałki je pomijają. |
+| `asChild` | `boolean` | Renderuje dziecko zamiast `span`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Wchodzi do grupy na ostatnio aktywny element i z niej wychodzi. |
+| ← → / ↑ ↓ | Poprzedni / następny element (zależnie od `orientation`). |
+| Home / End | Pierwszy / ostatni element. |
+
+## Dostępność
+
+- Tylko jeden element ma `tabindex="0"`, reszta `-1`, więc grupa nie wydłuża ścieżki Tab.
+- Rolę (`toolbar`, `radiogroup`, `tablist`) i etykietę nadajesz na `Root`; prymityw nie zgaduje semantyki.

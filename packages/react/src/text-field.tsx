@@ -1,9 +1,15 @@
+"use client";
+
 import {
   composeEventHandlers,
+  formatShortcut,
+  isApplePlatform,
+  matchesChord,
+  parseShortcut,
   useComposedRefs,
   useControllableState,
   useIsomorphicLayoutEffect,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,
@@ -389,34 +395,31 @@ export function PasswordField({
   );
 }
 
-const isApple = (): boolean =>
-  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform);
-
 function subscribeNever(): () => void {
   return () => {};
 }
 
-function parseShortcut(shortcut: string, apple: boolean) {
-  const parts = shortcut.toLowerCase().split("+");
-  const key = parts.pop() ?? "";
-  const mod = parts.includes("mod");
-  const shift = parts.includes("shift");
-  const alt = parts.includes("alt");
-  const label = [
-    mod ? (apple ? "⌘" : "Ctrl+") : "",
-    alt ? (apple ? "⌥" : "Alt+") : "",
-    shift ? (apple ? "⇧" : "Shift+") : "",
-    key.length === 1 ? key.toUpperCase() : key,
-  ].join("");
+function ariaKeyName(key: string): string {
+  if (key.length === 1) return key.toUpperCase();
+  return key
+    .replace(/^arrow(\w)/, (_, letter: string) => `Arrow${letter.toUpperCase()}`)
+    .replace(/^\w/, (letter) => letter.toUpperCase());
+}
+
+function describeShortcut(shortcut: string, apple: boolean) {
+  const chord = parseShortcut(shortcut)[0];
+  if (chord === undefined) return null;
+  const keys = formatShortcut(shortcut, apple)[0] ?? [];
   const aria = [
-    mod ? (apple ? "Meta" : "Control") : "",
-    alt ? "Alt" : "",
-    shift ? "Shift" : "",
-    key.toUpperCase(),
+    chord.ctrl || (chord.mod && !apple) ? "Control" : "",
+    chord.alt ? "Alt" : "",
+    chord.shift ? "Shift" : "",
+    chord.meta || (chord.mod && apple) ? "Meta" : "",
+    ariaKeyName(chord.key),
   ]
     .filter(Boolean)
     .join("+");
-  return { key, mod, shift, alt, label, aria };
+  return { chord, label: keys.join(apple ? "" : "+"), aria };
 }
 
 export interface SearchFieldProps extends Omit<TextFieldProps, "type" | "prefix"> {
@@ -448,8 +451,8 @@ export function SearchField({
 }: SearchFieldProps): ReactElement {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const composedRef = useComposedRefs(ref, inputRef);
-  const apple = useSyncExternalStore(subscribeNever, isApple, () => true);
-  const parsed = shortcut ? parseShortcut(shortcut, apple) : null;
+  const apple = useSyncExternalStore(subscribeNever, isApplePlatform, () => true);
+  const parsed = shortcut ? describeShortcut(shortcut, apple) : null;
   const [empty, setEmpty] = useState(() => (props.value ?? props.defaultValue ?? "") === "");
 
   useIsomorphicLayoutEffect(() => {
@@ -458,11 +461,10 @@ export function SearchField({
 
   useEffect(() => {
     if (!shortcut) return;
-    const target = parseShortcut(shortcut, apple);
+    const chord = parseShortcut(shortcut)[0];
+    if (chord === undefined) return;
     const listener = (event: globalThis.KeyboardEvent) => {
-      if (event.key.toLowerCase() !== target.key) return;
-      if (target.mod !== (event.metaKey || event.ctrlKey)) return;
-      if (target.shift !== event.shiftKey || target.alt !== event.altKey) return;
+      if (!matchesChord(event, chord, apple)) return;
       event.preventDefault();
       inputRef.current?.focus();
       inputRef.current?.select();

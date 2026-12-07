@@ -1,0 +1,5 @@
+/public/build
+/public/hot
+/bootstrap/ssr
+/vendor
+.env

@@ -1,0 +1,41 @@
+---
+title: Slot i asChild
+description: "Slot, mergeProps, composeEventHandlers, composeRefs i VisuallyHidden: jak działa asChild i jak łączyć propsy oraz refy."
+sidebar:
+  order: 2
+---
+
+import { SlotExample } from "../../../components/PrimitivesExamples.tsx";
+
+`asChild` w każdym komponencie Tessery działa przez `Slot`: zamiast własnego elementu renderuje jedyne dziecko i łączy z nim propsy, klasy, style i refy. Dzięki temu `Button` może być linkiem routera, a `Popover.Trigger` dowolnym przyciskiem.
+
+<SlotExample client:visible />
+
+```tsx
+import { Slot } from "@tesseraui/core";
+
+function Pill({ asChild = false, ...props }) {
+  const Component = asChild ? Slot : "button";
+  return <Component className="pill" {...props} />;
+}
+
+<Pill asChild>
+  <a href="/raporty">Link z wyglądem przycisku</a>
+</Pill>;
+```
+
+## API
+
+| Eksport | Opis |
+| --- | --- |
+| `Slot` | Renderuje jedyne dziecko zamiast własnego elementu. Handlery są łączone (najpierw dziecka), `className` sklejane, `style` scalane płytko, pozostałe propsy dziecka wygrywają. |
+| `mergeProps(base, override)` | Ta sama logika jako funkcja, gdy piszesz własny odpowiednik `asChild`. |
+| `composeEventHandlers(external, internal)` | Najpierw handler użytkownika; jeśli wywoła `event.preventDefault()`, wewnętrzne zachowanie komponentu się nie wykona. |
+| `composeRefs(...refs)`, `useComposedRefs(...refs)` | Jeden callback ref z wielu refów, z obsługą funkcji czyszczących z React 19. Wersja z hookiem zachowuje tożsamość między renderami. |
+| `VisuallyHidden` | Treść tylko dla czytników ekranu, np. etykieta przycisku z samą ikoną. Ma `asChild`. |
+| `visuallyHiddenStyle` | Te same style jako obiekt dla `style={…}`. |
+
+## Dostępność
+
+- Dziecko `Slot` musi być pojedynczym elementem, który przyjmuje ref i propsy DOM. Komponent dostaje rolę i atrybuty ARIA rodzica, więc `<Button asChild><a href>` to nadal link dla czytnika i nadal działa Enterem.
+- `VisuallyHidden` ukrywa wizualnie, ale zostawia treść w drzewie dostępności; do całkowitego ukrycia użyj `hidden`.

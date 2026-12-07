@@ -1,0 +1,55 @@
+---
+title: Drzewa i stronicowanie
+description: "flattenTree, walkTree, getTreeCheckStates, toggleTreeChecked i getPageItems: logika TreeView i Pagination bez komponentów."
+sidebar:
+  order: 9
+---
+
+import { PageItemsExample } from "../../../components/PrimitivesExamples.tsx";
+
+Logika `TreeView` i `Pagination` jest w czystych funkcjach. Użyjesz ich na serwerze (np. do zapisania zaznaczenia), w testach albo we własnym komponencie.
+
+## Drzewa
+
+```ts
+import { flattenTree, toggleTreeChecked } from "@tesseraui/core";
+
+const children = (node: Folder) => node.children;
+const visible = flattenTree(folders, (id) => expanded.has(id), children);
+// [{ node, level, posinset, setsize, expandable, expanded, parentId }, …]
+
+const checked = toggleTreeChecked(folders, new Set(["invoices"]), "2026", children);
+```
+
+| Funkcja | Opis |
+| --- | --- |
+| `flattenTree(nodes, isExpanded, getChildren)` | Widoczne węzły w kolejności w głąb, z danymi do `aria-level`, `aria-posinset` i `aria-setsize`. |
+| `walkTree(nodes, getChildren, visit)` | Odwiedza każdy znany węzeł, rodzic przed dziećmi. |
+| `isTreeNodeExpandable(node, getChildren)` | Ma dzieci albo `hasChildren` (wczytywane później). |
+| `getTreeCheckStates(nodes, checked, getChildren)` | Mapa `id → true \| false \| "indeterminate"`. Dzieci dziedziczą zaznaczenie przodka, także wczytane później. |
+| `toggleTreeChecked(nodes, checked, id, getChildren)` | Przełączenie jak w trójstanowym checkboksie; zwraca wszystkie zaznaczone ID. |
+| `normalizeTreeChecked(nodes, checked, getChildren)` | Zaznaczenie z rodzicami dopasowanymi do dzieci. |
+
+## Stronicowanie
+
+<PageItemsExample client:visible />
+
+```ts
+import { getPageItems } from "@tesseraui/core";
+
+getPageItems({ page: 7, pageCount: 65 }); // 1 … 6 7 8 … 65
+```
+
+| Opcja | Domyślnie | Opis |
+| --- | --- | --- |
+| `page` | — | Bieżąca strona, od 1. |
+| `pageCount` | — | Liczba stron. |
+| `siblings` | `1` | Strony po każdej stronie bieżącej. |
+| `boundaries` | `1` | Strony zawsze widoczne na początku i końcu. |
+
+Luka, która ukryłaby jedną stronę, pokazuje tę stronę zamiast „…”.
+
+## Dostępność
+
+- Węzły z `flattenTree` mają wszystko, czego potrzebuje płaski DOM drzewa APG: poziom, pozycję i rozmiar zbioru.
+- W stronicowaniu oznacz bieżącą stronę `aria-current="page"`, a wielokropek ukryj przed czytnikiem.

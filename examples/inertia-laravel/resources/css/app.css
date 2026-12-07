@@ -1,0 +1,8 @@
+@import "@tesseraui/react/styles.css";
+
+body {
+  margin: 0;
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  font-family: var(--ts-font-ui);
+}

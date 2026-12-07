@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReferenceType } from "@floating-ui/react";
 import {
   composeEventHandlers,
@@ -10,7 +12,7 @@ import {
   useComposedRefs,
   useControllableState,
   useId,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,

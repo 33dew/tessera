@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactElement, ReactNode } from "react";
 import { Button, ButtonGroup, type ButtonProps, IconButton } from "./button.tsx";
 import { cx } from "./internal/cx.ts";

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   arrow,
   autoUpdate,
@@ -11,7 +13,7 @@ import {
   size,
   useFloating,
 } from "@floating-ui/react";
-import { useIsomorphicLayoutEffect } from "@tessera/core";
+import { useIsomorphicLayoutEffect } from "@tesseraui/core";
 import { type CSSProperties, useState } from "react";
 
 export type Side = "top" | "right" | "bottom" | "left";

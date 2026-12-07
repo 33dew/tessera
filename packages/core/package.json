@@ -1,23 +1,50 @@
 {
-  "name": "@tessera/core",
+  "name": "@tesseraui/core",
   "version": "0.0.0",
   "description": "Headless React primitives for Tessera: controllable state, focus management, layers, collections.",
+  "keywords": [
+    "react",
+    "headless",
+    "primitives",
+    "accessibility",
+    "wai-aria",
+    "focus-management",
+    "virtualization",
+    "hooks"
+  ],
+  "homepage": "https://github.com/33dew/tessera#readme",
+  "bugs": {
+    "url": "https://github.com/33dew/tessera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/33dew/tessera.git",
+    "directory": "packages/core"
+  },
   "license": "MIT",
+  "author": "Michał Romanowski",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
+    "access": "public",
+    "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js"
-      }
+      },
+      "./package.json": "./package.json"
     }
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "scripts": {
     "build": "tsdown",

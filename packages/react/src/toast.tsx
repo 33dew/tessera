@@ -1,4 +1,6 @@
-import { Portal, useCallbackRef, useIsomorphicLayoutEffect, usePresence } from "@tessera/core";
+"use client";
+
+import { Portal, useCallbackRef, useIsomorphicLayoutEffect, usePresence } from "@tesseraui/core";
 import {
   type CSSProperties,
   type KeyboardEvent,

@@ -49,7 +49,7 @@ Komponenty Tessery używają wyłącznie tokenów. Każdy token to zmienna CSS z
 ## Tokeny w TypeScript
 
 ```ts
-import { cssVar, space, themes } from "@tessera/tokens";
+import { cssVar, space, themes } from "@tesseraui/tokens";
 
 themes.dark.roles.surface; // "gray-2"
 space["4"]; // "16px"

@@ -7,7 +7,7 @@ import {
   defaultDateRangePresets,
   getDayOfWeek,
   type ValidationMessage,
-} from "@tessera/react";
+} from "@tesseraui/react";
 
 export type DemoLocale = "pl-PL" | "en-US" | "de-DE";
 

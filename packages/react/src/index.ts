@@ -7,7 +7,7 @@ export type {
   SlotProps,
   TimeValue,
   VisuallyHiddenProps,
-} from "@tessera/core";
+} from "@tesseraui/core";
 export {
   addDays,
   addMonths,
@@ -28,7 +28,7 @@ export {
   toISODateTime,
   toISOTime,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 export type {
   AccordionContentProps,
   AccordionHeaderProps,
@@ -41,6 +41,8 @@ export type {
   AccordionTriggerProps,
 } from "./accordion.tsx";
 export { Accordion } from "./accordion.tsx";
+export type { ActionCardProps } from "./action-card.tsx";
+export { ActionCard } from "./action-card.tsx";
 export type {
   AlertDialogActionProps,
   AlertDialogCancelProps,
@@ -101,7 +103,6 @@ export type {
 } from "./calendar.tsx";
 export { Calendar, RangeCalendar, resolveCalendarLabels } from "./calendar.tsx";
 export type {
-  ActionCardProps,
   CardDescriptionProps,
   CardElevation,
   CardMediaProps,
@@ -109,7 +110,7 @@ export type {
   CardSectionProps,
   CardTitleProps,
 } from "./card.tsx";
-export { ActionCard, Card } from "./card.tsx";
+export { Card } from "./card.tsx";
 export type {
   CheckboxControlProps,
   CheckboxGroupProps,

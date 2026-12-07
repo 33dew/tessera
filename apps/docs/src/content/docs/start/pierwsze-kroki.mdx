@@ -1,0 +1,118 @@
+---
+title: Pierwsze kroki
+description: "Instalacja, import stylów, czcionki, motyw i gęstość: od pustego projektu do pierwszego formularza."
+sidebar:
+  order: 2
+---
+
+import { GettingStartedExample } from "../../../components/StartExamples.tsx";
+
+Tessera wymaga React 19 i działa z Vite, Next.js (App Router i RSC), Remixem i Inertią. Paczki są wyłącznie ESM.
+
+## 1. Instalacja
+
+```sh
+pnpm add @tesseraui/react
+# albo: npm install @tesseraui/react · yarn add @tesseraui/react · bun add @tesseraui/react
+```
+
+`@tesseraui/react` instaluje `@tesseraui/core` i `@tesseraui/tokens` jako zależności. Jedyna zewnętrzna zależność runtime to `@floating-ui/react` (pozycjonowanie nakładek). `react` i `react-dom` są peer dependencies.
+
+## 2. Style
+
+Zaimportuj arkusz raz, w punkcie wejścia aplikacji:
+
+```ts
+import "@tesseraui/react/styles.css";
+```
+
+Arkusz zawiera tokeny i domyślne style komponentów w warstwach `tessera.tokens`, `tessera.base` i `tessera.components`. Twoje style bez warstwy zawsze je nadpisują, bez `!important`.
+
+Jeśli inny framework też używa warstw (np. reset albo Starlight), zadeklaruj kolejność przed importem arkuszy. Warstwa zadeklarowana później wygrywa, więc Tessera idzie po resecie:
+
+```css
+@layer reset, tessera;
+```
+
+Potrzebujesz tylko części komponentów? Zamiast pełnego arkusza zaimportuj tokeny, bazę i wybrane pliki:
+
+```ts
+import "@tesseraui/tokens/tokens.css";
+import "@tesseraui/react/styles/base.css";
+import "@tesseraui/react/styles/button.css";
+import "@tesseraui/react/styles/data-grid.css";
+```
+
+Z Tailwindem zobacz [Tailwind CSS](/start/tailwind/).
+
+## 3. Czcionki
+
+Tokeny zakładają Inter i JetBrains Mono, z systemowymi zamiennikami. Najprościej dodać je z Fontsource:
+
+```sh
+pnpm add @fontsource-variable/inter @fontsource-variable/jetbrains-mono
+```
+
+```ts
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+```
+
+Inną czcionkę ustawisz tokenem `--ts-font-ui` (zobacz [edytor motywu](/podstawy/edytor-motywu/)).
+
+## 4. Motyw i gęstość
+
+Motyw i gęstość to atrybuty na dowolnym elemencie, najczęściej na `<html>`:
+
+```html
+<html data-theme="dark" data-density="compact">
+```
+
+- Bez `data-theme` motyw idzie za `prefers-color-scheme` systemu.
+- Bez `data-density` obowiązuje gęstość `default`.
+- Atrybuty działają też na fragmencie strony, np. ciemny panel w jasnej aplikacji albo gęsta tabela w zwykłym formularzu.
+
+Zmiana atrybutu podmienia tylko wartości zmiennych CSS: nic się nie przebudowuje i nic nie renderuje ponownie. Przełącz motyw i gęstość w przykładzie:
+
+<GettingStartedExample client:visible />
+
+## 5. Pierwszy komponent
+
+```tsx
+import { Button, Field, Select, Switch, TextField } from "@tesseraui/react";
+
+export function CustomerForm() {
+  return (
+    <form>
+      <Field label="Nazwa firmy" required>
+        <TextField name="name" />
+      </Field>
+      <Field label="Waluta">
+        <Select name="currency" defaultValue="PLN" options={[{ value: "PLN", label: "PLN" }, { value: "EUR", label: "EUR" }]} />
+      </Field>
+      <Switch name="email" label="Wysyłaj faktury e-mailem" defaultChecked />
+      <Button type="submit" variant="primary">Zapisz klienta</Button>
+    </form>
+  );
+}
+```
+
+Kontrolki formularza wysyłają się w natywnym `<form>` (ukryte pola) i wracają do wartości domyślnych po jego resecie, więc działają z akcjami formularzy React 19, React Hook Form i zwykłym `FormData`.
+
+## 6. Server Components i SSR
+
+Moduły z hookami mają dyrektywę `"use client"`, więc komponenty Tessery możesz renderować bezpośrednio w Server Components Next.js. Propsy funkcyjne (`onValueChange`, `columns` z `cell`) przekazuj z własnego komponentu klienckiego. Wszystkie komponenty renderują się na serwerze bez dostępu do `window` i hydrują bez rozjazdów, co pilnuje test `renderToString` i hydracji. Szczegóły w [integracjach](/start/integracje/).
+
+## Tylko prymitywy
+
+Budujesz własne komponenty? `@tesseraui/core` działa samodzielnie i nie ma żadnych styli:
+
+```sh
+pnpm add @tesseraui/core
+```
+
+```tsx
+import { DismissableLayer, FocusScope, Portal } from "@tesseraui/core";
+```
+
+Zobacz [prymitywy](/prymitywy/stan/).

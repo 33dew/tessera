@@ -1,0 +1,46 @@
+---
+title: Edytor motywu
+description: "Wybierz akcent, szarość, promienie, gęstość i czcionkę, zobacz podgląd w obu motywach, sprawdź kontrast WCAG i wyeksportuj zmienne CSS albo motyw Tailwinda."
+template: splash
+tableOfContents: false
+sidebar:
+  order: 3
+---
+
+import { ThemeEditor } from "../../../components/ThemeEditor.tsx";
+
+Edytor liczy obie skale (1–12) z jednego koloru akcentu i jednej szarości przez `generateTheme` z `@tesseraui/tokens`, poprawia kroki tekstu i obramowań do kontrastu WCAG AA i pokazuje wynik na prawdziwych komponentach w jasnym i ciemnym motywie. Eksport to zwykłe zmienne `--ts-*`, więc motyw działa bez przebudowy i bez zmian w kodzie.
+
+<ThemeEditor client:only="react" />
+
+## Jak użyć eksportu
+
+Zapisz plik CSS i zaimportuj go **po** arkuszu Tessery:
+
+```ts
+import "@tesseraui/react/styles.css";
+import "./tessera-theme.css";
+```
+
+Eksport siedzi w warstwie `@layer tessera.theme`, która następuje po `tessera.tokens`. Dzięki temu nadpisuje wbudowane tokeny, a `data-theme` i `data-density` na dowolnym elemencie dalej działają. Twoje style bez warstwy nadal wygrywają.
+
+To samo w kodzie, np. dla motywu per klient w aplikacji wielodostępnej:
+
+```ts
+import { createThemeStylesheet, generateTheme } from "@tesseraui/tokens";
+
+const css = createThemeStylesheet({
+  light: generateTheme({ accent: "#0B7A6A", appearance: "light" }),
+  dark: generateTheme({ accent: "#0F7F70", appearance: "dark" }),
+  radius: 8,
+  fontUi: 'system-ui, sans-serif',
+  density: "compact",
+});
+```
+
+## Dostępność
+
+- Generator przesuwa jasność kroków 11 i 12 (tekst) oraz kroku 9 szarości (obramowanie kontrolek), aż spełnią WCAG AA na wszystkich powierzchniach; kolor akcentu zostaje dokładnie taki, jaki wybrałeś.
+- Gdy biały tekst na akcencie ma za mały kontrast, `on-accent` przełącza się na ciemny.
+- Tabela kontrastu pokazuje każdą parę dla obu motywów. Pary oznaczone „Za mało” wymagają innego akcentu albo szarości, zanim motyw trafi do produkcji.
+- Edytor obsługuje się w całości klawiaturą: grupy przycisków strzałkami, suwak strzałkami, Page Up i Page Down, kod eksportu jest przewijalny z klawiatury.

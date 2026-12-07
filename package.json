@@ -7,22 +7,27 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @tessera/playground dev",
-    "docs": "pnpm --filter @tessera/docs dev",
+    "dev": "pnpm --filter @tesseraui/playground dev",
+    "docs": "pnpm --filter @tesseraui/docs dev",
     "build": "pnpm -r build",
     "lint": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "test:e2e": "pnpm --filter @tessera/playground test:e2e",
-    "test:visual": "pnpm --filter @tessera/playground test:visual",
-    "test:visual:update": "pnpm --filter @tessera/playground test:visual:update",
+    "test:e2e": "pnpm --filter @tesseraui/playground test:e2e",
+    "test:visual": "pnpm --filter @tesseraui/playground test:visual",
+    "test:visual:update": "pnpm --filter @tesseraui/playground test:visual:update",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "verify:packages": "node scripts/verify-packages.mjs",
+    "release": "pnpm --filter \"./packages/*\" build && changeset publish",
+    "version-packages": "changeset version && pnpm install --lockfile-only"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.6.10",
     "@changesets/cli": "^3.1.0",
+    "publint": "^0.3.25",
     "typescript": "^7.0.2"
   }
 }

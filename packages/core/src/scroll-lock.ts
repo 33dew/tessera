@@ -1,3 +1,5 @@
+"use client";
+
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.ts";
 
 let lockCount = 0;

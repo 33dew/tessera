@@ -13,7 +13,7 @@ import {
   useId,
   useTypeahead,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import { type ReactElement, type ReactNode, useCallback, useRef, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 
@@ -389,7 +389,7 @@ export function Primitives(): ReactElement {
       <header className="pg-hero">
         <h1>Primitives</h1>
         <p className="pg-text-md pg-muted">
-          Headless building blocks from <code className="pg-code">@tessera/core</code>, composed
+          Headless building blocks from <code className="pg-code">@tesseraui/core</code>, composed
           with playground-only styles.
         </p>
       </header>

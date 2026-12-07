@@ -9,8 +9,8 @@ export {
   resolveRoles,
 } from "./contrast.ts";
 export { buildCss, prefix, tokenNames } from "./css.ts";
-export type { GeneratedTheme, ThemeInput } from "./generator.ts";
-export { generateTheme, themeToCss } from "./generator.ts";
+export type { GeneratedTheme, ThemeInput, ThemeStylesheetOptions } from "./generator.ts";
+export { createThemeStylesheet, generateTheme, radiusScale, themeToCss } from "./generator.ts";
 export type {
   ColorValue,
   DensityName,

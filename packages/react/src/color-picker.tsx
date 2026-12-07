@@ -1,11 +1,13 @@
+"use client";
+
 import {
   composeEventHandlers,
   useCallbackRef,
   useComposedRefs,
   useControllableState,
   useIsomorphicLayoutEffect,
-} from "@tessera/core";
-import { dataCategoryNames, parseHex, themes, toHex } from "@tessera/tokens";
+} from "@tesseraui/core";
+import { dataCategoryNames, parseHex, themes, toHex } from "@tesseraui/tokens";
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,

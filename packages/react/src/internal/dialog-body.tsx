@@ -1,4 +1,6 @@
-import { useComposedRefs, useIsomorphicLayoutEffect } from "@tessera/core";
+"use client";
+
+import { useComposedRefs, useIsomorphicLayoutEffect } from "@tesseraui/core";
 import { type HTMLAttributes, type ReactElement, type Ref, useRef, useState } from "react";
 
 export interface DialogBodyProps extends HTMLAttributes<HTMLDivElement> {

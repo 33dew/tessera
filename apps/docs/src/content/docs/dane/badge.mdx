@@ -43,3 +43,10 @@ import { BadgeExample } from "../../../components/DataExamples.tsx";
 | --- | --- |
 | Enter, Spacja | Przełącza `FilterChip`, uruchamia przycisk usuwania. |
 | Delete, Backspace | Na przycisku usuwania: usuwa chip. |
+
+## Dostępność
+
+- `Badge` to tekst, nie kontrolka; ton zawsze idzie razem ze słowem, a wariant `dot` i ikona tonu dodają kształt, więc stan nie zależy tylko od koloru.
+- `FilterChip` to przycisk przełączający z `aria-pressed`, a liczba wyników jest częścią jego nazwy.
+- Przycisk usuwania w `Chip` ma własną nazwę (`removeLabel`, np. „Usuń filtr Kraj: Polska”); po usunięciu przenieś fokus na sąsiedni chip albo pole filtra.
+- `ChipGroup` to `role="group"` z nazwą z `aria-label`.

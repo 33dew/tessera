@@ -8,7 +8,7 @@ import { cssVar } from "../src/vars.ts";
 const css = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
 
 describe("tokens.css", () => {
-  it("is generated from the token source (run `pnpm --filter @tessera/tokens generate`)", () => {
+  it("is generated from the token source (run `pnpm --filter @tesseraui/tokens generate`)", () => {
     expect(css).toBe(buildCss());
   });
 

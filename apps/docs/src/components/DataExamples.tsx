@@ -7,21 +7,26 @@ import {
   Card,
   Chip,
   ChipGroup,
+  Code,
   DataGrid,
   type DataGridColumn,
   DescriptionList,
   EmptyState,
   FilterChip,
+  Heading,
+  Link,
   Meter,
   Progress,
+  Separator,
   Skeleton,
   SkeletonGroup,
   Sparkline,
   Stat,
   Table,
   type TableColumn,
+  Text,
   Timeline,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 
 function Demo({
@@ -374,6 +379,36 @@ export function DataGridProExample(): ReactElement {
           )
         }
       />
+    </Demo>
+  );
+}
+
+export function TypographyExample(): ReactElement {
+  return (
+    <Demo column>
+      <Heading level={3} size="xl">
+        Zamówienie #10471
+      </Heading>
+      <Text as="p" tone="muted">
+        Złożone <Text numeric>18 lis 2026</Text> przez <Code>erp-sync</Code>.
+      </Text>
+      <Text size="2xs" tone="faint">
+        Status płatności
+      </Text>
+      <Text tone="success" weight="semibold">
+        Opłacone
+      </Text>
+      <Separator />
+      <span>
+        <Link href="#typografia">Zasady realizacji</Link> ·{" "}
+        <Link href="https://example.com" external externalLabel="(otwiera nową kartę)">
+          Portal przewoźnika
+        </Link>{" "}
+        ·{" "}
+        <Link href="#typografia" variant="muted">
+          Historia zmian
+        </Link>
+      </span>
     </Demo>
   );
 }

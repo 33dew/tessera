@@ -1,4 +1,6 @@
-import { Slot, useId, useIsomorphicLayoutEffect } from "@tessera/core";
+"use client";
+
+import { Slot, useId, useIsomorphicLayoutEffect } from "@tesseraui/core";
 import {
   createContext,
   type HTMLAttributes,

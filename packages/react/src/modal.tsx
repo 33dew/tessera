@@ -1,3 +1,5 @@
+"use client";
+
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from "react";
 import { IconButton } from "./button.tsx";
 import { cx } from "./internal/cx.ts";

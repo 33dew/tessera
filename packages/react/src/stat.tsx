@@ -1,4 +1,6 @@
-import { useId, VisuallyHidden } from "@tessera/core";
+"use client";
+
+import { useId, VisuallyHidden } from "@tesseraui/core";
 import type { HTMLAttributes, ReactElement, ReactNode, Ref, SVGAttributes } from "react";
 import { cx, flag } from "./internal/cx.ts";
 import { Icon } from "./internal/icons.tsx";

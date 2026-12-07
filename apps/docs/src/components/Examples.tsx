@@ -42,7 +42,7 @@ import {
   Tooltip,
   Topbar,
   toast,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 
 function Demo({

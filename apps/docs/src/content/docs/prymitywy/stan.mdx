@@ -1,0 +1,62 @@
+---
+title: Stan i identyfikatory
+description: "useControllableState, useId, useCallbackRef i useIsomorphicLayoutEffect: hooki, na których stoją wszystkie komponenty."
+sidebar:
+  order: 1
+---
+
+import { ControllableStateExample } from "../../../components/PrimitivesExamples.tsx";
+
+Każdy komponent Tessery ma stan kontrolowany i niekontrolowany. Robi to jeden hook, `useControllableState`, który możesz użyć we własnych komponentach, żeby zachowywały się tak samo.
+
+<ControllableStateExample client:visible />
+
+```tsx
+import { useControllableState, useId } from "@tesseraui/core";
+
+function Disclosure({ open, defaultOpen = false, onOpenChange, title, children }) {
+  const [isOpen, setOpen] = useControllableState({
+    value: open,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
+  const contentId = useId(undefined, "disclosure");
+  return (
+    <>
+      <button aria-expanded={isOpen} aria-controls={contentId} onClick={() => setOpen((v) => !v)}>
+        {title}
+      </button>
+      <div id={contentId} hidden={!isOpen}>{children}</div>
+    </>
+  );
+}
+```
+
+## API
+
+### `useControllableState(options)`
+
+Zwraca `[value, setValue]` jak `useState`. `setValue` przyjmuje wartość albo funkcję poprzedniej wartości.
+
+| Opcja | Typ | Opis |
+| --- | --- | --- |
+| `value` | `T \| undefined` | Wartość kontrolowana. Gdy jest zdefiniowana, hook nie trzyma własnej kopii. |
+| `defaultValue` | `T` | Wartość startowa w trybie niekontrolowanym. |
+| `onChange` | `(value: T) => void` | Wywoływane w obu trybach, tylko przy faktycznej zmianie (`Object.is`). |
+
+### `useId(id?, prefix?)`
+
+Zwraca `id`, jeśli je podano, a w przeciwnym razie stabilny identyfikator z `React.useId`, taki sam na serwerze i w przeglądarce. Służy do łączenia części przez `aria-labelledby`, `aria-describedby` i `aria-controls`.
+
+### `useCallbackRef(callback)`
+
+Stabilna funkcja, która zawsze woła najnowszy `callback`. Dla handlerów przekazywanych do efektów i nasłuchiwaczy, które nie powinny się ponownie subskrybować przy każdej zmianie tożsamości funkcji.
+
+### `useIsomorphicLayoutEffect`
+
+`useLayoutEffect` w przeglądarce i `useEffect` na serwerze, więc renderowanie po stronie serwera nie ostrzega.
+
+## Dostępność
+
+- `useId` daje identyfikatory zgodne między serwerem a klientem, więc relacje ARIA nie psują się przy hydracji.
+- Przejście komponentu z trybu niekontrolowanego w kontrolowany w trakcie życia nie jest obsługiwane, tak jak w natywnych kontrolkach React: wybierz tryb przy pierwszym renderze.

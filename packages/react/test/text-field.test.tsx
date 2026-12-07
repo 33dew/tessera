@@ -117,9 +117,19 @@ describe("SearchField", () => {
   it("is a searchbox with a shortcut hint that focuses it", () => {
     render(<SearchField aria-label="Search" shortcut="mod+k" />);
     const input = screen.getByRole("searchbox", { name: "Search" });
-    expect(input.getAttribute("aria-keyshortcuts")).toMatch(/^(Meta|Control)\+K$/);
-    expect(document.querySelector(".ts-kbd")?.textContent).toMatch(/^(⌘K|Ctrl\+K)$/);
-    fireEvent.keyDown(document, { key: "k", metaKey: true, ctrlKey: true });
+    expect(input).toHaveAttribute("aria-keyshortcuts", "Control+K");
+    expect(document.querySelector(".ts-kbd")).toHaveTextContent("Ctrl+K");
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    expect(input).toHaveFocus();
+  });
+
+  it("matches mod to Ctrl only outside Apple platforms, like CommandPalette", () => {
+    render(<SearchField aria-label="Search" shortcut="mod+shift+f" />);
+    const input = screen.getByRole("searchbox", { name: "Search" });
+    expect(input).toHaveAttribute("aria-keyshortcuts", "Control+Shift+F");
+    fireEvent.keyDown(document, { key: "F", code: "KeyF", metaKey: true, shiftKey: true });
+    expect(input).not.toHaveFocus();
+    fireEvent.keyDown(document, { key: "F", code: "KeyF", ctrlKey: true, shiftKey: true });
     expect(input).toHaveFocus();
   });
 

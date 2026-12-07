@@ -1,0 +1,86 @@
+---
+title: Warstwy i fokus
+description: "Portal, Presence, DismissableLayer, FocusScope, ScrollLock, hideOthers i funkcje tabbable: wszystko, czego potrzebuje własna nakładka."
+sidebar:
+  order: 3
+---
+
+import { LayerExample } from "../../../components/PrimitivesExamples.tsx";
+
+Każda nakładka Tessery (Popover, Menu, Modal, Drawer, CommandPalette) jest złożona z tych samych prymitywów. Użyj ich, gdy potrzebujesz własnej warstwy z takim samym zachowaniem klawiatury i fokusu.
+
+<LayerExample client:visible />
+
+```tsx
+import { DismissableLayer, FocusScope, Portal, Presence, ScrollLock } from "@tesseraui/core";
+
+<Presence present={open}>
+  <Portal>
+    <ScrollLock />
+    <DismissableLayer onDismiss={() => setOpen(false)} role="dialog" aria-labelledby={titleId}>
+      <FocusScope trapped loop>…</FocusScope>
+    </DismissableLayer>
+  </Portal>
+</Presence>;
+```
+
+## API
+
+### `Portal`
+
+| Prop | Typ | Opis |
+| --- | --- | --- |
+| `container` | `Element \| DocumentFragment \| null` | Gdzie renderować. Domyślnie `document.body`. |
+| `disabled` | `boolean` | Renderuje w miejscu zamiast w portalu. |
+
+Montuje się dopiero po hydracji, więc na serwerze nie renderuje niczego i nie powoduje rozjazdu HTML.
+
+### `Presence`, `usePresence`, `useIsPresent`
+
+`Presence` trzyma dziecko w DOM, dopóki nie skończy się jego animacja wyjścia z CSS (zwykle `[data-state="closed"]`). `present` decyduje, czy treść ma być widoczna, `forceMount` zostawia ją zawsze zamontowaną (np. dla animacji z biblioteki JS). `useIsPresent()` zwraca `false` w trakcie animacji wyjścia, żeby zamykająca się warstwa przestała przyjmować Escape.
+
+### `DismissableLayer`
+
+| Prop | Opis |
+| --- | --- |
+| `onDismiss` | Warstwa powinna się zamknąć: Escape, klik albo fokus poza nią. |
+| `onEscapeKeyDown`, `onPointerDownOutside`, `onFocusOutside`, `onInteractOutside` | Szczegółowe zdarzenia; `preventDefault()` zostawia warstwę otwartą. |
+| `disableOutsidePointerEvents` | Blokuje kliknięcia pod warstwą, jak w treści modalnej. |
+| `asChild` | Renderuje dziecko zamiast `div`. |
+
+Warstwy tworzą stos: Escape zamyka tylko najwyższą, a interakcja w zagnieżdżonej warstwie (nawet w portalu) nie zamyka niższych.
+
+### `FocusScope`
+
+| Prop | Opis |
+| --- | --- |
+| `trapped` | Fokus nie wychodzi z zakresu: Tab zawija, a fokus przeniesiony na zewnątrz wraca. |
+| `loop` | Tab z ostatniego elementu przechodzi do pierwszego i odwrotnie. |
+| `onMountAutoFocus`, `onUnmountAutoFocus` | Przed przeniesieniem fokusu do środka i przed jego zwrotem; `preventDefault()` pozwala ustawić fokus samemu. |
+
+Zagnieżdżone zakresy wstrzymują zewnętrzny. Fokus nie wraca, jeśli użytkownik przeniósł go wcześniej poza zakres, np. klikając inną kontrolkę.
+
+### `ScrollLock`, `useScrollLock`
+
+Blokuje przewijanie strony z kompensacją szerokości paska przewijania. Blokady są liczone, więc zagnieżdżone modale odblokowują stronę dopiero po zamknięciu ostatniego.
+
+### `hideOthers(target)`, `INERT_IGNORE_SELECTOR`
+
+Ustawia `inert` na wszystkim poza `target` i zwraca funkcję cofającą. Wywołania się zagnieżdżają. Elementy pasujące do `[data-ts-inert-ignore]` (np. region powiadomień) zostają aktywne.
+
+### Funkcje fokusu
+
+`isFocusable`, `isTabbable`, `getTabbables(container)` (w kolejności Tab), `focusFirst(candidates)` i `focusElement(element, { select })`.
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Escape | Zamyka najwyższą `DismissableLayer`. |
+| Tab, Shift+Tab | W `FocusScope trapped loop` krąży po elementach w środku. |
+
+## Dostępność
+
+- Razem dają wzorzec APG Dialog (Modal): fokus wchodzi do środka, nie ucieka, a po zamknięciu wraca na wyzwalacz.
+- Dla nakładek modalnych dodaj `hideOthers` albo `aria-modal="true"`, żeby czytnik nie czytał tła.
+- Animacje wyjścia respektują `prefers-reduced-motion`, bo czasy pochodzą z tokenów ruchu.

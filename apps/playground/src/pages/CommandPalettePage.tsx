@@ -1,4 +1,4 @@
-import { Button, CommandPalette, type CommandPaletteItem, Kbd } from "@tessera/react";
+import { Button, CommandPalette, type CommandPaletteItem, Kbd } from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import { euro, makeOrders, statusMeta } from "./orders-data.ts";

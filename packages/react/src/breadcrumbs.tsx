@@ -1,4 +1,6 @@
-import { Slot } from "@tessera/core";
+"use client";
+
+import { Slot } from "@tesseraui/core";
 import type {
   AnchorHTMLAttributes,
   HTMLAttributes,

@@ -1,4 +1,6 @@
-import { VisuallyHidden } from "@tessera/core";
+"use client";
+
+import { VisuallyHidden } from "@tesseraui/core";
 import {
   type HTMLAttributes,
   type ReactElement,

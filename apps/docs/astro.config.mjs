@@ -16,7 +16,7 @@ export default defineConfig({
         "./src/styles/layers.css",
         "@fontsource-variable/inter",
         "@fontsource-variable/jetbrains-mono",
-        "@tessera/react/styles.css",
+        "@tesseraui/react/styles.css",
         "./src/styles/theme.css",
       ],
       sidebar: [
@@ -28,6 +28,7 @@ export default defineConfig({
         { label: "Nawigacja", items: [{ autogenerate: { directory: "nawigacja" } }] },
         { label: "Daty", items: [{ autogenerate: { directory: "daty" } }] },
         { label: "Dane", items: [{ autogenerate: { directory: "dane" } }] },
+        { label: "Prymitywy", items: [{ autogenerate: { directory: "prymitywy" } }] },
       ],
     }),
     react(),

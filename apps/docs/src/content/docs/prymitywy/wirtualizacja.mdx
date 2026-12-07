@@ -1,0 +1,46 @@
+---
+title: Wirtualizacja
+description: "useVirtualList, getVirtualRange i getVirtualRangeForOffsets: renderowanie tylko widocznych wierszy dla list z tysiącami elementów."
+sidebar:
+  order: 6
+---
+
+import { VirtualListExample } from "../../../components/PrimitivesExamples.tsx";
+
+`useVirtualList` renderuje tylko widoczne wiersze listy o stałej wysokości plus kilka wokół. Pasek przewijania jest dokładny, a przewinięcie do dowolnego wiersza natychmiastowe. Używają go `Combobox`, `DataGrid` i `TreeView`.
+
+<VirtualListExample client:visible />
+
+```tsx
+import { useVirtualList } from "@tesseraui/core";
+
+const list = useVirtualList({ count: rows.length, itemSize: 32 });
+
+<div ref={list.scrollRef} style={{ overflow: "auto", maxHeight: 320 }}>
+  <div style={{ position: "relative", height: list.totalSize }}>
+    {list.items.map((item) => (
+      <Row key={item.index} style={{ position: "absolute", top: item.start, height: item.size }} />
+    ))}
+  </div>
+</div>;
+```
+
+## API
+
+| Opcja | Typ | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `count` | `number` | — | Liczba wierszy. |
+| `itemSize` | `number` | — | Wysokość wiersza w px, np. wartość tokenu `--ts-item-height`. |
+| `overscan` | `number` | `5` | Dodatkowe wiersze nad i pod widocznymi. |
+| `initialViewportSize` | `number` | `320` | Wysokość przed pomiarem i na serwerze. |
+| `paddingStart`, `paddingEnd` | `number` | `0` | Odstęp przed pierwszym i po ostatnim wierszu. |
+
+Zwraca `scrollRef`, `items` (`{ index, start, size }`), `totalSize`, `firstVisibleIndex` i `scrollToIndex(index, align)` z `align` równym `auto`, `start`, `center` albo `end`.
+
+Funkcje bez Reacta: `getVirtualRange(count, itemSize, scrollOffset, viewportSize, overscan)` dla stałych rozmiarów i `getVirtualRangeForOffsets(offsets, total, …)` dla zmiennych, np. kolumn siatki.
+
+## Dostępność
+
+- Czytnik ekranu nie widzi wierszy spoza DOM, więc podaj pełny rozmiar listy przez `aria-setsize` i `aria-posinset` (listy) albo `aria-rowcount` i `aria-rowindex` (siatki), jak robią komponenty Tessery.
+- Element z fokusem musi zostać zamontowany, nawet gdy wyjedzie poza ekran; komponenty Tessery dokładają go do renderowanego zakresu.
+- Kontener przewijania powinien być osiągalny klawiaturą (`tabIndex={0}`), jeśli w środku nie ma elementów z fokusem.

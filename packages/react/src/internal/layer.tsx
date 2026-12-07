@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, type ReactElement, type ReactNode, useContext } from "react";
 
 const LayerContext = createContext<string | null>(null);

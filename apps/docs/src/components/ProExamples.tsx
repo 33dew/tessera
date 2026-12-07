@@ -6,7 +6,7 @@ import {
   TreeView,
   type TreeViewItem,
   type TreeViewLabels,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, useState } from "react";
 
 function Demo({ children }: { children: ReactElement | ReactElement[] }): ReactElement {

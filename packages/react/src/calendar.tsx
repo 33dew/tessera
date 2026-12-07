@@ -1,3 +1,5 @@
+"use client";
+
 import {
   addDays,
   addMonths,
@@ -28,7 +30,7 @@ import {
   useId,
   useIsomorphicLayoutEffect,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   createContext,

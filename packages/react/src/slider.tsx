@@ -1,9 +1,11 @@
+"use client";
+
 import {
   composeEventHandlers,
   useCallbackRef,
   useComposedRefs,
   useControllableState,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type CSSProperties,
   createContext,

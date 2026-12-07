@@ -1,3 +1,5 @@
+"use client";
+
 import type { CSSProperties, HTMLAttributes, ReactElement, Ref } from "react";
 import { Slot } from "./slot.tsx";
 

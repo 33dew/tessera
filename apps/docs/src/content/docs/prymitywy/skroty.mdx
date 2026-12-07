@@ -1,0 +1,37 @@
+---
+title: Skróty klawiszowe
+description: "parseShortcut, matchesShortcut, matchesChord i formatShortcut: skróty z mod (⌘ lub Ctrl), kombinacje i sekwencje."
+sidebar:
+  order: 7
+---
+
+import { ShortcutExample } from "../../../components/PrimitivesExamples.tsx";
+
+Skróty zapisuje się tekstem: `mod+k`, `mod+shift+i`, `alt+enter` albo sekwencja `g i`. `mod` to ⌘ na urządzeniach Apple i Ctrl gdzie indziej. Z tych funkcji korzysta `CommandPalette`: skrót otwierający, skróty poleceń i sekwencje.
+
+<ShortcutExample client:visible />
+
+```ts
+import { formatShortcut, matchesShortcut } from "@tesseraui/core";
+
+window.addEventListener("keydown", (event) => {
+  if (matchesShortcut(event, "mod+shift+u")) openUpload();
+});
+
+formatShortcut("mod+shift+i"); // [["⌘", "⇧", "I"]] albo [["Ctrl", "Shift", "I"]]
+```
+
+## API
+
+| Funkcja | Opis |
+| --- | --- |
+| `parseShortcut(shortcut)` | Lista akordów (`ShortcutChord`): `key`, `mod`, `ctrl`, `meta`, `alt`, `shift`. |
+| `matchesChord(event, chord, apple?)` | Czy naciśnięcie pasuje do akordu. Litery pasują po `key` i po fizycznym `code`, więc skróty działają na układach innych niż QWERTY. |
+| `matchesShortcut(event, shortcut)` | Czy naciśnięcie pasuje do skrótu z jednym akordem. |
+| `formatShortcut(shortcut, apple?)` | Etykiety klawiszy do `Kbd`, jedna tablica na akord. |
+| `isApplePlatform()` | Czy platforma używa ⌘. Na serwerze zwraca `false`. |
+
+## Dostępność
+
+- Skróty globalne nie powinny działać, gdy fokus jest w polu tekstowym; `CommandPalette` z `globalShortcuts` pomija wtedy naciśnięcia w `input`, `textarea` i elementach `contenteditable`.
+- Pokazuj skrót obok akcji (menu, podpowiedź) i opisuj go w `aria-keyshortcuts` na elemencie, który go obsługuje.

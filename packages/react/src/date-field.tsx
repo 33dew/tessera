@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CalendarDate,
   compareDates,
@@ -14,7 +16,7 @@ import {
   toISOTime,
   useCallbackRef,
   useControllableState,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   createContext,
   type HTMLAttributes,

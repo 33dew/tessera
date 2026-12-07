@@ -16,7 +16,7 @@ import {
   text,
   themes,
   zIndex,
-} from "@tessera/tokens";
+} from "@tesseraui/tokens";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { Icon } from "../components/Icon.tsx";
 import {
@@ -712,7 +712,7 @@ export function Foundations({ theme }: { theme: ThemeName }): ReactElement {
       <Densities />
       <footer className="pg-footer">
         <span>Tessera · Foundations · tokens are the only source of values for boards 2–7</span>
-        <span className="pg-mono">@tessera/tokens · css · ts</span>
+        <span className="pg-mono">@tesseraui/tokens · css · ts</span>
       </footer>
     </div>
   );

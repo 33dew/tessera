@@ -1,9 +1,11 @@
+"use client";
+
 import {
   composeEventHandlers,
   useComposedRefs,
   useControllableState,
   useIsomorphicLayoutEffect,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   createContext,

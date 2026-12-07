@@ -1,0 +1,75 @@
+---
+title: Kolekcje i wyszukiwanie
+description: "createCollection, useTypeahead, fuzzyMatch, foldText i findTextMatch: rejestr elementów listy w kolejności DOM, type-ahead i dopasowanie tekstu."
+sidebar:
+  order: 5
+---
+
+import { CollectionExample, FuzzyExample } from "../../../components/PrimitivesExamples.tsx";
+
+## Kolekcje i type-ahead
+
+Kolekcja to rejestr elementów listy, który zawsze zna ich kolejność w DOM, także gdy renderują się przez fragmenty albo warunkowo. Z `useTypeahead` daje wyszukiwanie po pierwszych literach jak w APG Listbox.
+
+<CollectionExample client:visible />
+
+```tsx
+import {
+  CollectionProvider,
+  createCollection,
+  useCollectionItem,
+  useCollectionItems,
+  useTypeahead,
+} from "@tesseraui/core";
+
+const Countries = createCollection<{ label: string }>("Countries");
+
+function Option({ label }) {
+  const ref = useRef<HTMLLIElement>(null);
+  useCollectionItem(Countries, ref, { label });
+  return <li ref={ref} role="option">{label}</li>;
+}
+
+function List() {
+  const items = useCollectionItems(Countries);
+  const onKeyDown = useTypeahead({
+    getTexts: () => items.map((item) => item.data.label),
+    getCurrentIndex: () => active,
+    onMatch: setActive,
+  });
+  // …
+}
+```
+
+| Eksport | Opis |
+| --- | --- |
+| `createCollection<Data>(name?)` | Typowany uchwyt kolekcji. |
+| `CollectionProvider` | Daje świeży rejestr elementom poniżej. |
+| `useCollectionItem(collection, ref, data)` | Rejestruje element na czas montażu. |
+| `useCollectionItems(collection)` | Elementy w kolejności DOM; renderuje ponownie przy każdej zmianie. |
+| `useCollectionStore`, `createCollectionStore` | Bezpośredni dostęp do rejestru (`register`, `getItems`, `subscribe`). |
+| `useTypeahead({ getTexts, getCurrentIndex, onMatch, timeout })` | Handler keydown. Bufor znaków zeruje się po `timeout` (500 ms). |
+| `getTypeaheadMatch(texts, search, currentIndex)` | Sam algorytm: szuka od następnego elementu, a powtarzana litera przechodzi po kolejnych pasujących. |
+
+## Dopasowanie tekstu
+
+<FuzzyExample client:visible />
+
+| Funkcja | Opis |
+| --- | --- |
+| `fuzzyMatch(text, query)` | Wynik i zakresy do podświetlenia albo `null`. Najwyżej dokładny prefiks, potem początek słowa, podciąg i litery w kolejności. Ignoruje wielkość liter i znaki diakrytyczne. Używa go `CommandPalette`. |
+| `foldText(value)` | Małe litery bez znaków diakrytycznych: „lodz” pasuje do „Łódź”. |
+| `findTextMatch(text, query)` | Zakres `[start, end)` w oryginalnym tekście albo `null`. Używa go `Combobox`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Litery i cyfry | Przechodzą do następnego elementu zaczynającego się od wpisanego tekstu. |
+| Ta sama litera kilka razy | Przechodzi po kolejnych elementach na tę literę. |
+| Spacja | Liczy się do wyszukiwania tylko w trakcie wpisywania, więc nadal aktywuje elementy. |
+
+## Dostępność
+
+- Type-ahead to zachowanie wymagane przez APG dla list, menu i drzew; skróty z modyfikatorami (Ctrl, ⌘, Alt) są ignorowane.
+- Wyróżnienie dopasowania w `<mark>` ma kontrast tokenów `accent-text` na `accent-soft`.

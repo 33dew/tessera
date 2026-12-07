@@ -1,0 +1,49 @@
+---
+title: Daty bez zależności
+description: "CalendarDate, TimeValue i funkcje dat z @tesseraui/core: arytmetyka, ISO 8601, formatowanie przez Intl i ustawienia regionalne."
+sidebar:
+  order: 8
+---
+
+import { DateUtilsExample } from "../../../components/PrimitivesExamples.tsx";
+
+Komponenty dat Tessery pracują na prostych obiektach zamiast `Date`, więc nie ma przesunięć stref czasowych ani zależności od date-fns czy dayjs. Te same funkcje są w `@tesseraui/core` i działają też na serwerze.
+
+<DateUtilsExample client:visible />
+
+```ts
+import { addDays, formatDate, parseISODate, toISODate, today } from "@tesseraui/core";
+
+const due = addDays(parseISODate("2026-12-07")!, 30);
+toISODate(due); // "2027-01-06"
+formatDate(due, "pl-PL", { dateStyle: "long" }); // "6 stycznia 2027"
+today("Europe/Warsaw"); // dzisiejsza data w strefie, z Temporal, gdy jest dostępny
+```
+
+## Typy
+
+| Typ | Kształt |
+| --- | --- |
+| `CalendarDate` | `{ year, month, day }`, miesiąc od 1 |
+| `TimeValue` | `{ hour, minute, second? }` |
+| `DateTimeValue` | `CalendarDate & TimeValue` |
+| `DateRange` | `{ start: CalendarDate, end: CalendarDate }` |
+| `DayOfWeek` | `0`–`6`, niedziela to `0` |
+
+## Funkcje
+
+| Grupa | Funkcje |
+| --- | --- |
+| Tworzenie i walidacja | `createDate`, `createTime`, `isValidDate`, `isValidTime`, `isLeapYear`, `getDaysInMonth` |
+| Arytmetyka | `addDays`, `addMonths`, `addYears`, `daysBetween`, `clampDate`, `toEpochDay`, `fromEpochDay` |
+| Porównania | `compareDates`, `compareTimes`, `compareDateTimes`, `isSameDay`, `isSameMonth`, `isWithinRange` |
+| Tygodnie i miesiące | `getDayOfWeek`, `startOfWeek`, `endOfWeek`, `startOfMonth`, `endOfMonth`, `getIsoWeekNumber`, `getMonthWeeks` |
+| ISO 8601 i `Date` | `toISODate`, `toISOTime`, `toISODateTime`, `parseISODate`, `parseISOTime`, `parseISODateTime`, `fromDate`, `fromDateTime`, `toDate`, `today(timeZone?)` |
+| Ustawienia regionalne | `formatDate`, `formatDateRange`, `formatTime`, `getDateFormatter`, `getFirstDayOfWeek`, `getWeekdayNames`, `getMonthNames`, `getHourCycle`, `getDayPeriodNames`, `getLocaleDirection`, `getFieldName` |
+| Pola segmentowe | `getDateFieldLayout`, `formatSegmentNumber`, `parseDigit` (cyfry łacińskie, arabskie, perskie, dewanagari, bengalskie, tajskie i pełnej szerokości) |
+
+## Dostępność
+
+- Nazwy miesięcy, dni i pól pochodzą z `Intl`, więc czytnik ekranu dostaje je w języku strony.
+- `getLocaleDirection` mówi, czy język pisze się od prawej; komponenty dat odwracają wtedy strzałki.
+- `today()` zależy od chwili renderu. Przy SSR licz ją w efekcie albo przekaż z serwera, żeby HTML z serwera i klienta był taki sam.

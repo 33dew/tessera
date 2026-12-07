@@ -22,7 +22,7 @@ import {
   Switch,
   Textarea,
   TextField,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "../components/Icon.tsx";
 import "./actions-forms.css";
@@ -1213,7 +1213,7 @@ export function ActionsForms(): ReactElement {
       <footer className="pg-footer">
         <span>Tessera · Actions and forms</span>
         <span className="pg-mono">
-          @tessera/react · Button · Field · TextField · Checkbox · Radio · Switch · Slider ·
+          @tesseraui/react · Button · Field · TextField · Checkbox · Radio · Switch · Slider ·
           PinInput · FileDrop · ColorPicker
         </span>
       </footer>

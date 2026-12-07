@@ -5,7 +5,7 @@ Każdy komponent działa w dwóch trybach: **headless** (same zachowania, dostę
 
 **Wyróżnik:** komponenty, za które inni każą płacić, są tu za darmo: pełny **DataGrid**, **DateRangePicker**, **TreeView**, **Command palette**. Do tego motyw zmieniany zmiennymi CSS, bez przebudowy i bez re-renderów.
 
-> Nazwa „Tessera” jest robocza. Paczka bez scope'u `tessera` na npm jest zajęta, więc publikujemy pod `@tessera/*` albo zmieniamy nazwę przed pierwszym wydaniem.
+> Nazwa „Tessera” jest robocza. Paczka bez scope'u `tessera` na npm jest zajęta, więc publikujemy pod `@tesseraui/*` albo zmieniamy nazwę przed pierwszym wydaniem.
 
 ---
 
@@ -49,10 +49,10 @@ Każdy komponent działa w dwóch trybach: **headless** (same zachowania, dostę
 
 ```
 packages/
-  core/        @tessera/core     prymitywy headless: hooki stanu, focus, warstwy, kolekcje
-  react/       @tessera/react    komponenty: headless części + ostylowane domyślnie
-  tokens/      @tessera/tokens   tokeny, motywy light/dark, gęstości, generator motywu
-  tailwind/    @tessera/tailwind preset Tailwinda z tokenami (opcjonalny)
+  core/        @tesseraui/core     prymitywy headless: hooki stanu, focus, warstwy, kolekcje
+  react/       @tesseraui/react    komponenty: headless części + ostylowane domyślnie
+  tokens/      @tesseraui/tokens   tokeny, motywy light/dark, gęstości, generator motywu
+  tailwind/    @tesseraui/tailwind preset Tailwinda z tokenami (opcjonalny)
 apps/
   docs/        dokumentacja z przykładami i edytorem motywu
   playground/  Vite, strona ze wszystkimi komponentami do ręcznych testów i Playwrighta
@@ -64,7 +64,7 @@ docs/
 
 1. **Prymitywy** (`core`): `useControllableState`, `FocusScope`, `RovingFocus`, `DismissableLayer`, `Portal`, `Presence` (animacje wejścia i wyjścia), `Collection` (rejestr elementów list z typeahead), `useId`, `ScrollLock`.
 2. **Części komponentów** (`react`): każdy komponent to zestaw części, np. `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Item`. Bez styli, z `data-state`, `data-disabled`, `data-highlighted`.
-3. **Domyślny wygląd**: plik CSS per komponent, oparty wyłącznie o tokeny. Import `@tessera/react/styles.css` albo per komponent.
+3. **Domyślny wygląd**: plik CSS per komponent, oparty wyłącznie o tokeny. Import `@tesseraui/react/styles.css` albo per komponent.
 4. **Gotowe kompozycje**: `<Select options={...} />` dla 90% przypadków, części dla pozostałych 10%.
 
 ### Tokeny
@@ -126,7 +126,7 @@ Card (4 poziomy elevation), Badge, Chip (usuwalny, filtr), Avatar i AvatarGroup,
 ### Etap 0 — fundamenty
 - [x] Design wszystkich plansz w `docs/design/`.
 - [x] Monorepo, Biome, TypeScript, Vitest, Playwright, CI.
-- [x] `@tessera/tokens`: paleta, role, light/dark, gęstości, generator motywu.
+- [x] `@tesseraui/tokens`: paleta, role, light/dark, gęstości, generator motywu.
 - [x] Prymitywy z `core`: controllable state, FocusScope, RovingFocus, DismissableLayer, Portal, Presence, Collection.
 - [x] Playground i szkielet dokumentacji.
 
@@ -152,17 +152,21 @@ Card (4 poziomy elevation), Badge, Chip (usuwalny, filtr), Avatar i AvatarGroup,
 - [x] Card, Badge, Chip, Avatar, Meter, Progress, Stat, EmptyState, Table.
 - [x] DataGrid: rdzeń (sort, filtr, zaznaczanie, wirtualizacja, klawiatura).
 - [x] Testy wizualne `toHaveScreenshot` w kontenerze Playwrighta (`pnpm test:visual`), pierwszy dzień tygodnia z locale.
-- Bez nowych zależności runtime: sparkline to własny SVG, wirtualizacja kolumn przez `getVirtualRangeForOffsets` w `@tessera/core`. UI filtrów kolumn (popovery) przechodzi do etapu 6; w etapie 5 jest model filtrów i chipy.
+- Bez nowych zależności runtime: sparkline to własny SVG, wirtualizacja kolumn przez `getVirtualRangeForOffsets` w `@tesseraui/core`. UI filtrów kolumn (popovery) przechodzi do etapu 6; w etapie 5 jest model filtrów i chipy.
 
 ### Etap 6 — DataGrid Pro za darmo
 - [x] Przypinanie, grupowanie, edycja w komórce, zmiana kolejności kolumn, tryb serwerowy, eksport.
 - [x] TreeView, CommandPalette.
-- Bez nowych zależności runtime: wyszukiwanie rozmyte, skróty i operacje na drzewie są w `@tessera/core`, eksport to własny CSV (RFC 4180), bez XLSX.
+- Bez nowych zależności runtime: wyszukiwanie rozmyte, skróty i operacje na drzewie są w `@tesseraui/core`, eksport to własny CSV (RFC 4180), bez XLSX.
 
 ### Etap 7 — wydanie 1.0
-- [ ] Dokumentacja wszystkich komponentów, edytor motywu, przykładowe dashboardy.
-- [ ] Preset Tailwinda, przykłady z Next.js i Inertia (Laravel).
-- [ ] Publikacja na npm, ogłoszenie.
+- [x] Dokumentacja wszystkich komponentów, edytor motywu, przykładowe dashboardy.
+- [x] Preset Tailwinda, przykłady z Next.js i Inertia (Laravel).
+- [x] Przygotowanie publikacji na npm (publint, attw, test tarballi, workflow Changesets z provenance), szkic ogłoszenia w `docs/announcement.md`. Samą publikację uruchamia użytkownik.
+- Preset Tailwinda to osobna paczka `@tesseraui/tailwind`, nie część `@tesseraui/tokens`: tokeny zostają bez wiedzy o Tailwindzie, preset ma własny semver (Tailwind zmienia API między wersjami głównymi), a `tailwindcss` jest tylko zależnością peer tej paczki. Zależności runtime bibliotek bez zmian.
+- Moduły interaktywne mają `"use client"`, a paczki są budowane bez łączenia w jeden plik (`unbundle` w tsdown), żeby dyrektywa przetrwała i tree-shaking działał per komponent. `Card` i typografia są bez dyrektywy, więc ich części działają w Server Components; `ActionCard` przeszedł do własnego modułu klienckiego.
+- Edytor motywu żyje w dokumentacji i korzysta z `createThemeStylesheet` i `radiusScale` z `@tesseraui/tokens`; dashboardy (zamówienia, analityka, ustawienia) są w playgroundzie pod `#/dashboard/*`, z testami axe, 390 px i zrzutami w obu motywach.
+- Flaky e2e z etapu 6: przerwany (SIGTERM) przebieg Playwrighta zostawiał `vite preview` w osobnej grupie procesów na porcie 4173, więc następny przebieg padał bez wskazania testu. Serwer e2e to teraz jeden proces Node (`scripts/e2e-server.mjs`), który buduje playground, serwuje `dist` i kończy się razem z rodzicem.
 
 ---
 

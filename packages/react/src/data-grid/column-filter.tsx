@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CalendarDate,
   type DateRange,
@@ -5,7 +7,7 @@ import {
   parseISODate,
   toDate,
   toISODate,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import { type FormEvent, type ReactElement, type ReactNode, useId, useMemo, useState } from "react";
 import { Button } from "../button.tsx";
 import { Checkbox } from "../checkbox.tsx";

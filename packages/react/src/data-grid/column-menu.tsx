@@ -1,3 +1,5 @@
+"use client";
+
 import { type ReactElement, type Ref, useRef } from "react";
 import { Icon } from "../internal/icons.tsx";
 import { Menu } from "../menu.tsx";

@@ -55,6 +55,15 @@ import { SidebarExample } from "../../../components/Examples.tsx";
 
 Hook `useSidebarState()` zwraca `mode` (`"expanded" \| "rail" \| "drawer"`), `collapsed` i `mobileOpen`. `Root` i `Trigger` wystawiają `data-mode`, a powłoka `data-sidebar` z tym samym trybem.
 
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi po pozycjach menu w kolejności dokumentu. |
+| Enter | Otwiera link pozycji. |
+| Enter, Spacja | Rozwija lub zwija podmenu i przełącza tryb rail przyciskiem `Sidebar.Trigger`. |
+| Escape | Zamyka szufladę na telefonie i wraca fokusem na `Sidebar.Trigger`. |
+
 ## Dostępność
 
 - Aktywna pozycja ma `aria-current="page"` oraz tło, pogrubienie i znacznik 2 px, więc jest czytelna bez koloru.

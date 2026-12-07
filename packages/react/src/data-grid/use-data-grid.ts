@@ -1,4 +1,6 @@
-import { useControllableState } from "@tessera/core";
+"use client";
+
+import { useControllableState } from "@tesseraui/core";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   type ColumnLayout,

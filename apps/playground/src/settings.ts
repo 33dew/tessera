@@ -1,4 +1,4 @@
-import type { DensityName, ThemeName } from "@tessera/tokens";
+import type { DensityName, ThemeName } from "@tesseraui/tokens";
 import { useEffect, useSyncExternalStore } from "react";
 
 export type ThemeSetting = ThemeName | "system";

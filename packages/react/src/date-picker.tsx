@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CalendarDate,
   compareDateTimes,
@@ -6,7 +8,7 @@ import {
   type TimeValue,
   toISODate,
   useControllableState,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import { type ReactElement, type ReactNode, type RefObject, useRef, useState } from "react";
 import { Button } from "./button.tsx";
 import { Calendar, type CalendarLabels } from "./calendar.tsx";

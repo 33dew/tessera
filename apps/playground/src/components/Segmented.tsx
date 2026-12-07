@@ -1,4 +1,4 @@
-import { useId } from "@tessera/core";
+import { useId } from "@tesseraui/core";
 import type { ReactElement } from "react";
 
 export interface SegmentedProps<T extends string> {

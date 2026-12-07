@@ -2,9 +2,8 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
-const root = resolve(process.argv[2] ?? "dist");
-const port = Number(process.argv[3] ?? 4174);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -16,7 +15,7 @@ const types = {
   ".json": "application/json",
 };
 
-async function resolveFile(url) {
+async function resolveFile(root, url) {
   const path = normalize(decodeURIComponent(new URL(url, "http://localhost").pathname));
   const file = join(root, path);
   if (!file.startsWith(root)) return null;
@@ -28,19 +27,26 @@ async function resolveFile(url) {
   }
 }
 
-createServer(async (request, response) => {
-  const file = await resolveFile(request.url ?? "/");
-  if (file === null) {
-    response.writeHead(403).end();
-    return;
-  }
-  response.writeHead(200, {
-    "content-type": types[extname(file)] ?? "application/octet-stream",
-    "cache-control": "no-store",
+/** Serves a built app with an SPA fallback to `index.html`, without caching. */
+export function serve(root, port) {
+  return createServer(async (request, response) => {
+    const file = await resolveFile(root, request.url ?? "/");
+    if (file === null) {
+      response.writeHead(403).end();
+      return;
+    }
+    response.writeHead(200, {
+      "content-type": types[extname(file)] ?? "application/octet-stream",
+      "cache-control": "no-store",
+    });
+    createReadStream(file)
+      .on("error", () => response.destroy())
+      .pipe(response);
+  }).listen(port, "0.0.0.0", () => {
+    console.log(`Serving ${root} on http://localhost:${port}`);
   });
-  createReadStream(file)
-    .on("error", () => response.destroy())
-    .pipe(response);
-}).listen(port, "0.0.0.0", () => {
-  console.log(`Serving ${root} on http://localhost:${port}`);
-});
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  serve(resolve(process.argv[2] ?? "dist"), Number(process.argv[3] ?? 4174));
+}

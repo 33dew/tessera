@@ -5,7 +5,11 @@ sidebar:
   order: 8
 ---
 
+import { TypographyExample } from "../../../components/DataExamples.tsx";
+
 Komponenty tekstu biorą rozmiary, kolory i grubości z tokenów, więc działają w obu motywach i wszystkich gęstościach.
+
+<TypographyExample client:visible />
 
 ```tsx
 <Heading level={2} size="xl">Zamówienie #10471</Heading>
@@ -15,6 +19,8 @@ Komponenty tekstu biorą rozmiary, kolory i grubości z tokenów, więc działaj
 <Separator orientation="vertical" />
 ```
 
+## Propsy
+
 | Komponent | Prop | Opis |
 | --- | --- | --- |
 | `Text` | `as`, `size`, `tone`, `weight`, `numeric`, `mono`, `truncate`, `asChild` | Rozmiary `2xs`–`3xl`, tony `default`, `muted`, `faint`, `accent` i statusy. |
@@ -22,3 +28,18 @@ Komponenty tekstu biorą rozmiary, kolory i grubości z tokenów, więc działaj
 | `Link` | `variant` (`inline`, `standalone`, `muted`), `external`, `externalLabel`, `asChild` | `external` otwiera w nowej karcie z `rel="noopener noreferrer"` i mówi o tym czytnikom. |
 | `Code` | `variant` (`soft` \| `plain`) | Kod w linii. |
 | `Separator` | `orientation`, `decorative` (`true`) | Dekoracyjny ma `role="none"`, inaczej `role="separator"`. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi po linkach; tekst, nagłówki, kod i separatory nie przyjmują fokusu. |
+| Enter | Otwiera link. |
+
+## Dostępność
+
+- `Heading` oddziela poziom semantyczny (`level`) od wyglądu (`size`), więc hierarchia nagłówków zostaje poprawna przy dowolnym rozmiarze.
+- Tony `muted` i statusów mają kontrast co najmniej 4,5:1 na tle i powierzchniach w obu motywach; `faint` jest tylko do treści pomocniczej, która nie niesie informacji.
+- Link w wariancie `inline` (domyślnym) jest podkreślony, więc nie odróżnia się od tekstu samym kolorem; fokus ma obrys `--ts-focus`.
+- `external` dodaje do nazwy linku tekst dla czytnika (`externalLabel`) i ikonę.
+- `numeric` włącza cyfry tabelaryczne, więc kolumny liczb się nie rozjeżdżają.

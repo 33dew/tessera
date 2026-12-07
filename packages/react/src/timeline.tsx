@@ -1,4 +1,4 @@
-import { VisuallyHidden } from "@tessera/core";
+import { VisuallyHidden } from "@tesseraui/core";
 import type { HTMLAttributes, OlHTMLAttributes, ReactElement, ReactNode, Ref } from "react";
 import type { StatusTone } from "./badge.tsx";
 import { cx } from "./internal/cx.ts";

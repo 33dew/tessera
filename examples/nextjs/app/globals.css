@@ -1,0 +1,12 @@
+@layer theme, base, tessera, components, utilities;
+
+@import "tailwindcss";
+@import "@tesseraui/react/styles.css";
+@import "@tesseraui/tailwind/theme.css";
+
+body {
+  margin: 0;
+  background: var(--ts-bg);
+  color: var(--ts-text);
+  font-family: var(--ts-font-ui);
+}

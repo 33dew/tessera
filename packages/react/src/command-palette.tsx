@@ -1,3 +1,5 @@
+"use client";
+
 import {
   formatShortcut,
   fuzzyMatch,
@@ -10,7 +12,7 @@ import {
   useId,
   useIsomorphicLayoutEffect,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   Fragment,
   type KeyboardEvent,

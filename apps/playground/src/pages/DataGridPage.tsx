@@ -8,7 +8,7 @@ import {
   type DataGridColumn,
   EmptyState,
   FilterChip,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import {
   type ReactElement,
   type ReactNode,

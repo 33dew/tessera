@@ -9,7 +9,7 @@ import {
   type DataGridSort,
   type PaginationState,
   Switch,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import {

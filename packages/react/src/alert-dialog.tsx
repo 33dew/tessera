@@ -1,4 +1,6 @@
-import { composeEventHandlers, useId } from "@tessera/core";
+"use client";
+
+import { composeEventHandlers, useId } from "@tesseraui/core";
 import {
   type HTMLAttributes,
   type MouseEvent,

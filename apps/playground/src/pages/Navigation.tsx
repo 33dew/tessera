@@ -1,4 +1,4 @@
-import { Accordion, Breadcrumbs, Button, Pagination, Stepper, Tabs } from "@tessera/react";
+import { Accordion, Breadcrumbs, Button, Pagination, Stepper, Tabs } from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import "./navigation.css";

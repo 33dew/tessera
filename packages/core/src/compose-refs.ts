@@ -1,3 +1,5 @@
+"use client";
+
 import { type Ref, type RefCallback, useCallback } from "react";
 
 type PossibleRef<T> = Ref<T> | undefined;

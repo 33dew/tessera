@@ -3,6 +3,8 @@
 // biome-ignore-all lint/a11y/useAriaPropsSupportedByRole: cells are gridcell or rowheader, and both support aria-colindex
 // biome-ignore-all lint/a11y/useKeyWithClickEvents: header clicks sort; the keyboard sorts with Enter and Space in the grid's key handler
 // biome-ignore-all lint/a11y/noStaticElementInteractions: pointer handlers on headers start column drags; the keyboard moves columns with Ctrl+Shift+arrows
+"use client";
+
 import {
   getVirtualRangeForOffsets,
   useCallbackRef,
@@ -10,7 +12,7 @@ import {
   useIsomorphicLayoutEffect,
   useVirtualList,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type CSSProperties,
   type FocusEvent,

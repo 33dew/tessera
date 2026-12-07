@@ -1,4 +1,4 @@
-import { Button, Combobox, Field, Kbd, Select } from "@tessera/react";
+import { Button, Combobox, Field, Kbd, Select } from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import {

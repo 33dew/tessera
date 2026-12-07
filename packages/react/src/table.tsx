@@ -1,4 +1,6 @@
-import { useControllableState, VisuallyHidden } from "@tessera/core";
+"use client";
+
+import { useControllableState, VisuallyHidden } from "@tesseraui/core";
 import {
   type CSSProperties,
   type HTMLAttributes,

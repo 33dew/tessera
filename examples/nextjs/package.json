@@ -1,0 +1,30 @@
+{
+  "name": "@tesseraui/example-nextjs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@tesseraui/core": "workspace:*",
+    "@tesseraui/react": "workspace:*",
+    "@tesseraui/tailwind": "workspace:*",
+    "@tesseraui/tokens": "workspace:*",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.4",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^5.9.3"
+  }
+}

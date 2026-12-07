@@ -6,10 +6,10 @@ Darmowa (MIT) biblioteka komponentów React do aplikacji na danych (panele admin
 
 Szczegóły: `PLAN.md` (założenia, stack, warstwy, tokeny, zasady API, etapy). Przed pracą przeczytaj go i planszę designu dla swojego etapu.
 
-- `packages/core` (`@tessera/core`): prymitywy headless (stan, focus, warstwy, kolekcje), bez styli.
-- `packages/react` (`@tessera/react`): komponenty jako części (`Select.Root`, `Select.Trigger`...) plus gotowe kompozycje; CSS per komponent w `@layer tessera`.
-- `packages/tokens` (`@tessera/tokens`): tokeny jako zmienne CSS `--ts-*`, motyw na `[data-theme]`, gęstość na `[data-density]`, generator motywu.
-- `packages/tailwind` (`@tessera/tailwind`): opcjonalny preset Tailwinda z tokenami.
+- `packages/core` (`@tesseraui/core`): prymitywy headless (stan, focus, warstwy, kolekcje), bez styli.
+- `packages/react` (`@tesseraui/react`): komponenty jako części (`Select.Root`, `Select.Trigger`...) plus gotowe kompozycje; CSS per komponent w `@layer tessera`.
+- `packages/tokens` (`@tesseraui/tokens`): tokeny jako zmienne CSS `--ts-*`, motyw na `[data-theme]`, gęstość na `[data-density]`, generator motywu.
+- `packages/tailwind` (`@tesseraui/tailwind`): opcjonalny preset Tailwinda z tokenami.
 - `apps/playground`: Vite, wszystkie komponenty we wszystkich stanach, motywach i gęstościach; cel dla Playwrighta.
 - `apps/docs`: dokumentacja w Astro Starlight z wyspami React.
 

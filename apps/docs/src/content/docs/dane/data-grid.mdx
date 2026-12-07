@@ -26,6 +26,27 @@ const grid = useDataGrid({ columns, rows, paginated: true });
 <DataGridView grid={grid} aria-label="Zamówienia" selectable />
 ```
 
+## Propsy
+
+`DataGrid` przyjmuje wszystkie opcje `useDataGrid`, propsy `DataGridView` i własne propsy paska narzędzi oraz stopki.
+
+| Grupa | Propsy | Opis |
+| --- | --- | --- |
+| Dane | `columns`, `rows`, `getRowId`, `rowCount` | Kolumny, wiersze, klucz wiersza i liczba wszystkich wierszy w trybie serwerowym. |
+| Sortowanie | `sort` / `defaultSort` / `onSortChange`, `manualSorting` | Tablica poziomów `{ columnId, direction }`. |
+| Filtry | `globalFilter`, `columnFilters` (z `default*` i `on*Change`), `manualFiltering` | Szukanie i filtry kolumn. |
+| Zaznaczanie | `selectable`, `rowSelection` / `defaultRowSelection` / `onRowSelectionChange`, `getRowLabel` | Checkboksy wierszy i nazwa wiersza dla czytnika. |
+| Stronicowanie | `paginated`, `pagination` / `defaultPagination` / `onPaginationChange`, `manualPagination`, `pageSizeOptions` | Strony zamiast przewijania. |
+| Kolumny | `columnOrder`, `columnWidths`, `columnPinning`, `columnVisibility` (każde z `default*` i `on*Change`), `resizableColumns`, `reorderableColumns`, `columnMenu`, `columnsMenu` | Układ kolumn, który da się zapisać i odtworzyć. |
+| Grupowanie | `grouping`, `expanded` (z `default*` i `on*Change`), `showAggregates` | Grupy z agregatami jako `treegrid`. |
+| Edycja | `onCellEditCommit` | Zatwierdzona edycja komórki. Zwróć obietnicę, żeby pokazać zapisywanie; odrzucona oznacza komórkę jako błędną z komunikatem. |
+| Widok | `height`, `overscan`, `onVisibleRangeChange` | Wysokość przewijanego obszaru i wirtualizacja. |
+| Stany | `loading`, `onCancelLoading`, `error`, `onRetry`, `emptyState` | Ładowanie, błąd z ponowieniem i pusty stan. |
+| Pasek i stopka | `searchable`, `searchDelay`, `toolbar`, `bulkActions`, `selectionSummary`, `exportable`, `summary`, `hideFooter` | Szukanie, własne akcje, pasek zaznaczenia, eksport CSV i podsumowanie. |
+| Teksty | `locale`, `labels`, `aria-label` / `aria-labelledby` | Liczby w ustawieniach regionalnych, tłumaczenia i nazwa siatki (wymagana). |
+
+Funkcje modelu bez Reacta (`sortRows`, `filterRows`, `groupRows`, `computeAggregates`, `toCsv`, `moveColumn`, `setColumnPin` i inne) są eksportowane z `@tesseraui/react`, więc ten sam sort i filtr policzysz na serwerze albo w teście.
+
 ## Kolumny
 
 | Pole | Opis |

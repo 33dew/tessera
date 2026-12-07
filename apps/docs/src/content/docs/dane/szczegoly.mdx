@@ -35,3 +35,16 @@ import { DetailsExample } from "../../../components/DataExamples.tsx";
 | `CopyButton` | `value`, `aria-label`, `copiedLabel` | Kopiuje i ogłasza „Copied”. |
 | `Timeline.Item` | `indicator`, `tone`, `time`, `dateTime`, `content` | Znacznik, czas i treść pod linią zdarzenia; `children` to linia zdarzenia. |
 | `Timeline.Change` | `from`, `to`, `separatorLabel` | Zmiana wartości; czytnik słyszy „changed to”. |
+
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi po przyciskach kopiowania i akcjach wierszy; sama lista nie przyjmuje fokusu. |
+| Enter, Spacja | Kopiuje wartość przyciskiem `CopyButton`. |
+
+## Dostępność
+
+- `DescriptionList` to natywne `dl`, `dt` i `dd`, więc czytnik czyta pary klucz–wartość.
+- `CopyButton` ogłasza „Copied” (albo „Couldn't copy”) w regionie `status`, a ikona zmienia się na znacznik; teksty tłumaczysz przez `copiedLabel` i `failedLabel`.
+- `Timeline` to uporządkowana lista; czas jest w `time` z `dateTime`, a ton zdarzenia ma też ikonę, nie tylko kolor.

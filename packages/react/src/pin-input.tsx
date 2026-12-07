@@ -1,4 +1,6 @@
-import { useCallbackRef, useComposedRefs, useControllableState } from "@tessera/core";
+"use client";
+
+import { useCallbackRef, useComposedRefs, useControllableState } from "@tesseraui/core";
 import {
   type ClipboardEvent,
   type FocusEvent,

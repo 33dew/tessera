@@ -1,3 +1,5 @@
+"use client";
+
 import {
   DismissableLayer,
   findTextMatch,
@@ -11,7 +13,7 @@ import {
   useIsomorphicLayoutEffect,
   useVirtualList,
   VisuallyHidden,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type CSSProperties,
   type KeyboardEvent,

@@ -1,4 +1,4 @@
-import type { ComboboxOption, SelectOptionGroup } from "@tessera/react";
+import type { ComboboxOption, SelectOptionGroup } from "@tesseraui/react";
 
 export const warehouseGroups: SelectOptionGroup[] = [
   {

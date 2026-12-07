@@ -1,4 +1,6 @@
-import { getPageItems, useControllableState } from "@tessera/core";
+"use client";
+
+import { getPageItems, useControllableState } from "@tesseraui/core";
 import { type HTMLAttributes, type ReactElement, type Ref, useMemo, useState } from "react";
 import { cx } from "./internal/cx.ts";
 import { Icon } from "./internal/icons.tsx";

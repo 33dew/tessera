@@ -11,7 +11,7 @@ import {
   RangeCalendar,
   TimeField,
   type TimeValue,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { Segmented } from "../components/Segmented.tsx";
 import {

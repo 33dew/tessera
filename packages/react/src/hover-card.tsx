@@ -1,3 +1,5 @@
+"use client";
+
 import {
   composeEventHandlers,
   DismissableLayer,
@@ -6,7 +8,7 @@ import {
   Slot,
   useComposedRefs,
   useControllableState,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type AnchorHTMLAttributes,
   type CSSProperties,

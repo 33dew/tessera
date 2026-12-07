@@ -52,3 +52,11 @@ import { TableExample } from "../../../components/DataExamples.tsx";
 ## Klawiatura
 
 Tabela nie jest widżetem: Tab przechodzi po przyciskach sortowania, checkboxach i akcjach. Shift+klik checkboxa zaznacza zakres.
+
+## Dostępność
+
+- To semantyczna `table` z `caption` (domyślnie widoczny tylko dla czytników), `th scope="col"` i opcjonalnym nagłówkiem wiersza (`rowHeader`), więc czytnik podaje nazwę kolumny i wiersza przy każdej komórce.
+- Sortowalny nagłówek ma przycisk, a kolumna `aria-sort`; kierunek mówi też ikona.
+- Checkbox wiersza ma nazwę z `getRowLabel`, a „zaznacz wszystko” jest w stanie mieszanym, gdy zaznaczona jest część.
+- Przy `loading` tabela ma `aria-busy`, a wiersze szkieletu są ukryte przed czytnikiem.
+- Do edycji, wirtualizacji i nawigacji strzałkami jak w arkuszu użyj `DataGrid`.

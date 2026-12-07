@@ -18,7 +18,7 @@ import {
   TextField,
   Tooltip,
   toast,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { Icon, type IconName } from "../components/Icon.tsx";
 import "./overlays.css";

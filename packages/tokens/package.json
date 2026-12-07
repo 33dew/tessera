@@ -1,8 +1,27 @@
 {
-  "name": "@tessera/tokens",
+  "name": "@tesseraui/tokens",
   "version": "0.0.0",
   "description": "Design tokens for Tessera: palette, roles, light and dark themes, densities and a theme generator.",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "theme",
+    "dark-mode",
+    "density",
+    "wcag",
+    "contrast"
+  ],
+  "homepage": "https://github.com/33dew/tessera#readme",
+  "bugs": {
+    "url": "https://github.com/33dew/tessera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/33dew/tessera.git",
+    "directory": "packages/tokens"
+  },
   "license": "MIT",
+  "author": "Michał Romanowski",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -12,16 +31,23 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
+    "access": "public",
+    "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js"
       },
-      "./tokens.css": "./dist/tokens.css"
+      "./tokens.css": "./dist/tokens.css",
+      "./package.json": "./package.json"
     }
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "scripts": {
     "build": "tsdown",

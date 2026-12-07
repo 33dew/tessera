@@ -5,8 +5,8 @@ import {
   type ResolvedRoles,
   resolveRoles,
 } from "./contrast.ts";
-import type { Scale, StatusColors, StatusName, ThemeName } from "./tokens.ts";
-import { themes } from "./tokens.ts";
+import type { DensityName, Scale, StatusColors, StatusName, ThemeName } from "./tokens.ts";
+import { density, themes } from "./tokens.ts";
 
 export interface ThemeInput {
   /** Brand accent. Used as-is for step 9, the solid fill of primary actions. */
@@ -135,4 +135,77 @@ export function themeToCss(
     ...Object.entries(theme.roles).map(([role, value]) => `  --ts-${role}: ${value};`),
   ];
   return `${selector} {\n${lines.join("\n")}\n}\n`;
+}
+
+/** Radii derived from the control radius, keeping the proportions of the default scale (4, 6, 10, 14). */
+export function radiusScale(control: number): Record<"sm" | "md" | "lg" | "xl", string> {
+  const base = Math.max(0, Math.round(control));
+  return {
+    sm: `${Math.max(0, base - 2)}px`,
+    md: `${base}px`,
+    lg: `${Math.round((base * 5) / 3)}px`,
+    xl: `${Math.round((base * 7) / 3)}px`,
+  };
+}
+
+export interface ThemeStylesheetOptions {
+  /** Light theme from `generateTheme({ appearance: "light" })`. */
+  light: GeneratedTheme;
+  /** Dark theme from `generateTheme({ appearance: "dark" })`. Both are needed, as each overrides the selectors of the other. */
+  dark: GeneratedTheme;
+  /** Control radius in px; the other radii follow with {@link radiusScale}. */
+  radius?: number;
+  /** Value of `--ts-font-ui`, such as `"IBM Plex Sans", system-ui, sans-serif`. */
+  fontUi?: string;
+  /** Value of `--ts-font-mono`. */
+  fontMono?: string;
+  /** Density used where no `data-density` is set. */
+  density?: DensityName;
+  /** Cascade layer of the output. Defaults to `tessera.theme`, after the built-in tokens; `false` for none. */
+  layer?: string | false;
+}
+
+/**
+ * A stylesheet that overrides the built-in tokens with a custom theme: both appearances with the
+ * same selectors as `tokens.css` (`data-theme` and `prefers-color-scheme`), the radii, fonts and the
+ * default density. It goes in a cascade layer after `tessera.tokens`, so `data-theme` and
+ * `data-density` on any element keep working and unlayered app styles still win.
+ */
+export function createThemeStylesheet(options: ThemeStylesheetOptions): string {
+  const indent = options.layer === false ? "" : "  ";
+  const block = (selector: string, lines: string[], extra = ""): string =>
+    `${indent}${extra}${selector} {\n${lines.map((line) => `${indent}${extra}  ${line}`).join("\n")}\n${indent}${extra}}`;
+  const themeLines = (theme: GeneratedTheme): string[] =>
+    themeToCss(theme, "x")
+      .split("\n")
+      .slice(1, -2)
+      .map((line) => line.trim());
+
+  const root: string[] = [];
+  if (options.fontUi) root.push(`--ts-font-ui: ${options.fontUi};`);
+  if (options.fontMono) root.push(`--ts-font-mono: ${options.fontMono};`);
+  if (options.radius !== undefined) {
+    for (const [name, value] of Object.entries(radiusScale(options.radius))) {
+      root.push(`--ts-radius-${name}: ${value};`);
+    }
+  }
+
+  const sections: string[] = [];
+  if (root.length > 0) sections.push(block(":root", root));
+  if (options.density && options.density !== "default") {
+    const values = Object.entries(density[options.density]).map(
+      ([name, value]) => `--ts-${name}: ${value};`,
+    );
+    sections.push(block(":root:not([data-density])", values));
+  }
+  sections.push(block(`:root,\n${indent}[data-theme="light"]`, themeLines(options.light)));
+  const dark = themeLines(options.dark);
+  sections.push(block('[data-theme="dark"]', dark));
+  sections.push(
+    `${indent}@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', dark, "  ")}\n${indent}}`,
+  );
+  const body = sections.join("\n\n");
+  return options.layer === false
+    ? `${body}\n`
+    : `@layer ${options.layer ?? "tessera.theme"} {\n${body}\n}\n`;
 }

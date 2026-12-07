@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useSyncExternalStore } from "react";
 
 /** Whether `query` matches; `false` on the server and before hydration. */

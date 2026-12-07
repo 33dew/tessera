@@ -50,12 +50,38 @@ transform: translateY(calc(8px * var(--ts-motion-factor)));
 
 `data-motion="reduce"` wymusza ograniczony ruch, `data-motion="full"` ignoruje ustawienie systemu.
 
+## Własny motyw
+
+Motyw to tylko wartości zmiennych `--ts-*`, więc są trzy poziomy dopasowania:
+
+1. **Pojedyncze tokeny** w Twoim CSS, np. inny promień albo czcionka:
+
+   ```css
+   :root {
+     --ts-radius-md: 8px;
+     --ts-font-ui: "IBM Plex Sans", system-ui, sans-serif;
+   }
+   ```
+
+2. **Fragment strony** z innym motywem: atrybut `data-theme` i zmienne na kontenerze.
+
+   ```css
+   .marketing-panel {
+     --ts-accent: #c0306a;
+     --ts-accent-hover: #a8285c;
+   }
+   ```
+
+3. **Cały motyw** z [edytora motywu](/podstawy/edytor-motywu/) albo z `createThemeStylesheet`: obie skale, role, promienie, czcionka i domyślna gęstość dla obu motywów naraz, w warstwie `tessera.theme`.
+
+Komponenty nie mają kolorów wpisanych na sztywno, więc każda zmiana działa w całej bibliotece.
+
 ## Generator motywu
 
 `generateTheme` liczy skale 1–12 z jednego koloru akcentu (i opcjonalnie szarości) i sprawdza kontrast WCAG AA kluczowych par ról.
 
 ```ts
-import { generateTheme, themeToCss } from "@tessera/tokens";
+import { generateTheme, themeToCss } from "@tesseraui/tokens";
 
 const theme = generateTheme({ accent: "#0E7C66", appearance: "light" });
 theme.passesAA; // true

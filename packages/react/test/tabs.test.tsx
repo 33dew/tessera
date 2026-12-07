@@ -92,4 +92,39 @@ describe("Tabs", () => {
     await user.click(screen.getByRole("tab", { name: "Contracts" }));
     expect(onValueChange).not.toHaveBeenCalledWith("contracts");
   });
+
+  it("scrolls only the tab list to the selected tab, never the page", () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const rect = (left: number, width: number) =>
+      ({ left, right: left + width, top: 0, bottom: 32, width, height: 32 }) as DOMRect;
+    const original = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      if (this.getAttribute("role") === "tablist") return rect(0, 200);
+      if (this.textContent === "Activity") return rect(260, 80);
+      return rect(0, 80);
+    };
+    Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
+      configurable: true,
+      get(this: HTMLElement) {
+        return this.getAttribute("role") === "tablist" ? 400 : 0;
+      },
+    });
+    Object.defineProperty(HTMLElement.prototype, "clientWidth", {
+      configurable: true,
+      get(this: HTMLElement) {
+        return this.getAttribute("role") === "tablist" ? 200 : 0;
+      },
+    });
+    try {
+      render(<CustomerTabs defaultValue="activity" />);
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      expect(screen.getByRole("tablist").scrollLeft).toBe(140);
+    } finally {
+      Element.prototype.getBoundingClientRect = original;
+      Reflect.deleteProperty(HTMLElement.prototype, "scrollWidth");
+      Reflect.deleteProperty(HTMLElement.prototype, "clientWidth");
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
 });

@@ -1,4 +1,6 @@
-import { useComposedRefs, useId, useIsomorphicLayoutEffect } from "@tessera/core";
+"use client";
+
+import { useComposedRefs, useId, useIsomorphicLayoutEffect } from "@tesseraui/core";
 import {
   type KeyboardEvent,
   type ReactElement,

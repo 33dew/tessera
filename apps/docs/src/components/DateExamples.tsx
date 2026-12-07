@@ -16,7 +16,7 @@ import {
   TimeField,
   toISODate,
   type ValidationMessage,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useState } from "react";
 
 function Demo({

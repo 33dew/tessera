@@ -1,4 +1,4 @@
-import { ToastProvider, Tooltip } from "@tessera/react";
+import { ToastProvider, Tooltip } from "@tesseraui/react";
 import { type ReactElement, useEffect, useState } from "react";
 import { Segmented } from "./components/Segmented.tsx";
 import { ActionsForms } from "./pages/ActionsForms.tsx";
@@ -8,6 +8,9 @@ import { DataDisplay } from "./pages/DataDisplay.tsx";
 import { DataGridPage } from "./pages/DataGridPage.tsx";
 import { DataGridProPage } from "./pages/DataGridProPage.tsx";
 import { DatesPage } from "./pages/DatesPage.tsx";
+import { AnalyticsDashboard } from "./pages/dashboards/AnalyticsDashboard.tsx";
+import { OrdersDashboard } from "./pages/dashboards/OrdersDashboard.tsx";
+import { SettingsDashboard } from "./pages/dashboards/SettingsDashboard.tsx";
 import { Foundations } from "./pages/Foundations.tsx";
 import { Navigation } from "./pages/Navigation.tsx";
 import { Overlays } from "./pages/Overlays.tsx";
@@ -29,7 +32,17 @@ type Route =
   | "data-grid-pro"
   | "tree-view"
   | "command-palette"
-  | "app";
+  | "app"
+  | "dashboard/orders"
+  | "dashboard/analytics"
+  | "dashboard/settings";
+
+const fullScreen: Partial<Record<Route, () => ReactElement>> = {
+  app: () => <AppShell />,
+  "dashboard/orders": OrdersDashboard,
+  "dashboard/analytics": AnalyticsDashboard,
+  "dashboard/settings": SettingsDashboard,
+};
 
 const routes: readonly { route: Route; label: string }[] = [
   { route: "foundations", label: "Foundations" },
@@ -48,7 +61,7 @@ const routes: readonly { route: Route; label: string }[] = [
 
 function routeFromHash(): Route {
   const hash = window.location.hash.slice(2);
-  if (hash === "app") return "app";
+  if (Object.hasOwn(fullScreen, hash)) return hash as Route;
   return routes.find((item) => item.route === hash)?.route ?? "foundations";
 }
 
@@ -76,11 +89,12 @@ export function App(): ReactElement {
     (value: Settings[K]) =>
       setSettings((current) => ({ ...current, [key]: value }));
 
-  if (route === "app") {
+  const Screen = fullScreen[route];
+  if (Screen) {
     return (
       <Tooltip.Provider>
         <ToastProvider>
-          <AppShell />
+          <Screen />
         </ToastProvider>
       </Tooltip.Provider>
     );

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type CalendarDate,
   type DateFieldPart,
@@ -13,7 +15,7 @@ import {
   parseDigit,
   useId,
   visuallyHiddenStyle,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type FormEvent,
   type HTMLAttributes,

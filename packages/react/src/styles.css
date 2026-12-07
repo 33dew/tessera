@@ -1,5 +1,5 @@
 @layer tessera.tokens, tessera.base, tessera.components;
-@import "@tessera/tokens/tokens.css";
+@import "@tesseraui/tokens/tokens.css";
 @import "./styles/base.css";
 @import "./styles/spinner.css";
 @import "./styles/kbd.css";

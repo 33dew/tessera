@@ -1,3 +1,5 @@
+"use client";
+
 import {
   composeEventHandlers,
   type Direction,
@@ -7,7 +9,7 @@ import {
   useControllableState,
   useId,
   useIsomorphicLayoutEffect,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   createContext,
@@ -132,6 +134,21 @@ export interface TabsListProps extends Omit<HTMLAttributes<HTMLDivElement>, "dir
  * The `tablist`. When horizontal tabs do not fit it scrolls, fades its edges and shows buttons
  * that scroll it; the selected tab is always scrolled into view.
  */
+function revealInList(trigger: HTMLElement): void {
+  const list = trigger.closest<HTMLElement>('[role="tablist"]');
+  if (list === null) return;
+  const outer = list.getBoundingClientRect();
+  const inner = trigger.getBoundingClientRect();
+  if (list.scrollWidth > list.clientWidth) {
+    if (inner.left < outer.left) list.scrollLeft -= outer.left - inner.left;
+    else if (inner.right > outer.right) list.scrollLeft += inner.right - outer.right;
+  }
+  if (list.scrollHeight > list.clientHeight) {
+    if (inner.top < outer.top) list.scrollTop -= outer.top - inner.top;
+    else if (inner.bottom > outer.bottom) list.scrollTop += inner.bottom - outer.bottom;
+  }
+}
+
 function TabsList({
   loop = true,
   scrollLabels = { start: "Scroll tabs back", end: "Scroll tabs forward" },
@@ -265,7 +282,8 @@ function TabsTrigger({
   const composedRef = useComposedRefs<HTMLButtonElement>(ref, elementRef);
 
   useIsomorphicLayoutEffect(() => {
-    if (selected) elementRef.current?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    const element = elementRef.current;
+    if (selected && element) revealInList(element);
   }, [selected]);
 
   const select = () => {

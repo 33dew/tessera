@@ -1,4 +1,4 @@
-import { Button, TreeView, type TreeViewItem } from "@tessera/react";
+import { Button, TreeView, type TreeViewItem } from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useMemo, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import "./tree-view.css";

@@ -1,4 +1,6 @@
-import { useCallbackRef } from "@tessera/core";
+"use client";
+
+import { useCallbackRef } from "@tesseraui/core";
 import { type ReactElement, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Chip } from "../badge.tsx";
 import { Button } from "../button.tsx";

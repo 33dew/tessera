@@ -1,4 +1,6 @@
-import { composeEventHandlers, Slot, useControllableState } from "@tessera/core";
+"use client";
+
+import { composeEventHandlers, Slot, useControllableState } from "@tesseraui/core";
 import type {
   ButtonHTMLAttributes,
   HTMLAttributes,

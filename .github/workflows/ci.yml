@@ -28,6 +28,32 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:packages
+
+  examples:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tesseraui/example-nextjs exec playwright install --with-deps chromium
+      - run: pnpm --filter "./examples/*" build
+      - run: pnpm --filter "./examples/*" smoke
+
   e2e:
     runs-on: ubuntu-24.04
     steps:
@@ -38,7 +64,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tessera/playground exec playwright install --with-deps chromium
+      - run: pnpm --filter @tesseraui/playground exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - if: failure()
         uses: actions/upload-artifact@v4

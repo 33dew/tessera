@@ -1,4 +1,4 @@
-import { type CalendarDate, type DateRange, getDayOfWeek } from "@tessera/core";
+import { type CalendarDate, type DateRange, getDayOfWeek } from "@tesseraui/core";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";

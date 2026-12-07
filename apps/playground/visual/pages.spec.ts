@@ -201,3 +201,26 @@ test("DataGrid with a selection · dark", async ({ page }) => {
   await grid.locator('[data-cell="2:3"]').focus();
   await expect(grid).toHaveScreenshot("data-grid-selection-dark.png");
 });
+
+const dashboards = [
+  { slug: "dashboard/orders", heading: "Orders" },
+  { slug: "dashboard/analytics", heading: "Analytics" },
+  { slug: "dashboard/settings", heading: "Settings" },
+] as const;
+
+for (const theme of ["light", "dark"] as const) {
+  for (const { slug, heading } of dashboards) {
+    const name = slug.replace("/", "-");
+    test(`Dashboard ${heading} · ${theme}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 1200 });
+      await open(page, slug, heading, theme);
+      await expect(page).toHaveScreenshot(`${name}-${theme}.png`);
+    });
+
+    test(`Dashboard ${heading} · ${theme} · 390px`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, slug, heading, theme);
+      await expect(page).toHaveScreenshot(`${name}-${theme}-mobile.png`);
+    });
+  }
+}

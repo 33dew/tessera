@@ -27,7 +27,7 @@ import {
   type TableColumn,
   Text,
   Timeline,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import { type ReactElement, type ReactNode, useMemo, useState } from "react";
 import { Icon } from "../components/Icon.tsx";
 import { euro, makeOrders, type Order, shortDate, statusMeta } from "./orders-data.ts";

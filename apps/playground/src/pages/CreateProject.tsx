@@ -11,7 +11,7 @@ import {
   Switch,
   Textarea,
   TextField,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import {
   type FormEvent,
   type ReactElement,

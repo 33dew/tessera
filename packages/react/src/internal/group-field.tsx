@@ -1,4 +1,6 @@
-import { useId } from "@tessera/core";
+"use client";
+
+import { useId } from "@tesseraui/core";
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from "react";
 import { cx, flag, joinIds } from "./cx.ts";
 import { Icon } from "./icons.tsx";

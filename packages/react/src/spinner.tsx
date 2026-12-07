@@ -1,4 +1,4 @@
-import { VisuallyHidden } from "@tessera/core";
+import { VisuallyHidden } from "@tesseraui/core";
 import type { HTMLAttributes, ReactElement, Ref } from "react";
 import { cx } from "./internal/cx.ts";
 

@@ -45,6 +45,14 @@ import { BreadcrumbsExample } from "../../../components/Examples.tsx";
 | `Breadcrumbs` | `renderLink(item, props)`, `onNavigate(item, event)` | Integracja z routerem; `onNavigate` obsługuje też pozycje z menu. |
 | `Breadcrumbs` | `collapsedLabel(count)` | Nazwa przycisku „…”. |
 
+## Klawiatura
+
+| Klawisz | Działanie |
+| --- | --- |
+| Tab | Przechodzi po linkach poziomów i przycisku „…”; bieżąca strona nie jest linkiem. |
+| Enter | Otwiera link. |
+| Enter, Spacja, ↓ | Na „…” otwiera menu ukrytych poziomów (klawiatura jak w `Menu`). |
+
 ## Dostępność
 
 - Wzorzec Breadcrumb z WAI-ARIA APG: `nav` z nazwą i uporządkowaną listą; separatory są ukryte przed czytnikiem.

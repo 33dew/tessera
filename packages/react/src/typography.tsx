@@ -1,4 +1,4 @@
-import { Slot, VisuallyHidden } from "@tessera/core";
+import { Slot, VisuallyHidden } from "@tesseraui/core";
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactElement, Ref } from "react";
 import { cx, flag } from "./internal/cx.ts";
 

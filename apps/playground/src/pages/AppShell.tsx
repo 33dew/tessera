@@ -7,7 +7,7 @@ import {
   Sidebar,
   type SidebarProviderProps,
   Topbar,
-} from "@tessera/react";
+} from "@tesseraui/react";
 import type { ReactElement } from "react";
 import { Icon } from "../components/Icon.tsx";
 

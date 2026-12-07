@@ -1,4 +1,4 @@
-import { generateTheme, type ThemeName } from "@tessera/tokens";
+import { generateTheme, type ThemeName } from "@tesseraui/tokens";
 import { type ReactElement, useId, useState } from "react";
 
 const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;

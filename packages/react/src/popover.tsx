@@ -1,3 +1,5 @@
+"use client";
+
 import {
   composeEventHandlers,
   DismissableLayer,
@@ -10,7 +12,7 @@ import {
   useComposedRefs,
   useControllableState,
   useId,
-} from "@tessera/core";
+} from "@tesseraui/core";
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,
