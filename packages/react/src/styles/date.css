@@ -4,6 +4,8 @@
     --ts-calendar-nav: calc(var(--ts-control-height) - var(--ts-space-1));
     display: flex;
     flex-direction: column;
+    inline-size: fit-content;
+    max-inline-size: 100%;
     gap: var(--ts-space-3);
     color: var(--ts-text);
     font-family: var(--ts-font-ui);

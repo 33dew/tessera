@@ -243,3 +243,21 @@ test("weeks start on the locale's first day unless overridden", async ({ page })
   await page.getByRole("radio", { name: "de-DE", exact: true }).check();
   await expect(firstHeader()).toHaveAccessibleName("Montag");
 });
+
+test("Calendar keeps its own width in a wide container", async ({ page }) => {
+  await page.goto("/#/dates");
+  await expect(page.getByRole("heading", { level: 1, name: "Dates" })).toBeVisible();
+  const widths = await page.evaluate(() => {
+    const calendar = document.querySelector<HTMLElement>(".ts-calendar:has(.ts-calendar-footer)");
+    const host = document.createElement("div");
+    host.style.inlineSize = "1200px";
+    calendar?.parentElement?.replaceChild(host, calendar);
+    if (calendar) host.append(calendar);
+    const months = calendar?.querySelector(".ts-calendar-months")?.getBoundingClientRect().width;
+    const footer = calendar?.querySelector(".ts-calendar-footer")?.getBoundingClientRect().width;
+    return { calendar: calendar?.getBoundingClientRect().width, months, footer };
+  });
+  expect(widths.calendar).toBeDefined();
+  expect(widths.calendar).toBeLessThan(600);
+  expect(widths.footer).toBeCloseTo(widths.months ?? 0, 0);
+});
