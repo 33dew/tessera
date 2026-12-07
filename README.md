@@ -55,6 +55,6 @@ Wymaga Node 24 i pnpm 12 (`corepack enable`).
 
 ## Wydanie
 
-Wydania robi workflow [`release.yml`](.github/workflows/release.yml) z Changesets: po merge'u do `main` otwiera PR „feat/release: wersje paczek” z nowymi wersjami i changelogami, a po jego merge'u publikuje paczki na npm z provenance. Wymaga sekretu `NPM_TOKEN` (albo trusted publishing na npmjs.com).
+Wydania robi workflow [`release.yml`](.github/workflows/release.yml) z Changesets: po merge'u do `main` otwiera PR „feat/release: wersje paczek” z nowymi wersjami i changelogami, a po jego merge'u publikuje paczki na npm przez trusted publishing (OIDC, bez tokenu, z provenance). Każda paczka `@tesseraui/*` musi mieć na npmjs.com zaufanego wydawcę: repozytorium `33dew/tessera`, workflow `release.yml`.
 
 Dokumentację wdraża [`docs.yml`](.github/workflows/docs.yml) na GitHub Pages przy każdym pushu na `main`.
