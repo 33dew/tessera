@@ -1,5 +1,12 @@
 # @tesseraui/react
 
+## 1.0.1
+
+### Patch Changes
+
+- 33f1aae: `Calendar` i `RangeCalendar` mają szerokość swojej zawartości zamiast rozciągać się na cały kontener, więc stopka z „Dzisiaj” i wybraną datą trzyma się siatki dni.
+- 1d7166f: Nakładki zakotwiczone przy elemencie (Select, Combobox, Popover, Menu, ContextMenu, Tooltip, HoverCard) przejmują `data-theme` i `data-density` najbliższego przodka kotwicy, więc lista otwarta w jasnym fragmencie ciemnej strony jest jasna.
+
 ## 1.0.0
 
 ### Major Changes
